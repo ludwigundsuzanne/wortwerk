@@ -1,0 +1,112 @@
+# Literatur — bagage de lecteur : verbes de parole, regard, gestes, émotions, narration
+erwidern|répliquer, répondre (soutenu)|»Das glaube ich nicht«, erwiderte sie kühl.
+entgegnen|rétorquer, objecter|»Und wenn schon?«, entgegnete er.
+einwenden (wandte ein)|objecter|»Aber es ist doch schon spät«, wandte sie ein.
+versetzen|répliquer (du tac au tac)|»Das wird sich zeigen«, versetzte der Alte trocken.
+bemerken|remarquer, faire observer|»Sie sind spät dran«, bemerkte er beiläufig.
+beipflichten|approuver, abonder dans le sens de|Er pflichtete ihr mit einem Nicken bei.
+zustimmen|approuver, être d'accord|Alle stimmten dem Vorschlag zu.
+murmeln|murmurer|Er murmelte etwas Unverständliches.
+raunen|chuchoter, murmurer (mystérieusement)|»Dort drüben«, raunte sie ihm zu.
+flüstern|chuchoter|Sie flüsterte ihm ein einziges Wort ins Ohr.
+hauchen|souffler (des mots)|»Danke«, hauchte sie kaum hörbar.
+stammeln|balbutier|Er stammelte eine Entschuldigung.
+stottern|bégayer|Vor Aufregung begann er zu stottern.
+nuscheln|marmonner, mâchonner ses mots|Er nuschelte so, dass niemand ihn verstand.
+brummen|grommeler|»Na gut«, brummte der Vater.
+knurren|grogner|»Lass mich in Ruhe«, knurrte er.
+fauchen|feuler, siffler (de colère)|»Raus hier!«, fauchte sie.
+zischen|siffler (entre les dents)|»Halt den Mund«, zischte er.
+rufen ; ausrufen|appeler, crier ; s'exclamer|»Endlich!«, rief sie aus.
+schreien ; aufschreien|crier ; pousser un cri|Sie schrie vor Schmerz auf.
+brüllen|hurler, rugir|Der Feldwebel brüllte Befehle.
+kreischen|piailler, pousser des cris aigus|Die Kinder kreischten vor Vergnügen.
+seufzen|soupirer|»Wenn es sein muss«, seufzte er.
+schluchzen|sangloter|Sie schluchzte in ihr Taschentuch.
+stöhnen|gémir|Der Verwundete stöhnte leise.
+wimmern|geindre|Das Kind wimmerte im Schlaf.
+lachen ; auflachen ; kichern|rire ; éclater de rire ; glousser|Sie kicherte hinter vorgehaltener Hand.
+spotten (über) ; höhnen|se moquer (de) ; railler|»Ein Held!«, höhnte er.
+sticheln|lancer des piques|Sie stichelte den ganzen Abend gegen ihn.
+beteuern|assurer, protester de|Er beteuerte immer wieder seine Unschuld.
+versichern|assurer, garantir|»Es wird nicht wieder vorkommen«, versicherte er.
+gestehen ; eingestehen|avouer ; admettre|Er gestand sich ein, dass er Angst hatte.
+zugeben|admettre, reconnaître|Ich muss zugeben, dass sie recht hatte.
+andeuten ; die Andeutung|laisser entendre ; l'allusion|Sie deutete an, dass sie mehr wisse.
+anspielen (auf) ; die Anspielung|faire allusion (à) ; l'allusion|Worauf spielst du an?
+beschwichtigen|apaiser|»Es ist ja nichts passiert«, beschwichtigte sie ihn.
+trösten|consoler|Er versuchte vergeblich, sie zu trösten.
+beschwören|conjurer, supplier ; invoquer|Sie beschwor ihn, nicht abzureisen.
+anflehen|supplier, implorer|Er flehte sie an, ihm zu verzeihen.
+bitten ; erbitten|prier ; solliciter|Er erbat sich Bedenkzeit.
+ermahnen|exhorter, rappeler à l'ordre|Die Mutter ermahnte ihn zur Vorsicht.
+zurechtweisen|réprimander, remettre à sa place|Der Lehrer wies ihn scharf zurecht.
+tadeln|blâmer, réprimander|Er tadelte ihre Nachlässigkeit.
+schelten|gronder (soutenu)|Sie schalt ihn einen Narren.
+beschimpfen|insulter, injurier|Er beschimpfte den Kutscher.
+unterbrechen ; ins Wort fallen|interrompre ; couper la parole|Sie fiel ihm ungeduldig ins Wort.
+verstummen|se taire soudain|Bei seinem Eintreten verstummten alle Gespräche.
+schweigen ; das Schweigen|se taire ; le silence|Ein langes Schweigen trat ein.
+innehalten|s'interrompre, marquer un temps d'arrêt|Mitten im Satz hielt er inne.
+stocken|s'arrêter net (voix, souffle)|Ihr stockte der Atem.
+sich räuspern|s'éclaircir la voix|Er räusperte sich, bevor er sprach.
+blicken ; der Blick|regarder ; le regard|Sie blickte starr vor sich hin.
+starren|fixer|Er starrte sie fassungslos an.
+mustern|dévisager, toiser|Der Oberst musterte ihn von Kopf bis Fuß.
+spähen|épier, guetter|Sie spähte durch den Türspalt.
+lugen|jeter un coup d'œil furtif|Ein Kopf lugte hinter dem Vorhang hervor.
+blinzeln|cligner des yeux|Er blinzelte in die Sonne.
+zwinkern ; jdm zuzwinkern|cligner de l'œil ; faire un clin d'œil à qqn|Er zwinkerte ihr verschwörerisch zu.
+den Blick abwenden / senken|détourner / baisser les yeux|Beschämt senkte sie den Blick.
+erröten|rougir|Sie errötete bis unter die Haarwurzeln.
+erbleichen ; erblassen|blêmir ; pâlir|Bei dieser Nachricht erbleichte er.
+zusammenzucken|sursauter, tressaillir|Bei dem Knall zuckte sie zusammen.
+erschaudern ; der Schauder|frissonner ; le frisson|Ein Schauder lief ihr über den Rücken.
+nicken ; den Kopf schütteln|hocher la tête ; secouer la tête (non)|Er schüttelte stumm den Kopf.
+die Achseln zucken|hausser les épaules|Sie zuckte nur mit den Achseln.
+die Stirn runzeln|froncer les sourcils|Er runzelte nachdenklich die Stirn.
+die Lippen zusammenpressen|pincer les lèvres|Sie presste die Lippen zusammen und schwieg.
+die Faust ballen|serrer le poing|Er ballte die Fäuste in der Tasche.
+schlendern|flâner|Sie schlenderten am Fluss entlang.
+schreiten|marcher (d'un pas mesuré, soutenu)|Würdevoll schritt er durch den Saal.
+stapfen|marcher d'un pas lourd|Er stapfte durch den Schnee.
+schleichen|se faufiler, marcher à pas de loup|Sie schlich sich aus dem Zimmer.
+taumeln ; torkeln|tituber|Er taumelte gegen die Wand.
+huschen|passer furtivement|Ein Lächeln huschte über ihr Gesicht.
+sich abwenden|se détourner|Angewidert wandte sie sich ab.
+zögern ; das Zögern|hésiter ; l'hésitation|Ohne zu zögern sprang er ins Wasser.
+erstarren|se figer, se pétrifier|Vor Schreck erstarrte sie.
+die Fassung verlieren ; fassungslos|perdre contenance ; abasourdi|Fassungslos starrte er auf den Brief.
+sich fassen|se ressaisir|Nach einem Moment fasste sie sich wieder.
+die Beklommenheit ; beklommen|l'oppression, l'angoisse sourde|Mit beklommenem Herzen trat er ein.
+das Unbehagen|le malaise|Ein leises Unbehagen beschlich ihn.
+jdn beschleichen|s'insinuer en qqn (sentiment)|Ein seltsames Gefühl beschlich sie.
+die Wehmut ; wehmütig|la mélancolie nostalgique|Wehmütig dachte er an jene Sommer zurück.
+die Sehnsucht ; sich sehnen nach|la nostalgie, le désir ; aspirer à|Sie sehnte sich nach Ruhe.
+der Groll ; grollen|la rancœur ; en vouloir|Er hegte einen tiefen Groll gegen seinen Bruder.
+hegen|nourrir (un sentiment), entretenir|Sie hegte keinen Zweifel an seiner Treue.
+die Reue ; bereuen|le remords ; regretter|Er bereute seine Worte sofort.
+die Scham ; sich schämen|la honte ; avoir honte|Er schämte sich seiner Feigheit.
+die Demut ; demütig|l'humilité ; humble|Demütig nahm er das Urteil hin.
+der Hochmut ; hochmütig|l'orgueil ; hautain|Ihr Hochmut stieß alle ab.
+die Verachtung ; verachten|le mépris ; mépriser|Er sah sie mit unverhohlener Verachtung an.
+unverhohlen|non dissimulé|Sie zeigte unverhohlene Neugier.
+die Ehrfurcht|la crainte respectueuse, la vénération|Voll Ehrfurcht betrat er die Kirche.
+das Mitleid ; das Mitgefühl|la pitié ; la compassion|Sie empfand tiefes Mitgefühl mit ihm.
+die Rührung ; gerührt|l'émotion attendrie ; ému|Gerührt nahm sie das Geschenk entgegen.
+die Verlegenheit ; verlegen|l'embarras ; gêné|Verlegen strich er sich über das Haar.
+die Bestürzung ; bestürzt|la consternation ; consterné|Bestürzt hörte sie die Nachricht.
+die Erleichterung ; erleichtert aufatmen|le soulagement ; pousser un soupir de soulagement|Als die Tür aufging, atmete er erleichtert auf.
+die Ahnung ; ahnen|le pressentiment ; pressentir|Er ahnte nicht, was ihn erwartete.
+unwillkürlich|malgré soi, involontairement|Unwillkürlich musste sie lächeln.
+jählings|soudain, brusquement|Jählings brach das Gewitter los.
+mit einem Mal|tout à coup|Mit einem Mal war alles still.
+alsbald|aussitôt, bientôt (litt.)|Alsbald kehrte Ruhe ein.
+indessen ; indes|cependant ; pendant ce temps (litt.)|Er indessen schwieg beharrlich.
+dennoch ; gleichwohl|néanmoins ; toutefois (soutenu)|Gleichwohl blieb ein Zweifel.
+vermögen (zu)|être en mesure de (soutenu)|Ich vermag es nicht zu sagen.
+gewahren ; gewahr werden|apercevoir ; prendre conscience|Erst spät wurde er seines Irrtums gewahr.
+vernehmen|percevoir, entendre (soutenu)|Aus der Ferne vernahm man Glockengeläut.
+die Dämmerung ; dämmern|le crépuscule, l'aube ; poindre|Draußen dämmerte es bereits.
+das Gemüt, -er|l'âme, le tempérament|Sie war ein heiteres Gemüt.
+die Gebärde, -n ; sich gebärden|le geste ; se comporter|Er gebärdete sich wie ein Wahnsinniger.

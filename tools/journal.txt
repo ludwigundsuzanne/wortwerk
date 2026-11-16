@@ -1,0 +1,107 @@
+# Journal — langue de la presse : politique, économie, société, international (niveau C1)
+die Koalition, -en ; der Koalitionspartner|la coalition ; le partenaire de coalition|Die Koalition streitet über den Haushalt.
+der Koalitionsvertrag|l'accord de coalition|Das steht so nicht im Koalitionsvertrag.
+der Bundestag ; der Bundesrat|la chambre basse ; la chambre des Länder|Der Bundesrat muss dem Gesetz noch zustimmen.
+die Bundesregierung|le gouvernement fédéral|Die Bundesregierung plant neue Entlastungen.
+das Kabinett, -e|le conseil des ministres|Das Kabinett hat den Entwurf heute beschlossen.
+der Gesetzentwurf, ¨-e|le projet de loi|Der Gesetzentwurf wird in erster Lesung beraten.
+verabschieden (ein Gesetz)|adopter (une loi)|Das Parlament hat die Reform mit knapper Mehrheit verabschiedet.
+in Kraft treten|entrer en vigueur|Die Regelung tritt am 1. Januar in Kraft.
+der Haushalt, -e ; der Bundeshaushalt|le budget ; le budget fédéral|Im Bundeshaushalt klafft eine Lücke von 17 Milliarden.
+die Schuldenbremse|le frein à l'endettement|Die Schuldenbremse begrenzt die Neuverschuldung.
+die Neuverschuldung|le nouvel endettement|Die Neuverschuldung steigt auf ein Rekordniveau.
+das Sondervermögen|le fonds spécial (hors budget)|Für die Bundeswehr wurde ein Sondervermögen aufgelegt.
+die Opposition ; die Oppositionsführerin|l'opposition ; la cheffe de l'opposition|Die Opposition wirft der Regierung Untätigkeit vor.
+jdm etw. vorwerfen ; der Vorwurf|reprocher qqch à qqn ; le reproche, l'accusation|Den Vorwurf weist das Ministerium entschieden zurück.
+etw. zurückweisen|rejeter, démentir|Der Minister wies die Kritik als haltlos zurück.
+der Rücktritt ; zurücktreten|la démission ; démissionner|Die Ministerin ist nach der Affäre zurückgetreten.
+die Umfrage, -n ; laut Umfrage|le sondage ; selon un sondage|Laut einer aktuellen Umfrage liegt die Union vorn.
+die Wahlbeteiligung|le taux de participation|Die Wahlbeteiligung lag bei 82 Prozent.
+die Hochrechnung, -en|l'estimation (soir d'élection)|Nach ersten Hochrechnungen verliert die SPD deutlich.
+die Fünfprozenthürde|le seuil des 5 %|Die Partei scheitert knapp an der Fünfprozenthürde.
+das Bündnis, -se|l'alliance|Die Linke schmiedet ein neues Bündnis.
+der Spitzenkandidat, -en|la tête de liste|Die Spitzenkandidatin tritt im Wahlkreis Frankfurt an.
+das Misstrauensvotum|la motion de censure|Ein konstruktives Misstrauensvotum ist selten erfolgreich.
+die Vertrauensfrage stellen|poser la question de confiance|Der Kanzler stellte im Bundestag die Vertrauensfrage.
+das Verfassungsgericht ; Karlsruhe|la Cour constitutionnelle|Karlsruhe hat das Gesetz für verfassungswidrig erklärt.
+verfassungswidrig|inconstitutionnel|Das Gericht hält die Regelung für verfassungswidrig.
+die Klage, -n ; klagen gegen|la plainte, le recours ; porter plainte contre|Mehrere Verbände haben Klage eingereicht.
+das Urteil, -e ; ein Urteil fällen|le jugement ; rendre un jugement|Das Urteil soll im Frühjahr fallen.
+die Ermittlungen (Pl.) ; ermitteln|l'enquête ; enquêter|Die Staatsanwaltschaft ermittelt wegen Betrugs.
+die Staatsanwaltschaft|le parquet, le ministère public|Die Staatsanwaltschaft hat Anklage erhoben.
+der/die Verdächtige, -n|le/la suspect(e)|Der Verdächtige wurde vorläufig festgenommen.
+mutmaßlich|présumé|Der mutmaßliche Täter schweigt bisher.
+Angaben zufolge ; nach Angaben von|selon les informations de|Nach Angaben der Polizei gab es drei Verletzte.
+einem Bericht zufolge|selon un rapport / un article|Einem Bericht des Spiegel zufolge war das Ministerium informiert.
+die Inflationsrate|le taux d'inflation|Die Inflationsrate sank im Oktober auf 2,1 Prozent.
+die Teuerung|la hausse des prix|Die Teuerung trifft vor allem Geringverdiener.
+der Leitzins, -en|le taux directeur|Die EZB senkt den Leitzins um einen Viertelpunkt.
+die Konjunktur ; konjunkturell|la conjoncture ; conjoncturel|Die Konjunktur kühlt sich spürbar ab.
+die Rezession, -en|la récession|Ökonomen warnen vor einer Rezession.
+das Bruttoinlandsprodukt (BIP)|le produit intérieur brut (PIB)|Das BIP schrumpfte im zweiten Quartal leicht.
+die Arbeitslosenquote|le taux de chômage|Die Arbeitslosenquote stieg auf 6,3 Prozent.
+der Fachkräftemangel|la pénurie de main-d'œuvre qualifiée|Der Fachkräftemangel bremst das Wachstum.
+die Tarifverhandlung, -en|la négociation salariale (branche)|Die Tarifverhandlungen sind gescheitert.
+die Gewerkschaft, -en|le syndicat|Die Gewerkschaft ruft zum Warnstreik auf.
+der Warnstreik, -s|la grève d'avertissement|Ein Warnstreik legt den Bahnverkehr lahm.
+etw. lahmlegen|paralyser|Der Streik legte den Flughafen lahm.
+die Entlastung, -en|l'allègement (fiscal), le soulagement|Die Regierung verspricht Entlastungen für Familien.
+die Subvention, -en|la subvention|Die Subventionen für E-Autos laufen aus.
+der Zoll, ¨-e|le droit de douane|Washington droht mit neuen Zöllen auf europäische Autos.
+der Handelsstreit|le conflit commercial|Der Handelsstreit belastet die Exportwirtschaft.
+die Sanktion, -en|la sanction|Die EU verhängt neue Sanktionen gegen Russland.
+verhängen|infliger, décréter|Über die Stadt wurde eine Ausgangssperre verhängt.
+der Waffenstillstand|le cessez-le-feu|Der Waffenstillstand hält bislang.
+die Verhandlungen (Pl.)|les négociations|Die Verhandlungen sind ins Stocken geraten.
+ins Stocken geraten|piétiner, s'enliser|Die Gespräche sind erneut ins Stocken geraten.
+der Gipfel, - ; das Gipfeltreffen|le sommet (diplomatique)|Beim G7-Gipfel ging es um China.
+die Erklärung, -en ; eine Erklärung abgeben|la déclaration ; faire une déclaration|Die Staats- und Regierungschefs gaben eine gemeinsame Erklärung ab.
+der Außenminister, -|le ministre des Affaires étrangères|Der Außenminister reist nach Kiew.
+die Flüchtlinge ; die Geflüchteten (Pl.)|les réfugiés|Die Kommunen fordern mehr Geld für die Unterbringung Geflüchteter.
+die Migration ; die Zuwanderung|la migration ; l'immigration|Die Zuwanderung bleibt ein Streitthema.
+die Energiewende|la transition énergétique|Die Energiewende kommt beim Netzausbau kaum voran.
+der Netzausbau|l'extension du réseau (électrique)|Der Netzausbau hinkt Jahre hinterher.
+hinterherhinken|être à la traîne|Deutschland hinkt bei der Digitalisierung hinterher.
+der Klimaschutz ; die Klimaziele|la protection du climat ; les objectifs climatiques|Die Klimaziele für 2030 sind kaum noch erreichbar.
+der Ausstoß (CO2-Ausstoß)|les émissions (de CO2)|Der Verkehr verursacht ein Fünftel des CO2-Ausstoßes.
+die Wohnungsnot|la crise du logement|Die Wohnungsnot in Großstädten verschärft sich.
+sich verschärfen|s'aggraver, se durcir|Der Konflikt hat sich weiter verschärft.
+die Debatte, -n ; eine Debatte anstoßen|le débat ; lancer un débat|Der Vorschlag hat eine heftige Debatte angestoßen.
+umstritten|controversé|Das Vorhaben ist auch innerhalb der Partei umstritten.
+in die Kritik geraten|faire l'objet de critiques|Der Konzern ist wegen seiner Lieferketten in die Kritik geraten.
+für Aufsehen sorgen|faire sensation|Die Äußerung sorgte bundesweit für Aufsehen.
+Stellung nehmen (zu) ; die Stellungnahme|prendre position (sur) ; la prise de position|Das Unternehmen wollte keine Stellungnahme abgeben.
+sich äußern (zu)|s'exprimer (sur)|Zu den Vorwürfen wollte sich der Sprecher nicht äußern.
+der Sprecher, - ; die Sprecherin|le porte-parole|Eine Sprecherin des Ministeriums bestätigte den Bericht.
+bestätigen ; dementieren|confirmer ; démentir|Die Regierung dementierte die Gerüchte.
+die Quelle, -n ; aus Regierungskreisen|la source ; de source gouvernementale|Aus Regierungskreisen hieß es, eine Einigung sei nahe.
+die Einigung ; sich einigen (auf)|l'accord ; se mettre d'accord (sur)|Bund und Länder haben sich auf einen Kompromiss geeinigt.
+der Streitpunkt, -e|la pomme de discorde|Der größte Streitpunkt bleibt die Finanzierung.
+der Kurswechsel|le changement de cap|Die Partei vollzieht einen Kurswechsel in der Migrationspolitik.
+die Kehrtwende|le revirement, le volte-face|Die Kehrtwende des Kanzlers überraschte viele.
+der Rückhalt|le soutien|Der Parteichef hat in der Fraktion kaum noch Rückhalt.
+die Fraktion, -en|le groupe parlementaire|Die Fraktion stimmte geschlossen dagegen.
+geschlossen|unanimement, en bloc|Die Opposition stimmte geschlossen gegen den Antrag.
+der Antrag, ¨-e|la motion, la demande|Der Antrag wurde mehrheitlich abgelehnt.
+die Bürgerinitiative, -n|le collectif citoyen|Eine Bürgerinitiative wehrt sich gegen den Ausbau.
+der Protest, -e ; protestieren|la manifestation, la protestation|Tausende protestierten gegen die Pläne.
+die Kundgebung, -en|le rassemblement, le meeting|Zur Kundgebung kamen mehr als 10.000 Menschen.
+der Anschlag, ¨-e|l'attentat|Bei dem Anschlag wurden mehrere Menschen verletzt.
+die Lage ; die Lage spitzt sich zu|la situation ; la situation se tend|Die Lage an der Grenze spitzt sich zu.
+die Folgen (Pl.) ; folgenschwer|les conséquences ; lourd de conséquences|Das war eine folgenschwere Entscheidung.
+etw. auf den Weg bringen|lancer, mettre sur les rails|Die Regierung hat die Reform auf den Weg gebracht.
+etw. auf Eis legen|geler, suspendre|Das Projekt wurde vorerst auf Eis gelegt.
+der Vorstoß, ¨-e|l'initiative, la proposition (audacieuse)|Der Vorstoß der Ministerin stößt auf Widerstand.
+auf Widerstand stoßen|se heurter à une opposition|Die Pläne stoßen bei den Ländern auf Widerstand.
+die Bilanz ziehen|dresser le bilan|Nach hundert Tagen zieht die Regierung eine gemischte Bilanz.
+der Kommentar, -e ; der Leitartikel|l'éditorial|Im Leitartikel fordert die FAZ mehr Reformmut.
+die Schlagzeile, -n|le gros titre|Der Skandal machte Schlagzeilen.
+die Berichterstattung|la couverture médiatique|Die Berichterstattung über den Prozess war einseitig.
+die Falschmeldung, -en|la fausse information, la fake news|Die Falschmeldung verbreitete sich rasant im Netz.
+der Datenschutz|la protection des données|Datenschützer kritisieren die neue App.
+die Digitalisierung|la numérisation, la transformation digitale|Bei der Digitalisierung der Verwaltung gibt es kaum Fortschritte.
+die Rente ; das Rentenniveau|la retraite ; le niveau des pensions|Das Rentenniveau soll bei 48 Prozent stabilisiert werden.
+der Sozialstaat|l'État-providence|Der Umbau des Sozialstaats ist überfällig, sagen Ökonomen.
+überfällig|qui aurait dû être fait depuis longtemps|Die Reform ist längst überfällig.
+der Missstand, ¨-e|l'abus, le dysfonctionnement|Die Recherche deckte Missstände in Pflegeheimen auf.
+aufdecken|révéler, mettre au jour|Journalisten deckten den Skandal auf.

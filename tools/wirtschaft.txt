@@ -1,0 +1,112 @@
+# Wirtschaft — finance d'entreprise, comptabilité, stratégie, réunions (niveau C1)
+der Umsatz, ¨-e|le chiffre d'affaires|Der Umsatz stieg im dritten Quartal um zwölf Prozent.
+der Gewinn vor Zinsen und Steuern (EBIT)|le résultat opérationnel (EBIT)|Das EBIT blieb trotz höherer Rohstoffpreise stabil.
+die Bilanz, -en|le bilan|Die Bilanz zum 31. Dezember wird gerade geprüft.
+die Gewinn- und Verlustrechnung (GuV)|le compte de résultat|In der GuV tauchen die Sondereffekte gesondert auf.
+die Kapitalflussrechnung|le tableau des flux de trésorerie|Die Kapitalflussrechnung zeigt einen negativen operativen Cashflow.
+die Rückstellung, -en|la provision|Für den Rechtsstreit wurden Rückstellungen gebildet.
+die Abschreibung, -en|l'amortissement ; la dépréciation|Die Abschreibungen auf Sachanlagen belasten das Ergebnis.
+das Eigenkapital|les capitaux propres|Die Eigenkapitalquote liegt bei rund vierzig Prozent.
+das Fremdkapital|les capitaux empruntés, la dette|Das Wachstum wurde überwiegend mit Fremdkapital finanziert.
+die Verbindlichkeit, -en|la dette, le passif exigible|Die kurzfristigen Verbindlichkeiten sind deutlich gestiegen.
+die Forderung, -en|la créance|Offene Forderungen gegenüber Kunden werden monatlich überprüft.
+das Umlaufvermögen|l'actif circulant|Vorräte gehören zum Umlaufvermögen.
+das Anlagevermögen|l'actif immobilisé|Das Anlagevermögen umfasst Maschinen und Gebäude.
+die Liquidität|la liquidité, la trésorerie|Die Liquidität ist für die nächsten zwölf Monate gesichert.
+der Jahresabschluss, ¨-e|les comptes annuels|Der Jahresabschluss muss bis Ende März testiert sein.
+der Wirtschaftsprüfer, -|le commissaire aux comptes, l'auditeur|Der Wirtschaftsprüfer hat einen uneingeschränkten Bestätigungsvermerk erteilt.
+die Kapitalerhöhung, -en|l'augmentation de capital|Mit der Kapitalerhöhung sollen 200 Millionen Euro eingesammelt werden.
+die Finanzierungsrunde, -n|le tour de financement (levée de fonds)|Das Start-up hat eine Series-A-Finanzierungsrunde abgeschlossen.
+die Bewertung, -en|la valorisation, l'évaluation|Bei der letzten Runde lag die Bewertung bei 80 Millionen.
+die Übernahme, -n|le rachat, l'acquisition|Die feindliche Übernahme scheiterte am Widerstand der Aktionäre.
+die Fusion, -en|la fusion|Nach der Fusion werden Stellen in der Verwaltung abgebaut.
+die Sorgfaltsprüfung (Due Diligence)|l'audit d'acquisition (due diligence)|Die Due Diligence brachte Altlasten ans Licht.
+die Beteiligung, -en|la participation (au capital)|Der Konzern hält eine Minderheitsbeteiligung von zwanzig Prozent.
+die Tochtergesellschaft, -en|la filiale|Die französische Tochtergesellschaft schreibt rote Zahlen.
+die Muttergesellschaft, -en|la société mère|Die Muttergesellschaft gibt eine Patronatserklärung ab.
+der Konzern, -e|le groupe (de sociétés)|Der Konzern beschäftigt weltweit 30.000 Mitarbeiter.
+der Vorstand, ¨-e|le directoire, la direction générale|Der Vorstand legt dem Aufsichtsrat die Strategie vor.
+der Aufsichtsrat, ¨-e|le conseil de surveillance|Der Aufsichtsrat hat den Vertrag des CEO verlängert.
+die Hauptversammlung, -en|l'assemblée générale des actionnaires|Die Hauptversammlung stimmt über die Dividende ab.
+die Ausschüttung, -en|la distribution (de dividendes)|Die Ausschüttungsquote soll auf fünfzig Prozent steigen.
+die Rendite, -n|le rendement|Die Rendite der Anleihe liegt bei 3,2 Prozent.
+die Anleihe, -n|l'obligation (titre de dette)|Das Unternehmen platziert eine fünfjährige Anleihe.
+der Zinssatz, ¨-e|le taux d'intérêt|Der variable Zinssatz ist an den Euribor gekoppelt.
+die Kreditlinie, -n|la ligne de crédit|Die Bank hat die Kreditlinie um zehn Millionen erweitert.
+die Sicherheit, -en|la garantie, la sûreté|Als Sicherheit dienen die Lagerbestände.
+die Zahlungsunfähigkeit|l'insolvabilité, la cessation de paiements|Bei drohender Zahlungsunfähigkeit muss Insolvenz angemeldet werden.
+die Insolvenz anmelden|déposer le bilan|Der Zulieferer musste im Sommer Insolvenz anmelden.
+die Sanierung, -en|le redressement, l'assainissement|Der Sanierungsplan sieht die Schließung zweier Werke vor.
+die Kennzahl, -en|l'indicateur, le ratio|Welche Kennzahlen berichten wir dem Management monatlich?
+der Kostenvoranschlag, ¨-e|le devis|Bitte holen Sie drei Kostenvoranschläge ein.
+die Gemeinkosten (Pl.)|les frais généraux|Die Gemeinkosten werden nach Umsatz verteilt.
+die Stückkosten (Pl.)|le coût unitaire|Durch Skaleneffekte sinken die Stückkosten.
+der Deckungsbeitrag, ¨-e|la marge sur coûts variables|Das Produkt hat einen negativen Deckungsbeitrag.
+die Gewinnschwelle|le seuil de rentabilité, le point mort|Wir erreichen die Gewinnschwelle voraussichtlich 2028.
+die Planung, -en ; der Forecast|le budget prévisionnel, la prévision|Der Forecast wurde nach unten korrigiert.
+die Abweichung, -en|l'écart (budget vs réel)|Erklären Sie bitte die Abweichung im Personalaufwand.
+der Personalaufwand|les charges de personnel|Der Personalaufwand macht 60 Prozent der Kosten aus.
+die Lieferkette, -n|la chaîne d'approvisionnement|Die Lieferkette ist stark von Asien abhängig.
+der Zulieferer, -|le fournisseur, le sous-traitant|Ein wichtiger Zulieferer kann nicht pünktlich liefern.
+die Ausschreibung, -en|l'appel d'offres|Wir beteiligen uns an der öffentlichen Ausschreibung.
+das Angebot, -e ; ein Angebot unterbreiten|l'offre ; soumettre une offre|Wir unterbreiten Ihnen gern ein verbindliches Angebot.
+der Auftrag, ¨-e|la commande ; le mandat|Wir haben den Auftrag gegen zwei Wettbewerber gewonnen.
+der Auftraggeber, -|le donneur d'ordre, le client|Der Auftraggeber verlangt eine Vertragsstrafe bei Verzug.
+der Wettbewerber, -|le concurrent|Unsere Wettbewerber senken aggressiv die Preise.
+der Marktanteil, -e|la part de marché|Wir wollen den Marktanteil in Frankreich verdoppeln.
+das Alleinstellungsmerkmal, -e|l'avantage distinctif (USP)|Was ist unser Alleinstellungsmerkmal gegenüber der Konkurrenz?
+das Geschäftsmodell, -e|le modèle économique|Das Geschäftsmodell basiert auf Abonnements.
+die Zielgruppe, -n|la cible, le public visé|Die Zielgruppe sind kleine und mittlere Unternehmen.
+der Mittelstand|les PME (tissu d'entreprises familiales)|Der deutsche Mittelstand investiert zögerlich in KI.
+die Kundenbindung|la fidélisation client|Ein Treueprogramm soll die Kundenbindung stärken.
+die Markteinführung, -en|le lancement sur le marché|Die Markteinführung ist für das Frühjahr geplant.
+skalieren|passer à l'échelle (scale)|Das Geschäftsmodell lässt sich schwer skalieren.
+der Engpass, ¨-e|le goulot d'étranglement, la pénurie|Der Engpass liegt bei qualifizierten Entwicklern.
+die Stellschraube, -n|le levier (d'action)|Der Preis ist die wichtigste Stellschraube.
+das Einsparpotenzial, -e|le potentiel d'économies|Im Einkauf sehen wir ein Einsparpotenzial von fünf Prozent.
+der Stellenabbau|la suppression de postes|Der Stellenabbau soll sozialverträglich erfolgen.
+der Betriebsrat, ¨-e|le comité d'entreprise / CSE|Der Betriebsrat muss der Versetzung zustimmen.
+die Kündigungsfrist, -en|le délai de préavis|Die Kündigungsfrist beträgt drei Monate zum Quartalsende.
+die Probezeit|la période d'essai|In der Probezeit gilt eine verkürzte Kündigungsfrist.
+das Arbeitszeugnis, -se|le certificat de travail (avec appréciation)|Ein gutes Arbeitszeugnis ist in Deutschland sehr wichtig.
+die Gehaltsvorstellung, -en|les prétentions salariales|Bitte nennen Sie uns Ihre Gehaltsvorstellung.
+die Zuständigkeit, -en|la compétence, la responsabilité (périmètre)|Das fällt nicht in meine Zuständigkeit.
+der Ansprechpartner, -|l'interlocuteur, le contact|Wer ist der Ansprechpartner auf Kundenseite?
+die Schnittstelle, -n|l'interface (entre services ou systèmes)|Ich arbeite an der Schnittstelle zwischen Finance und IT.
+die Abstimmung, -en ; sich abstimmen|la concertation ; se coordonner|Lass uns uns vor dem Termin kurz abstimmen.
+die Rücksprache halten|consulter, en référer à|Ich halte Rücksprache mit meiner Vorgesetzten und melde mich.
+der Vorgesetzte, -n|le supérieur hiérarchique|Mein Vorgesetzter ist diese Woche im Urlaub.
+der Termin, -e|le rendez-vous, l'échéance|Können wir den Termin auf Donnerstag verschieben?
+die Frist, -en ; fristgerecht|le délai ; dans les délais|Die Unterlagen wurden fristgerecht eingereicht.
+die Tagesordnung, -en|l'ordre du jour|Der Punkt steht nicht auf der Tagesordnung.
+das Protokoll, -e|le compte rendu (de réunion)|Wer führt heute Protokoll?
+etw. zur Sprache bringen|aborder, soulever (un sujet)|Ich möchte noch einen Punkt zur Sprache bringen.
+Bedenken äußern|émettre des réserves|Die Rechtsabteilung hat Bedenken geäußert.
+einen Kompromiss eingehen|accepter un compromis|Beide Seiten mussten einen Kompromiss eingehen.
+nachhaken|relancer, insister (sur une question)|Ich hake nächste Woche beim Kunden nach.
+etw. auf den Punkt bringen|résumer, aller droit au but|Um es auf den Punkt zu bringen: Wir sind zu teuer.
+die Entscheidungsvorlage, -n|la note de décision|Ich bereite eine Entscheidungsvorlage für den Vorstand vor.
+etw. umsetzen ; die Umsetzung|mettre en œuvre ; la mise en œuvre|Die Umsetzung des Projekts dauert sechs Monate.
+der Zeitplan, ¨-e|le calendrier, le planning|Wir liegen hinter dem Zeitplan.
+der Meilenstein, -e|le jalon|Der erste Meilenstein ist der Prototyp.
+die Stakeholder ; die Anspruchsgruppe, -n|les parties prenantes|Alle Anspruchsgruppen müssen früh eingebunden werden.
+die Wertschöpfung|la création de valeur|Ein Großteil der Wertschöpfung findet im Ausland statt.
+die Nachhaltigkeitsberichterstattung|le reporting extra-financier (CSRD)|Die Nachhaltigkeitsberichterstattung ist jetzt Pflicht.
+die Prüfung, -en ; prüfen|le contrôle, l'audit ; vérifier|Wir prüfen den Vertrag bis Freitag.
+die Stichprobe, -n|l'échantillon (audit)|Der Prüfer zieht eine Stichprobe von 25 Rechnungen.
+die Rechnung, -en ; in Rechnung stellen|la facture ; facturer|Die Beratungsleistung wird Ihnen gesondert in Rechnung gestellt.
+die Mahnung, -en|la relance (de paiement)|Nach der zweiten Mahnung geht der Fall ans Inkasso.
+die Umsatzsteuer|la TVA|Die Preise verstehen sich zuzüglich Umsatzsteuer.
+der Steuerberater, -|l'expert-comptable fiscal|Fragen Sie am besten Ihren Steuerberater.
+der Gesellschaftsvertrag|les statuts (de la société)|Laut Gesellschaftsvertrag braucht es eine Dreiviertelmehrheit.
+die GmbH ; die AG|la SARL ; la SA|Wir gründen zunächst eine GmbH.
+der Geschäftsführer, -|le gérant, le directeur général (GmbH)|Der Geschäftsführer haftet bei Insolvenzverschleppung persönlich.
+die Haftung|la responsabilité (juridique)|Die Haftung ist auf das Gesellschaftsvermögen beschränkt.
+die Vertraulichkeitsvereinbarung (NDA)|l'accord de confidentialité|Vor dem Datenraum muss die NDA unterschrieben sein.
+der Datenraum, ¨-e|la data room|Die Verträge liegen im virtuellen Datenraum.
+der Kaufpreis, -e ; die Kaufpreisanpassung|le prix d'acquisition ; l'ajustement de prix|Die Kaufpreisanpassung richtet sich nach dem Working Capital.
+das Risiko absichern ; die Absicherung|couvrir le risque ; la couverture|Das Währungsrisiko sichern wir mit Termingeschäften ab.
+die Börsennotierung ; börsennotiert|la cotation ; coté en bourse|Börsennotierte Unternehmen unterliegen der Ad-hoc-Pflicht.
+der Börsengang, ¨-e|l'introduction en bourse (IPO)|Der Börsengang wurde wegen der Marktlage verschoben.
+der Leerverkauf, ¨-e|la vente à découvert|Hedgefonds setzen mit Leerverkäufen auf fallende Kurse.
+die Kursschwankung, -en|la fluctuation des cours|Kursschwankungen gehören zum Aktienmarkt.
