@@ -1,0 +1,266 @@
+// Nouveautés v3 : budget temps, capture depuis la lecture, lecteur, photo, renouvellement.
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { open, mockClaude } from "./harness.mjs";
+const DAY = 864e5;
+const due = (n, deck = "alltag") => Object.fromEntries(Array.from({ length: n }, (_, i) => [`${deck}-${String(i).padStart(4, "0")}`, { st: 2, d: 5, s: 8, reps: 3, lapses: 0, last: Date.now() - 9 * DAY, due: Date.now() - DAY }]));
+const totals = `(()=>{const per=todayStats();let nw=0,due=0;for(const id of ORDER){nw+=per[id].newLeft;due+=per[id].due+per[id].learn;}return {nw,due,per};})()`;
+
+export async function budget_regle_les_mots_nouveaux_sur_le_temps({ browser, pageUrl }) {
+  // 10 min/jour, 70 % pour les cartes = 420 s ; 9 s par passage, 27 s par mot nouveau.
+  const A = await open(browser, pageUrl);
+  const a = await A.page.evaluate(totals); await A.ctx.close();
+  assert.equal(a.nw, 15, "jour sans révision : 420 / 27 = 15 mots nouveaux");
+  const B = await open(browser, pageUrl, { local: { cards: due(30) } });
+  const b = await B.page.evaluate(totals); await B.ctx.close();
+  assert.equal(b.due, 30); assert.equal(b.nw, 5, "30 révisions = 270 s, il reste 150 s = 5 mots nouveaux");
+  const C = await open(browser, pageUrl, { local: { cards: due(60) } });
+  const c = await C.page.evaluate(totals);
+  const txt = await C.page.locator(".steps").innerText(); await C.ctx.close();
+  assert.equal(c.nw, 0, "révisions au-delà du temps du jour : aucun mot nouveau");
+  assert.match(txt, /pas de mot nouveau aujourd'hui/);
+  const D = await open(browser, pageUrl, { local: { cards: due(60), settings: { budget: false, updated: 1 } } });
+  const d = await D.page.evaluate(totals); await D.ctx.close();
+  assert.ok(d.nw > 15, "budget désactivé : limites par deck, comme en v2");
+}
+
+export async function plafond_du_jour_stable_pendant_la_seance({ browser, pageUrl }) {
+  // Réviser ne doit pas faire apparaître des mots nouveaux en plus en cours de journée.
+  const { page, ctx } = await open(browser, pageUrl, { local: { cards: due(30) } });
+  const before = await page.evaluate(totals);
+  await page.click("#go");
+  for (let i = 0; i < 12; i++) { await page.keyboard.press("Space"); await page.keyboard.press("3"); }
+  const after = await page.evaluate(`(()=>{const per=todayStats();let nw=0,nt=0;for(const id of ORDER){nw+=per[id].newLeft;nt+=per[id].newToday;}return nw+nt;})()`);
+  await ctx.close();
+  assert.equal(after, before.nw, "mots nouveaux restants + déjà introduits = plafond initial");
+}
+
+export async function reglages_v2_intacts_remplaces_reglages_modifies_gardes({ browser, pageUrl }) {
+  const v2 = { zweig: 10, literatur: 3, wirtschaft: 5, alltag: 4, journal: 4, perso: 5 };
+  const A = await open(browser, pageUrl, { local: { settings: { newPerDay: v2, updated: 5 } } });
+  const a = await A.page.evaluate(`state.settings.newPerDay`); await A.ctx.close();
+  assert.deepEqual(a, { zweig: 10, literatur: 2, wirtschaft: 2, alltag: 3, journal: 4, perso: 5 });
+  const B = await open(browser, pageUrl, { local: { settings: { newPerDay: { ...v2, wirtschaft: 8 }, updated: 5 } } });
+  const b = await B.page.evaluate(`state.settings.newPerDay.wirtschaft`); await B.ctx.close();
+  assert.equal(b, 8, "un réglage modifié par l'utilisateur n'est pas touché");
+}
+
+export async function mot_croise_deja_dans_un_deck_passe_en_priorite({ browser, pageUrl }) {
+  const { page, ctx, errors } = await open(browser, pageUrl);
+  await page.click('[data-v="lesen"]');
+  await page.fill("#qw", "Ungeduld"); await page.click("#qf button[type=submit]");
+  const sheet = await page.locator("#sheet").innerText();
+  assert.match(sheet, /die Ungeduld/); assert.match(sheet, /l'impatience/); assert.match(sheet, /pas encore appris/);
+  await page.click("#shprio");
+  const r = await page.evaluate(`(()=>{const k=CARDS.find(c=>c.d==="die Ungeduld").key;const q=buildQueue();return {prio:!!state.prio[k],first:q.main[0]===k,c:(state.log[dayKey()]||{}).c,hidden:document.getElementById("sheet").hidden};})()`);
+  // Une forme fléchie retrouve aussi sa carte.
+  await page.fill("#qw", "erschütterte"); await page.click("#qf button[type=submit]");
+  const infl = await page.locator("#sheet").innerText();
+  await ctx.close();
+  assert.deepEqual(r, { prio: true, first: true, c: 1, hidden: true });
+  assert.match(infl, /erschüttern/);
+  assert.deepEqual(errors, []);
+}
+
+export async function mot_inconnu_traduit_par_claude_garde_phrase_et_source({ browser, pageUrl }) {
+  const ai = [{ d: "die Zumutung, -en", f: "l'exigence déraisonnable, l'affront", note: "Registre courant." }];
+  const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }) });
+  await page.click('[data-v="lesen"]');
+  await page.waitForSelector("#exo"); // Claude disponible
+  await page.fill("#qw", "Zumutung");
+  await page.click(".ctx summary"); await page.fill("#qc", "Das ist doch eine Zumutung!");
+  await page.click("#qf button[type=submit]");
+  await page.waitForFunction(`document.getElementById("shfr")&&document.getElementById("shfr").value.length>3`);
+  const prompt = await page.evaluate(`window.__prompts[0].input`);
+  await page.click("#shf button[type=submit]");
+  const r = await page.evaluate(`(()=>{const c=state.custom[0];const q=buildQueue();return {d:c.d,f:c.f,e:c.e,src:c.src,prio:!!state.prio[c.id],first:q.main[0]===c.id,log:(state.log[dayKey()]||{}).c};})()`);
+  await page.waitForTimeout(2200);
+  const meta = JSON.parse(await page.evaluate(`window.__store["data/users/u1/p-meta"]`));
+  await ctx.close();
+  assert.match(prompt, /Zumutung/); assert.match(prompt, /Das ist doch eine Zumutung!/);
+  assert.deepEqual(r, { d: "die Zumutung, -en", f: "l'exigence déraisonnable, l'affront", e: "Das ist doch eine Zumutung!", src: { title: "Zweig, chap. 2" }, prio: true, first: true, log: 1 });
+  assert.equal(meta.custom[0].src.title, "Zweig, chap. 2", "la source est synchronisée");
+  assert.deepEqual(errors, []);
+}
+
+export async function sans_claude_la_capture_reste_possible_a_la_main({ browser, pageUrl }) {
+  const { page, ctx, errors } = await open(browser, pageUrl);
+  await page.click('[data-v="lesen"]');
+  assert.equal(await page.locator("#exo").count(), 0, "pas de bouton Claude sans Claude");
+  assert.equal(await page.locator("#photo").count(), 0);
+  await page.fill("#qw", "Zumutung"); await page.selectOption("#qs", "presse"); await page.click("#qf button[type=submit]");
+  await page.fill("#shfr", "l'affront"); await page.click("#shf button[type=submit]");
+  const c = await page.evaluate(`state.custom[0]`);
+  await ctx.close();
+  assert.equal(c.d, "Zumutung"); assert.equal(c.f, "l'affront"); assert.equal(c.src.title, "Journal");
+  assert.deepEqual(errors, []);
+}
+
+const ARTICLE = "Die Koalition streitet über den Haushalt. Der Minister wies die Vorwürfe als haltlos zurück.\n\nViele Bürger empfinden die Pläne als Zumutung. Die Opposition spricht von einem Offenbarungseid.";
+
+export async function coller_un_texte_lire_et_capturer({ browser, pageUrl }) {
+  const store = {};
+  const A = await open(browser, pageUrl, { claude: mockClaude({ store }), local: { cards: { "journal-0000": { st: 1, d: 5, s: 1, reps: 1, last: Date.now(), due: Date.now() + 6e5, step: 0 } } } });
+  const page = A.page;
+  await page.waitForFunction(`!!sync.db`);
+  await page.click('[data-v="lesen"]'); await page.click("#paste");
+  await page.fill("#pt", "Streit um den Haushalt"); await page.fill("#pb", ARTICLE); await page.click("#pf button[type=submit]");
+  await page.waitForSelector("#reader .w");
+  const marks = await page.evaluate(`({learn:[...document.querySelectorAll("#reader .w-l")].map(e=>e.textContent),deck:[...document.querySelectorAll("#reader .w-u")].map(e=>e.textContent),paras:document.querySelectorAll("#reader p").length})`);
+  assert.deepEqual(marks.learn, ["Koalition"], "mot en cours d'apprentissage surligné");
+  assert.ok(marks.deck.includes("Haushalt") && marks.deck.includes("Opposition"), "mots des decks repérés : " + marks.deck);
+  assert.equal(marks.paras, 2);
+  assert.ok(!marks.deck.includes("Der") && !marks.deck.includes("über"), "pas d'article ni de mot-outil repéré : " + marks.deck);
+  // Mot des decks : traduction immédiate, sans Claude.
+  await page.click('#reader .w:text-is("Haushalt")');
+  assert.match(await page.locator("#sheet").innerText(), /le budget/);
+  await page.keyboard.press("Escape");
+  // Mot inconnu : ajout à la main, la phrase du texte devient l'exemple.
+  await page.click('#reader .w:text-is("Offenbarungseid")');
+  await page.fill("#shd", "der Offenbarungseid"); await page.fill("#shfr", "l'aveu d'échec"); await page.click("#shf button[type=submit]");
+  const c = await page.evaluate(`state.custom[0]`);
+  assert.equal(c.e, "Die Opposition spricht von einem Offenbarungseid.");
+  assert.equal(c.src.title, "Streit um den Haushalt"); assert.ok(c.src.t);
+  assert.equal(await page.locator('#reader .w-u:text-is("Offenbarungseid")').count(), 1, "le mot capturé est maintenant repéré dans le texte");
+  await page.click("#readit");
+  assert.equal(await page.evaluate(`(state.log[dayKey()]||{}).t`), 1);
+  await page.waitForTimeout(2300);
+  const keys = Object.keys(await page.evaluate(`window.__store`));
+  assert.ok(keys.some(k => k.endsWith("p-texts")) && keys.some(k => k.includes("p-tx-")), "index et corps du texte synchronisés : " + keys);
+  Object.assign(store, await page.evaluate(`window.__store`)); // le « serveur » survit à l'appareil A
+  await A.ctx.close();
+  // Deuxième appareil, cache vide : le texte et son corps reviennent du serveur.
+  const B = await open(browser, pageUrl, { claude: mockClaude({ store }), local: {} });
+  await B.page.waitForFunction(`!!sync.db && state.texts.length===1`);
+  await B.page.click('[data-v="lesen"]'); await B.page.click(".trow");
+  await B.page.waitForSelector("#reader .w");
+  const body = await B.page.locator("#reader").innerText();
+  assert.match(body, /Offenbarungseid/);
+  // Suppression : le texte part du serveur, le mot capturé reste.
+  await B.page.click("#deltext"); await B.page.click("#deltext");
+  await B.page.waitForTimeout(2300);
+  const after = await B.page.evaluate(`({keys:Object.keys(window.__store),texts:state.texts.length,custom:state.custom.length})`);
+  await B.ctx.close();
+  assert.ok(!after.keys.some(k => k.includes("p-tx-")), "corps supprimé du serveur");
+  assert.deepEqual([after.texts, after.custom], [0, 1]);
+  assert.deepEqual([...A.errors, ...B.errors], []);
+}
+
+export async function claude_propose_les_mots_utiles_d_un_texte({ browser, pageUrl }) {
+  const ai = [[{ d: "die Zumutung, -en", f: "l'affront", e: "Viele Bürger empfinden die Pläne als Zumutung." }, { d: "der Haushalt, -e", f: "le budget", e: "Die Koalition streitet über den Haushalt." }, { d: 5 }, { d: "haltlos", f: "sans fondement", e: "…" }]];
+  const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }) });
+  await page.click('[data-v="lesen"]'); await page.waitForSelector("#exo");
+  await page.evaluate(b => { const t = addText({ title: "Test", kind: "presse", body: b }); openText(t.id); }, ARTICLE);
+  await page.click("#ext");
+  await page.waitForSelector("[data-pick]");
+  const rows = await page.locator(".gloss .withacts").allInnerTexts();
+  assert.equal(rows.length, 3, "entrée mal formée écartée");
+  assert.match(rows[1], /déjà dans Presse/);
+  await page.check('[data-pick="0"]'); await page.click("#addpick");
+  const r = await page.evaluate(`state.custom.map(c=>[c.d,c.e,c.src.title])`);
+  await ctx.close();
+  assert.deepEqual(r, [["die Zumutung, -en", "Viele Bürger empfinden die Pläne als Zumutung.", "Test"]], "seuls les mots cochés sont ajoutés");
+  assert.deepEqual(errors, []);
+}
+
+export async function photo_d_une_page_devient_un_texte({ browser, pageUrl }) {
+  const ai = [{ title: "", text: "Sofort erscheint der Diener – sonderbar, er scheint gar nicht erstaunt.\n\nIch war zu erregt." }];
+  const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }) });
+  await page.click('[data-v="lesen"]'); await page.waitForSelector("#photo");
+  const png = "/tmp/claude-0/ww-page.png"; fs.mkdirSync("/tmp/claude-0", { recursive: true });
+  fs.writeFileSync(png, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64"));
+  await page.setInputFiles("#photoin", png);
+  await page.waitForSelector("#reader .w");
+  const r = await page.evaluate(`({n:state.texts.length,kind:state.texts[0].kind,images:window.__prompts[0].images,known:[...document.querySelectorAll("#reader .w-u")].map(e=>e.textContent)})`);
+  await ctx.close();
+  assert.equal(r.n, 1); assert.equal(r.kind, "livre"); assert.equal(r.images, 1, "la photo est envoyée à Claude");
+  assert.ok(r.known.includes("sonderbar") && r.known.includes("erregt"), "mots du deck Zweig repérés : " + r.known);
+  assert.deepEqual(errors, []);
+}
+
+export async function renouveler_un_deck_ajoute_des_mots_revisables({ browser, pageUrl }) {
+  const store = {};
+  const ai = [[{ d: "die Stichwahl, -en", f: "le second tour (scrutin)", e: "In der Stichwahl treten die beiden Bestplatzierten an." }, { d: "die Koalition", f: "doublon", e: "x" }, { d: "der Wahlkreis, -e", f: "la circonscription", e: "Sie gewann ihren Wahlkreis direkt." }]];
+  const A = await open(browser, pageUrl, { claude: mockClaude({ store, ai }) });
+  const page = A.page;
+  await page.waitForFunction(`!!sync.db`);
+  await page.click('[data-v="decks"]'); await page.waitForSelector("#gengo");
+  const before = await page.evaluate(`reserve("journal")`);
+  await page.click('[data-gt="Élections et sondages"]'); await page.click("#gengo");
+  await page.waitForFunction(`state.gen.journal.length===2`);
+  const r = await page.evaluate(`({ids:state.gen.journal.map(c=>c.id),th:state.gen.journal[0].th,res:reserve("journal"),deck:BYKEY[state.gen.journal[0].id].deck,known:/koalition/.test(window.__prompts[0].input)})`);
+  assert.equal(r.res, before + 2, "le doublon est écarté"); assert.equal(r.deck, "journal"); assert.equal(r.th, "Élections et sondages");
+  assert.ok(r.known, "Claude reçoit la liste des mots déjà présents");
+  // Réviser un mot généré : sa progression va dans le document du deck.
+  await page.evaluate(`state.cards[state.gen.journal[0].id]=schedule(undefined,3,Date.now());markDirty("journal");flush()`);
+  await page.waitForTimeout(2300);
+  const s = await page.evaluate(`window.__store`);
+  assert.equal(JSON.parse(s["data/users/u1/p-gen-journal"]).cards.length, 2);
+  assert.ok(JSON.parse(s["data/users/u1/p-journal"]).cards[r.ids[0]]);
+  Object.assign(store, s);
+  await A.ctx.close();
+  // Autre appareil : les mots générés arrivent ; en supprimer un ne le fait pas revenir.
+  const B = await open(browser, pageUrl, { claude: mockClaude({ store }), local: {} });
+  await B.page.waitForFunction(`!!sync.db && state.gen.journal.length===2`);
+  await B.page.evaluate(id => deleteCustom(id), r.ids[1]);
+  await B.page.waitForTimeout(2300); for (const k of Object.keys(store)) delete store[k]; Object.assign(store, await B.page.evaluate(`window.__store`)); await B.ctx.close();
+  const C = await open(browser, pageUrl, { claude: mockClaude({ store }), local: { gen: { journal: [{ id: r.ids[1], d: "der Wahlkreis, -e", f: "x", e: "", u: 1 }] } } });
+  await C.page.waitForFunction(`!!sync.db`); await C.page.waitForTimeout(600);
+  const left = await C.page.evaluate(`state.gen.journal.map(c=>c.id)`); await C.ctx.close();
+  assert.deepEqual(left, [r.ids[0]]);
+  assert.deepEqual([...A.errors, ...B.errors, ...C.errors], []);
+}
+
+export async function erreur_de_claude_ne_casse_rien({ browser, pageUrl }) {
+  const ai = [{ __error: "rate_limited" }, { __error: "not_granted" }];
+  const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }) });
+  await page.click('[data-v="decks"]'); await page.waitForSelector("#gengo");
+  await page.click("#gengo");
+  await page.waitForFunction(`/Trop de demandes/.test(document.getElementById("toast").textContent)`);
+  await page.click('[data-v="lesen"]'); await page.fill("#qw", "Zumutung"); await page.click("#qf button[type=submit]");
+  await page.waitForFunction(`/refusé/.test(document.getElementById("sheet").textContent)`);
+  await page.fill("#shfr", "l'affront"); await page.click("#shf button[type=submit]");
+  const n = await page.evaluate(`state.custom.length`);
+  await ctx.close();
+  assert.equal(n, 1, "la saisie manuelle reste possible après un refus");
+  assert.deepEqual(errors, []);
+}
+
+export async function temps_passe_mesure_et_annulable({ browser, pageUrl }) {
+  const { page, ctx } = await open(browser, pageUrl);
+  await page.click("#go"); await page.waitForTimeout(300);
+  await page.keyboard.press("Space"); await page.keyboard.press("3");
+  const ms = await page.evaluate(`(state.log[dayKey()]||{}).ms||0`);
+  await page.click("#undo");
+  const back = await page.evaluate(`(state.log[dayKey()]||{}).ms||0`);
+  await ctx.close();
+  assert.ok(ms >= 250 && ms < 60000, "durée enregistrée : " + ms); assert.equal(back, 0);
+}
+
+export async function sauvegarde_v3_aller_retour({ browser, pageUrl }) {
+  const { page, ctx } = await open(browser, pageUrl);
+  const r = await page.evaluate(b => {
+    const t = addText({ title: "T", kind: "presse", body: b });
+    captureWord("die Zumutung", "l'affront", "Satz.", { t: t.id, title: "T" });
+    state.gen.journal.push({ id: "journal-gabc0", d: "die Stichwahl", f: "le second tour", e: "", th: "x", u: 5 });
+    const data = { app: "wortwerk", v: 3, settings: state.settings, cards: state.cards, log: state.log, custom: state.custom, deleted: state.deleted, gen: { ...state.gen, pirate: [{ id: "x" }] }, texts: [...state.texts, { id: "../evil", title: "x" }], prio: state.prio, bodies: { [t.id]: b, autre: "x" } };
+    const s = sanitizeBackup(JSON.parse(JSON.stringify(data)));
+    return { texts: s.texts.map(x => x.title), bodies: Object.values(s.bodies), gen: Object.keys(s.gen), g: s.gen.journal.map(c => c.id), src: s.custom[0].src.title, prio: Object.keys(s.prio).length, c: s.log[dayKey()].c, min: s.settings.minutes };
+  }, ARTICLE);
+  await ctx.close();
+  assert.deepEqual(r, { texts: ["T"], bodies: [ARTICLE], gen: ["alltag", "journal"], g: ["journal-gabc0"], src: "T", prio: 1, c: 1, min: 10 });
+}
+
+export async function lecteur_et_fiche_sans_debordement_mobile({ browser, pageUrl }) {
+  const { page, ctx, errors } = await open(browser, pageUrl, { viewport: { width: 360, height: 760 } });
+  await page.click('[data-v="lesen"]');
+  await page.evaluate(b => { const t = addText({ title: "Bundesverfassungsgerichtsentscheidung zur Schuldenbremse", kind: "presse", body: b + " Donaudampfschifffahrtsgesellschaftskapitänsmütze." }); openText(t.id); }, ARTICLE);
+  await page.waitForSelector("#reader .w");
+  await page.click('#reader .w:text-is("Zumutung")');
+  const over = await page.evaluate(`document.documentElement.scrollWidth - document.documentElement.clientWidth`);
+  const box = await page.locator("#sheet").boundingBox();
+  await ctx.close();
+  assert.ok(over <= 0, "le lecteur déborde de " + over + "px");
+  assert.ok(box.x >= 0 && box.x + box.width <= 360, "la fiche tient dans l'écran");
+  assert.deepEqual(errors, []);
+}

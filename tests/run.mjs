@@ -10,7 +10,7 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith(".test.mjs")).sort())
   for (const [name, fn] of Object.entries(mod)) {
     if (only && !name.includes(only) && !f.includes(only)) continue;
     try { await fn({ browser, pageUrl }); pass++; console.log("  ok  ", f, "›", name); }
-    catch (e) { fail++; console.log("  FAIL", f, "›", name, "\n       ", String(e.message || e).split("\n").slice(0, 4).join("\n        ")); }
+    catch (e) { fail++; console.log("  FAIL", f, "›", name, "\n       ", String(e.message || e).split("\n").slice(0, 24).join("\n        ")); }
   }
 }
 await browser.close();

@@ -164,6 +164,45 @@ button,select,input,textarea{font:inherit;color:inherit}
 .done .big{font-family:var(--serif);font-size:32px}
 .empty{text-align:center;padding:8px 0 2px}
 code{font-size:13px;background:var(--accent-soft);padding:1px 4px;border-radius:4px}
+/* v3 : routine du jour, lecteur, fiche de mot */
+.steps{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.steps li>div{min-width:0;display:grid}
+.check{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.check.ok{background:var(--good);border-color:var(--good);color:var(--surface)}
+.forecast.weeks b{background:color-mix(in srgb,var(--good) 18%,var(--surface));border-top-color:var(--good)}
+.quick{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+.quick input,.quick select,.ctx textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;min-width:0;width:100%}
+.quick input{font-family:var(--serif);font-size:17px}
+.quick input:focus,.quick select:focus,.ctx textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.ctx{margin-top:8px}.ctx summary{cursor:pointer;list-style:none;display:inline-block}.ctx summary::-webkit-details-marker{display:none}.ctx textarea{margin-top:6px}
+.tlist{padding-block:4px;display:grid}
+.trow{display:grid;gap:2px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;cursor:pointer;min-width:0}
+.trow:last-child{border-bottom:0}
+.trow .tt{font-family:var(--serif);font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.trow:hover .tt{color:var(--accent)}
+.trow .sub{font-size:13px;color:var(--muted)}
+.reader{font-family:var(--serif);font-size:18px;line-height:1.75;padding:20px 18px;overflow-wrap:anywhere;hyphens:auto}
+h2{overflow-wrap:anywhere}
+.reader p{margin:0 0 1em}.reader p:last-child{margin-bottom:0}
+.w{cursor:pointer;border-radius:3px;padding:1px 0}
+.reader .w:hover{background:var(--accent-soft)}
+.w-l{background:var(--accent-soft)}
+.w-u{text-decoration:underline dotted var(--muted);text-underline-offset:4px}
+.note .w{cursor:default}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;min-height:36px;font-size:13px;cursor:pointer;color:var(--muted);transition:border-color .12s,color .12s,background-color .12s}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:500}
+.backdrop{position:fixed;inset:0;background:rgba(10,14,20,.38);z-index:20}
+.sheet{position:fixed;left:0;right:0;margin-inline:auto;bottom:0;width:min(680px,100%);max-height:85vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));z-index:21;box-shadow:0 -14px 40px -20px rgba(0,0,0,.45);display:grid;gap:12px;animation:rise .18s ease-out}
+.shhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.shtoken{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.shword{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.shfr{font-family:var(--serif);font-size:19px}
+.sheet .ex{font-size:15px}
+.sheet .field{margin-bottom:10px}
+.toast{z-index:30}
+@media (max-width:440px){.quick{grid-template-columns:minmax(0,1fr) auto}.quick input{grid-column:1/-1}.steps li{grid-template-columns:auto 1fr}.steps li .btn{grid-column:2;justify-self:start}.reader{font-size:17px;padding:16px 14px}}
 @media (max-width:520px){.gloss>div.withacts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gloss>div.withacts .acts{grid-column:1/-1;justify-content:flex-start;margin-top:-4px}}
 @media (max-width:440px){.today{grid-template-columns:1fr}.today .btn{width:100%}.today .big{font-size:36px}.grades{gap:6px}.grades button{font-size:14px;padding:8px 2px}.kpis b{font-size:19px}.card{padding:24px 18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -176,12 +215,14 @@ code{font-size:13px;background:var(--accent-soft);padding:1px 4px;border-radius:
   </header>
   <nav class="tabs" role="tablist" id="tabs" aria-label="Sections">
     <button role="tab" id="tab-heute" aria-controls="view" data-v="heute" aria-selected="true">Aujourd'hui</button>
-    <button role="tab" id="tab-lesen" aria-controls="view" data-v="lesen" aria-selected="false" tabindex="-1">Lecture</button>
+    <button role="tab" id="tab-lesen" aria-controls="view" data-v="lesen" aria-selected="false" tabindex="-1">Lire</button>
     <button role="tab" id="tab-decks" aria-controls="view" data-v="decks" aria-selected="false" tabindex="-1">Decks</button>
     <button role="tab" id="tab-neu" aria-controls="view" data-v="neu" aria-selected="false" tabindex="-1">Ajouter</button>
   </nav>
   <main id="view" role="tabpanel" aria-labelledby="tab-heute"></main>
 </div>
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-label="Fiche du mot" hidden></aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script id="decks-data" type="application/json">/*DECKS*/</script>
@@ -190,14 +231,16 @@ code{font-size:13px;background:var(--accent-soft);padding:1px 4px;border-radius:
 /* ---------- Données ---------- */
 const DECKS = JSON.parse(document.getElementById("decks-data").textContent);
 const ORDER = ["zweig","literatur","wirtschaft","alltag","journal","perso"];
-const DEFAULT_NEW = {zweig:10, literatur:3, wirtschaft:5, alltag:4, journal:4, perso:5};
+const V2_NEW = {zweig:10, literatur:3, wirtschaft:5, alltag:4, journal:4, perso:5}; // réglages par défaut de la v2
+const DEFAULT_NEW = {zweig:10, literatur:2, wirtschaft:2, alltag:3, journal:4, perso:5}; // v3 : livre, presse et courant d'abord
+const GEN_DECKS = ["alltag","journal"]; // decks renouvelables : Claude y ajoute des mots à la demande
 const META = {
-  zweig:{label:"Lecture", sub:"Ungeduld des Herzens — Zweig"},
+  zweig:{label:"Zweig", sub:"Ungeduld des Herzens"},
   literatur:{label:"Literatur", sub:"Verbes de parole, regard, émotions"},
   wirtschaft:{label:"Wirtschaft", sub:"Entreprise, finance, réunions"},
-  alltag:{label:"Alltag", sub:"Allemand du quotidien"},
-  journal:{label:"Journal", sub:"Langue de la presse"},
-  perso:{label:"Perso", sub:"Tes mots ajoutés"}
+  alltag:{label:"Courant", sub:"Allemand de tous les jours"},
+  journal:{label:"Presse", sub:"Langue des journaux"},
+  perso:{label:"Mes mots", sub:"Capturés en lisant ou ajoutés à la main"}
 };
 const DAY = 864e5, MIN = 6e4;
 const LEECH = 6; // nombre d'oublis à partir duquel une carte est signalée « difficile »
@@ -246,55 +289,83 @@ function schedule(c, g, now){
 function fmtIvl(ms){const m=ms/MIN; if(m<60)return Math.max(1,Math.round(m))+" min"; const h=m/60; if(h<24)return Math.round(h)+" h"; const d=h/24; if(d<30)return Math.round(d)+" j"; if(d<365)return (d/30).toFixed(1).replace(".0","")+" mois"; return (d/365).toFixed(1).replace(".0","")+" an";}
 
 /* ---------- État ---------- */
-const LS_KEY="wortwerk.v1", LS_DIRTY="wortwerk.dirty";
+const LS_KEY="wortwerk.v1", LS_DIRTY="wortwerk.dirty", LS_PLAN="wortwerk.plan";
 const state={
-  settings:{retention:0.9, chapter:2, newPerDay:{...DEFAULT_NEW}, enabled:{zweig:true,literatur:true,wirtschaft:true,alltag:true,journal:true,perso:true}, prod:{}, boost:null, updated:0},
+  settings:{retention:0.9, chapter:2, newPerDay:{...DEFAULT_NEW}, enabled:{zweig:true,literatur:true,wirtschaft:true,alltag:true,journal:true,perso:true}, prod:{}, boost:null, minutes:10, budget:true, updated:0},
   cards:{},   // id -> état FSRS
   log:{},     // "AAAA-MM-JJ" -> {r:réponses hors nouvelles, n:nouvelles, v:révisions (cartes mûres), a:oublis parmi v}
   custom:[],  // cartes perso {id,d,f,e,u:dernière modification}
-  deleted:{}, // id perso supprimé -> date (empêche la résurrection par la synchronisation)
+  deleted:{}, // id supprimé (mot perso, mot généré, texte) -> date (empêche la résurrection par la synchronisation)
+  gen:{alltag:[],journal:[]}, // mots générés par Claude {id,d,f,e,th:thème,u}
+  texts:[],   // index des lectures {id,title,kind,at,u,w:nombre de mots,read:jour}
+  prio:{},    // clé de carte -> date : à présenter en premier
 };
+// Premier passage en v3 : les réglages par défaut de la v2, s'ils n'ont jamais été touchés, cèdent la place à ceux de la v3.
+function migrateDefaults(){
+  const s=state.settings; if(s.v3)return;
+  if(Object.keys(V2_NEW).every(k=>s.newPerDay[k]===V2_NEW[k])) s.newPerDay={...DEFAULT_NEW};
+  s.v3=1;
+}
 function dayKey(t=Date.now()){const d=new Date(t-4*3600e3);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function dayEnd(){const d=new Date(Date.now()-4*3600e3);d.setHours(28,0,0,0);return d.getTime();}
 
 function allCards(){
   const out=[];
   for(const id of ORDER){
-    const base = id==="perso" ? state.custom : (DECKS[id]?.cards||[]);
+    const base = id==="perso" ? state.custom : (state.gen[id] ? [...(DECKS[id]?.cards||[]),...state.gen[id]] : (DECKS[id]?.cards||[]));
     for(const c of base){ out.push({...c,deck:id,key:c.id}); if(state.settings.prod[id]) out.push({...c,deck:id,key:c.id+"~p",prod:true}); }
   }
   return out;
 }
 let CARDS=[], BYKEY={};
-function rebuildIndex(){CARDS=allCards();BYKEY=Object.fromEntries(CARDS.map(c=>[c.key,c]));}
+function rebuildIndex(){CARDS=allCards();BYKEY=Object.fromEntries(CARDS.map(c=>[c.key,c]));WIDX=null;}
 
 /* ---------- Persistance : cache local + stockage synchronisé ---------- */
 function lsLoad(){try{const raw=localStorage.getItem(LS_KEY);return raw?JSON.parse(raw):null;}catch(e){return null;}}
-function lsSave(){try{localStorage.setItem(LS_KEY,JSON.stringify({settings:state.settings,cards:state.cards,log:state.log,custom:state.custom,deleted:state.deleted}));}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS_KEY,JSON.stringify({settings:state.settings,cards:state.cards,log:state.log,custom:state.custom,deleted:state.deleted,gen:state.gen,texts:state.texts,prio:state.prio}));}catch(e){}}
+// Corps des textes : hors de l'état principal (un document par texte, chargé à l'ouverture).
+const txKey=id=>"wortwerk.tx."+id;
+function txGet(id){try{return localStorage.getItem(txKey(id))||"";}catch(e){return "";}}
+function txPut(id,body){try{localStorage.setItem(txKey(id),body);}catch(e){}}
+function txDel(id){try{localStorage.removeItem(txKey(id));}catch(e){}}
+function unionById(a,b){const m=new Map((a||[]).map(c=>[c.id,c]));for(const c of b||[]){if(!c||typeof c.id!=="string")continue;const cur=m.get(c.id);if(!cur||(c.u||0)>(cur.u||0))m.set(c.id,c);}return [...m.values()];}
+const LOG_CORE=["r","n","v","a"], LOG_EXTRA=["c","t","ms"];
 function mergeInto(src){
   if(!src||typeof src!=="object")return;
   if(src.settings && (src.settings.updated||0)>=(state.settings.updated||0)) state.settings={...state.settings,...src.settings,newPerDay:{...state.settings.newPerDay,...(src.settings.newPerDay||{})},enabled:{...state.settings.enabled,...(src.settings.enabled||{})},prod:{...(src.settings.prod||state.settings.prod||{})}};
   for(const [k,v] of Object.entries(src.cards||{})){const cur=state.cards[k]; if(!cur||(v.last||0)>(cur.last||0)) state.cards[k]=v;}
-  for(const [k,v] of Object.entries(src.log||{})){const cur=state.log[k]||{}; const o={}; for(const f of ["r","n","v","a"]) o[f]=Math.max(cur[f]||0,(v&&v[f])||0); state.log[k]=o;}
+  for(const [k,v] of Object.entries(src.log||{})){const cur=state.log[k]||{}; const o={}; for(const f of LOG_CORE) o[f]=Math.max(cur[f]||0,(v&&v[f])||0); for(const f of LOG_EXTRA){const m=Math.max(cur[f]||0,(v&&v[f])||0); if(m)o[f]=m;} state.log[k]=o;}
   for(const [k,v] of Object.entries(src.deleted||{})) state.deleted[k]=Math.max(state.deleted[k]||0,+v||0);
-  if(Array.isArray(src.custom)){
-    const byId=new Map(state.custom.map(c=>[c.id,c]));
-    for(const c of src.custom){const cur=byId.get(c.id); if(!cur||(c.u||0)>(cur.u||0)) byId.set(c.id,c);}
-    state.custom=[...byId.values()];
-  }
-  state.custom=state.custom.filter(c=>!state.deleted[c.id]);
+  for(const [k,v] of Object.entries(src.prio||{})) state.prio[k]=Math.max(state.prio[k]||0,+v||0);
+  if(Array.isArray(src.custom)) state.custom=unionById(state.custom,src.custom);
+  if(src.gen&&typeof src.gen==="object") for(const id of GEN_DECKS) if(Array.isArray(src.gen[id])) state.gen[id]=unionById(state.gen[id],src.gen[id]);
+  if(Array.isArray(src.texts)) state.texts=unionById(state.texts,src.texts);
+  const alive=c=>!state.deleted[c.id];
+  state.custom=state.custom.filter(alive); state.texts=state.texts.filter(alive);
+  for(const id of GEN_DECKS) state.gen[id]=state.gen[id].filter(alive);
 }
 const sync={db:null,uid:null,dirty:new Set(),inflight:new Set(),timer:null,chain:Promise.resolve(),fails:0};
 try{(JSON.parse(localStorage.getItem(LS_DIRTY)||"[]")||[]).forEach(n=>sync.dirty.add(n));}catch(e){}
 function saveDirty(){try{localStorage.setItem(LS_DIRTY,JSON.stringify([...new Set([...sync.dirty,...sync.inflight])]));}catch(e){}}
 function deckOfKey(k){const id=k.split("~")[0];return id.startsWith("perso-")?"perso":id.split("-")[0];}
+// Documents synchronisés : meta, un par deck (progression), texts (index des lectures), gen-<deck> (mots générés), tx-<id> (corps d'un texte).
+const SYNC_NAMES=["meta",...ORDER,"texts",...GEN_DECKS.map(d=>"gen-"+d)];
 const docPath=n=>`data/users/${sync.uid}/p-${n}`;
 function docPayload(name){
-  if(name==="meta") return {settings:state.settings,log:state.log,custom:state.custom,deleted:state.deleted};
+  if(name==="meta") return {settings:state.settings,log:state.log,custom:state.custom,deleted:state.deleted,prio:state.prio};
+  if(name==="texts") return {texts:state.texts};
+  if(name.startsWith("gen-")) return {cards:state.gen[name.slice(4)]||[]};
+  if(name.startsWith("tx-")) return {id:name.slice(3),body:txGet(name.slice(3))};
   const cards={}; for(const [k,v] of Object.entries(state.cards)) if(deckOfKey(k)===name) cards[k]=v;
   return {cards};
 }
-function remoteToState(name,d){return name==="meta"?{settings:d.settings,log:d.log,custom:d.custom,deleted:d.deleted}:{cards:d.cards||{}};}
+function remoteToState(name,d){
+  if(name==="meta") return {settings:d.settings,log:d.log,custom:d.custom,deleted:d.deleted,prio:d.prio||{}};
+  if(name==="texts") return {texts:d.texts||[]};
+  if(name.startsWith("gen-")) return {gen:{[name.slice(4)]:d.cards||[]}};
+  if(name.startsWith("tx-")){const id=name.slice(3); if(d.body&&!txGet(id)) txPut(id,String(d.body)); return {};}
+  return {cards:d.cards||{}};
+}
 // Comparaison indépendante de l'ordre des clés (évite des écritures inutiles).
 function stable(v){return JSON.stringify(v,(k,x)=>x&&typeof x==="object"&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,kk)=>(o[kk]=x[kk],o),{}):x);}
 function markDirty(...names){lsSave(); names.forEach(n=>sync.dirty.add(n)); saveDirty(); if(sync.db) scheduleFlush(1500);}
@@ -306,10 +377,17 @@ function flush(){
     let failed=null;
     for(const n of names){
       try{
-        // Lire avant d'écrire : un autre appareil a pu écrire entre-temps ; on fusionne au lieu d'écraser.
-        const ref=sync.db.doc(docPath(n)), snap=await ref.get();
-        if(snap.exists){mergeInto(remoteToState(n,snap.data()||{})); rebuildIndex(); lsSave();}
-        await ref.set(docPayload(n));
+        const ref=sync.db.doc(docPath(n));
+        if(n.startsWith("tx-")){
+          // Corps d'un texte : écrit une fois, supprimé avec le texte.
+          const id=n.slice(3);
+          if(state.deleted[id]) await ref.delete(); else if(txGet(id)) await ref.set(docPayload(n));
+        }else{
+          // Lire avant d'écrire : un autre appareil a pu écrire entre-temps ; on fusionne au lieu d'écraser.
+          const snap=await ref.get();
+          if(snap.exists){mergeInto(remoteToState(n,snap.data()||{})); rebuildIndex(); lsSave();}
+          await ref.set(docPayload(n));
+        }
       }catch(e){sync.dirty.add(n); failed=e;}
       sync.inflight.delete(n);
     }
@@ -325,6 +403,7 @@ function flush(){
   return sync.chain;
 }
 function setSync(kind,msg){const el=document.getElementById("sync");el.className="sync "+(kind==="ok"?"ok":kind==="warn"?"warn":"");el.textContent=msg||(kind==="ok"?"Synchronisé":kind==="warn"?"Hors ligne":"Sur cet appareil");}
+const idle=()=>!document.activeElement||!document.activeElement.matches("input,textarea,select");
 async function connect(){
   const use=window.claude&&window.claude.use;
   if(!use){setSync("local","Sur cet appareil uniquement");return;}
@@ -335,27 +414,37 @@ async function connect(){
   const timeout=setTimeout(()=>setSync("warn","Synchronisation lente…"),10000);
   try{
     sync.uid=uid;
-    const names=["meta",...ORDER];
+    const names=SYNC_NAMES;
     const snaps=await Promise.all(names.map(n=>db.doc(docPath(n)).get()));
     clearTimeout(timeout);
     const raw={};
     snaps.forEach((s,i)=>{if(s.exists) raw[names[i]]=s.data()||{};});
     for(const n of names) if(raw[n]) mergeInto(remoteToState(n,raw[n]));
-    rebuildIndex(); lsSave();
+    migrateDefaults(); rebuildIndex(); lsSave();
     // Pousse ce qui diffère du serveur : révisions faites hors ligne ou avant la fin de la connexion.
     const hasLocal=Object.keys(state.cards).length||state.custom.length||Object.keys(state.log).length||state.settings.updated;
     for(const n of names){
       const local=docPayload(n);
-      if(raw[n]){ if(stable(local)!==stable(remoteToState(n,raw[n]))) sync.dirty.add(n); }
-      else if(n==="meta"?hasLocal:Object.keys(local.cards).length) sync.dirty.add(n);
+      if(raw[n]){ if(stable(remoteToState(n,local))!==stable(remoteToState(n,raw[n]))) sync.dirty.add(n); }
+      else if(n==="meta"?hasLocal:n==="texts"?local.texts.length:Object.keys(local.cards).length) sync.dirty.add(n);
     }
     sync.db=db; saveDirty();
     if(sync.dirty.size) flush(); else setSync("ok");
-    // Ne pas effacer une saisie en cours.
-    if(!document.activeElement||!document.activeElement.matches("input,textarea,select")) render();
+    // Ne pas effacer une saisie en cours, ni une fiche ouverte.
+    if(idle()&&!sheetCtx) render();
   }catch(e){clearTimeout(timeout);sync.db=db;setSync("warn","Pas de connexion — gardé sur cet appareil");}
 }
 window.addEventListener("online",()=>{sync.fails=0;flush();});
+// Capacités facultatives de claude.ai : Claude (traduction, génération, photo) et voix.
+let AI=null, AI_IMG=null, TTS=null;
+function cap(name){try{return window.claude&&window.claude.use?window.claude.use(name).catch(()=>null):Promise.resolve(null);}catch(e){return Promise.resolve(null);}}
+async function initCaps(){
+  cap("tts").then(t=>{TTS=t;});
+  const s=await cap("sample"); if(!s)return;
+  AI=s; try{const l=await s.limits();AI_IMG=l&&l.images||null;}catch(e){}
+  if(!session&&idle()&&!sheetCtx) render();
+}
+function aiError(e){const c=e&&e.code;return c==="not_granted"?"Accès à Claude refusé pour cette page":c==="rate_limited"?"Trop de demandes — réessaie dans une minute":c==="invalid_json"?"Réponse illisible — réessaie":"Claude est indisponible pour l'instant";}
 
 /* ---------- File du jour ---------- */
 function bookEligible(c){return c.deck!=="zweig"||(c.c||0)<=state.settings.chapter+1;}
@@ -365,21 +454,56 @@ function canIntroduce(c){
   if(c.prod){const b=state.cards[c.id];return !!b&&(b.st===2||b.st===-1);}
   return true;
 }
-function newLimit(id){const b=state.settings.boost;let n=state.settings.newPerDay[id]||0;if(id==="zweig"&&b&&b.day===dayKey())n=Math.max(n,b.n||0);return n;}
-function newOrder(list){return list.sort((a,b)=>a.deck==="zweig"?((a.c-b.c)||((b.n||0)-(a.n||0))):0);}
+const boosted=()=>{const b=state.settings.boost;return !!(b&&b.day===dayKey());};
+function newLimit(id){const b=state.settings.boost;let n=state.settings.newPerDay[id]||0;if(id==="zweig"&&boosted())n=Math.max(n,b.n||0);return n;}
+// Mots marqués « à apprendre en priorité » d'abord ; pour le livre, chapitre par chapitre puis par fréquence.
+function newOrder(list){return list.sort((a,b)=>((state.prio[b.key]?1:0)-(state.prio[a.key]?1:0))||(a.deck==="zweig"?((a.c-b.c)||((b.n||0)-(a.n||0))):0));}
+
+/* Budget temps : le nombre de mots nouveaux du jour se déduit du temps disponible une fois les révisions comptées. */
+const READ_SHARE=0.3;  // part du temps quotidien réservée à la lecture
+const NEW_COST=3;      // une carte nouvelle coûte environ trois passages le premier jour
+function cardSecs(){ // durée moyenne réelle d'un passage de carte sur 14 jours, sinon 9 s
+  let ms=0,n=0; for(let i=0;i<14;i++){const l=state.log[dayKey(Date.now()-i*DAY)]; if(l&&l.ms){ms+=l.ms;n+=(l.r||0)+(l.n||0);}}
+  return n>=40?Math.min(30,Math.max(4,ms/n/1000)):9;
+}
+const cardBudgetSecs=()=>state.settings.minutes*60*(1-READ_SHARE);
+function dayCap(dueNow,newToday){ // plafond de mots nouveaux pour aujourd'hui, figé au premier calcul de la journée
+  const day=dayKey(), min=state.settings.minutes; let p=null;
+  try{p=JSON.parse(localStorage.getItem(LS_PLAN)||"null");}catch(e){}
+  if(p&&p.day===day&&p.min===min) return p.cap;
+  const sec=cardSecs(), cap=Math.min(40,Math.max(0,Math.floor((cardBudgetSecs()-dueNow*sec)/(sec*NEW_COST)))+newToday);
+  try{localStorage.setItem(LS_PLAN,JSON.stringify({day,min,cap}));}catch(e){}
+  return cap;
+}
 function todayStats(){
   const end=dayEnd(), today=dayKey(), per={};
-  for(const id of ORDER) per[id]={due:0,learn:0,newAvail:0,newToday:0,total:0,mature:0,known:0,seen:0,leech:0};
+  for(const id of ORDER) per[id]={due:0,learn:0,newAvail:0,prioAvail:0,newToday:0,total:0,mature:0,known:0,seen:0,leech:0};
   for(const c of CARDS){
     const p=per[c.deck]; p.total++;
     const s=state.cards[c.key];
-    if(!s){ if(canIntroduce(c)) p.newAvail++; continue;}
+    if(!s){ if(canIntroduce(c)){p.newAvail++; if(state.prio[c.key])p.prioAvail++;} continue;}
     if(s.st===-1){p.known++;continue;}
     p.seen++; if(s.st===2&&s.s>21)p.mature++; if((s.lapses||0)>=LEECH)p.leech++;
     if(s.firstDay===today) p.newToday++;
     if(s.due<=end){ if(s.st===2)p.due++; else p.learn++; }
   }
-  for(const id of ORDER){const p=per[id]; p.newLeft=state.settings.enabled[id]?Math.max(0,Math.min(p.newAvail,newLimit(id)-p.newToday)):0; if(!state.settings.enabled[id]){p.due=0;p.learn=0;}}
+  const on=id=>state.settings.enabled[id];
+  let due=0,newToday=0;
+  for(const id of ORDER){const p=per[id]; if(!on(id)){p.due=0;p.learn=0;} due+=p.due+p.learn; newToday+=p.newToday; p.want=on(id)?Math.max(0,Math.min(p.newAvail,newLimit(id)-p.newToday)):0; p.newLeft=p.want;}
+  if(state.settings.budget){
+    let left=Math.max(0,dayCap(due,newToday)-newToday);
+    const give={}; ORDER.forEach(id=>give[id]=0);
+    const take=(id,n)=>{n=Math.max(0,Math.min(n,per[id].want-give[id],left));give[id]+=n;left-=n;};
+    for(const id of ORDER) take(id,per[id].prioAvail);   // 1. mots demandés explicitement
+    take("perso",per.perso.want);                        // 2. mots capturés en lisant
+    while(left>0){                                       // 3. le reste, au prorata des réglages par deck
+      let best=null,bs=Infinity;
+      for(const id of ORDER){const w=state.settings.newPerDay[id]||0; if(!w||give[id]>=per[id].want)continue; const sc=(give[id]+per[id].newToday+1)/w; if(sc<bs){bs=sc;best=id;}}
+      if(!best)break; take(best,1);
+    }
+    for(const id of ORDER) per[id].newLeft=give[id];
+    if(boosted()) per.zweig.newLeft=per.zweig.want; // « tout préparer aujourd'hui » passe outre le budget
+  }
   return per;
 }
 function buildQueue(){
@@ -396,12 +520,15 @@ function buildQueue(){
     fresh.push(...pool.slice(0,per[id].newLeft).map(c=>c.key));
   }
   // entrelacer : une nouvelle toutes les 3 révisions, decks mélangés
-  const fr=interleaveDecks(fresh), q=[];
+  // les mots demandés ou capturés passent en tête des nouveautés
+  const fr=[...fresh.filter(k=>state.prio[k]),...interleaveDecks(fresh.filter(k=>!state.prio[k]))], q=[];
   let i=0,j=0; while(i<rev.length||j<fr.length){ for(let k=0;k<3&&i<rev.length;k++)q.push(rev[i++]); if(j<fr.length)q.push(fr[j++]); }
   return {main:q, learn};
 }
 function interleaveDecks(keys){const by={};keys.forEach(k=>{const d=BYKEY[k].deck;(by[d]=by[d]||[]).push(k);});const out=[];let more=true;while(more){more=false;for(const d of ORDER){if(by[d]&&by[d].length){out.push(by[d].shift());more=true;}}}return out;}
 function recallRate(days=30){let v=0,a=0;for(let i=0;i<days;i++){const l=state.log[dayKey(Date.now()-i*DAY)];if(l){v+=l.v||0;a+=l.a||0;}}return {v,a,pct:v?Math.round((1-a/v)*100):null};}
+// Réserve : mots nouveaux encore disponibles dans un deck renouvelable.
+function reserve(id){return CARDS.filter(c=>c.deck===id&&!c.prod&&!state.cards[c.key]).length;}
 
 /* ---------- Vues ---------- */
 const $=s=>document.querySelector(s);
@@ -450,25 +577,48 @@ function renderHeute(){
   const fcHtml=fc.map((v,i)=>`<div title="${fmtDate(end+i*DAY,{weekday:"long",day:"numeric",month:"long"})} : ${plural(v,"révision")}"><span class="num">${v}</span><b style="height:${Math.round(v/mx*40)+2}px"></b>${i===0?"demain":fmtDate(end+i*DAY+3600e3,{weekday:"short"})}</div>`).join("");
   const rr=recallRate(), seen=ORDER.reduce((n,id)=>n+per[id].seen,0), mature=ORDER.reduce((n,id)=>n+per[id].mature,0);
   const total=due+nw;
+  // Routine du jour : cartes puis lecture, dans le temps que tu t'es fixé.
+  const sec=cardSecs(), min=state.settings.minutes, est=Math.round((due+nw*NEW_COST)*sec/60), spent=Math.round((tl.ms||0)/6e4);
+  const cardsDone=!total&&doneToday>0, readDone=(tl.c||0)+(tl.t||0)>0, over=state.settings.budget&&due*sec>cardBudgetSecs();
+  const readMin=Math.max(1,Math.round(min*READ_SHARE));
+  const step=(ok,n)=>`<span class="check${ok?" ok":""}" aria-hidden="true">${ok?"✓":n}</span>`;
+  // Semaines : mots nouveaux appris par semaine (8 dernières, lundi → dimanche)
+  const weeks=[]; for(let w=7;w>=0;w--){let n=0,c=0;for(let d=0;d<7;d++){const back=w*7+wd-d; if(back<0)continue; const l=state.log[dayKey(now-back*DAY)]; if(l){n+=l.n||0;c+=l.c||0;}} weeks.push({n,c,t:now-(w*7+wd)*DAY});}
+  const wmx=Math.max(1,...weeks.map(w=>w.n));
+  const weeksHtml=weeks.map((w,i)=>`<div title="Semaine du ${fmtDate(w.t,{day:"numeric",month:"long"})} : ${plural(w.n,"mot nouveau","mots nouveaux")}${w.c?`, dont ${w.c} tiré${w.c>1?"s":""} de tes lectures`:""}"><span class="num">${w.n}</span><b style="height:${Math.round(w.n/wmx*40)+2}px"></b>${i===7?"cette sem.":fmtDate(w.t,{day:"numeric",month:"numeric"})}</div>`).join("");
+  const captured=state.custom.filter(c=>c.src).length;
+  // Réserve des decks renouvelables : prévenir avant qu'ils soient vides.
+  const low=GEN_DECKS.filter(id=>state.settings.enabled[id]&&(state.settings.newPerDay[id]||0)>0&&reserve(id)<10);
   view.innerHTML=`
-  <section class="panel today">
-    <div><div class="big num">${total}<small>${total>1?"cartes":"carte"} aujourd'hui</small></div>
-    <div class="streak">${total?`${plural(nw,"nouvelle")}, ${plural(due,"révision")}`:(fc[0]?`Tout est à jour. Demain : ${plural(fc[0],"révision")}.`:"Tout est à jour.")}${doneToday?` · ${doneToday} faite${doneToday>1?"s":""} aujourd'hui`:""}</div></div>
-    <button class="btn" id="go" ${total?"":"disabled"}>${doneToday&&total?"Continuer":total?"Commencer":"Rien à réviser"}</button>
+  <section class="panel">
+    <div class="today">
+      <div><div class="big num">${total}<small>${total>1?"cartes":"carte"} aujourd'hui</small></div>
+      <div class="streak">${total?`${plural(nw,"nouvelle")}, ${plural(due,"révision")} · environ ${Math.max(1,est)} min`:(fc[0]?`Tout est à jour. Demain : ${plural(fc[0],"révision")}.`:"Tout est à jour.")}${doneToday?` · ${doneToday} faite${doneToday>1?"s":""} aujourd'hui`:""}</div></div>
+      <button class="btn" id="go" ${total?"":"disabled"}>${doneToday&&total?"Continuer":total?"Commencer":"Rien à réviser"}</button>
+    </div>
+    <ol class="steps" aria-label="Routine du jour">
+      <li>${step(cardsDone,1)}<div><b>Cartes</b><span class="note">${cardsDone?"Fait.":total?`Révisions d'abord, mots nouveaux ensuite.${over?" Les révisions dépassent déjà ton temps du jour : pas de mot nouveau aujourd'hui.":""}`:"Rien à réviser pour l'instant."}</span></div></li>
+      <li>${step(readDone,2)}<div><b>Lecture, ${readMin} min</b><span class="note">${readDone?`Fait : ${tl.c?plural(tl.c,"mot capturé","mots capturés"):"texte lu"}.`:"Quelques pages de Zweig ou un article. Note un ou deux mots sur lesquels tu butes : ils passent en tête de tes prochaines cartes."}</span></div>${readDone?"":`<button class="btn ghost small" id="toread">Lire</button>`}</li>
+    </ol>
+    <p class="note" style="margin-top:10px">Temps passé sur les cartes aujourd'hui : <b class="num">${spent} min</b> sur ${min} prévues en tout. <button class="linkbtn" id="tomin">Changer</button></p>
   </section>
+  ${low.map(id=>`<div class="notice" style="margin-top:12px"><span>${META[id].label} : il reste ${plural(reserve(id),"mot nouveau","mots nouveaux")} en réserve.</span><button class="btn small" data-refill="${id}">Renouveler</button></div>`).join("")}
   <div class="kpis">
     <div><b>${st}</b><span>${st>1?"jours de suite":"jour de suite"}</span></div>
     <div><b>${rr.v>=10?rr.pct+" %":"—"}</b><span title="Part des révisions réussies sur 30 jours (objectif : ${Math.round(state.settings.retention*100)} %)">${rr.v>=10?"rappel sur 30 j":"rappel : pas encore assez de révisions"}</span></div>
     <div><b>${mature}<small class="muted" style="font-size:13px;font-family:var(--sans);font-weight:400"> / ${seen}</small></b><span>cartes solides / vues</span></div>
   </div>
+  <h3>Mots nouveaux par semaine <span class="aside">${captured?`${plural(captured,"mot tiré","mots tirés")} de tes lectures en tout`:""}</span></h3><div class="forecast weeks">${weeksHtml}</div>
   <h3>Par deck <span class="aside legend"><span class="n">nouvelles</span><span class="l">en cours</span><span class="r">à revoir</span></span></h3>
   <section class="panel decklist">${rows}</section>
   <h3>Activité, 15 dernières semaines <span class="aside">${plural(active,"jour actif","jours actifs")}</span></h3>
   <div class="heatwrap" role="img" aria-label="${plural(active,"jour actif","jours actifs")} sur les 15 dernières semaines"><div class="heatdays" aria-hidden="true"><span>lun</span><span></span><span>mer</span><span></span><span>ven</span><span></span><span>dim</span></div><div class="heat" aria-hidden="true">${heat.join("")}</div></div>
   <div class="heatlegend" aria-hidden="true">moins <i></i><i style="background:color-mix(in srgb,var(--good) 35%,var(--line))"></i><i style="background:color-mix(in srgb,var(--good) 65%,var(--line))"></i><i style="background:var(--good)"></i> plus</div>
-  <h3>Révisions prévues, 7 prochains jours</h3><div class="forecast">${fcHtml}</div>
-  ${state.settings.enabled.zweig?`<p class="note" style="margin-top:24px">Lecture en cours : chapitre ${state.settings.chapter}. Les mots du chapitre suivant arrivent en avance pour que tu les connaisses avant de les lire.</p>`:""}`;
+  <h3>Révisions prévues, 7 prochains jours</h3><div class="forecast">${fcHtml}</div>`;
   $("#go")?.addEventListener("click",startSession);
+  $("#toread")?.addEventListener("click",()=>setTab("lesen"));
+  $("#tomin").onclick=()=>{setTab("decks");$("#mins")?.scrollIntoView({block:"center"});$("#mins")?.focus();};
+  view.querySelectorAll("[data-refill]").forEach(b=>b.onclick=()=>{genDeck=b.dataset.refill;setTab("decks");$("#genbox")?.scrollIntoView({block:"center"});});
 }
 
 /* ---------- Session de révision ---------- */
@@ -483,7 +633,7 @@ function nextCard(){
   else if(session.main.length) key=session.main.shift();
   else if(session.learn.length) key=session.learn.shift();
   if(!key){finishSession();return;}
-  session.cur=key; session.shown=false; renderReview();
+  session.cur=key; session.shown=false; session.t0=Date.now(); renderReview();
 }
 function highlight(ex,word){
   if(!ex)return "";
@@ -499,7 +649,7 @@ function renderReview(){
   const c=BYKEY[session.cur]; if(!c){nextCard();return;}
   const s=state.cards[c.key]; const isNew=!s||!(s.st>0); const now=Date.now();
   const stateLbl=isNew?"nouvelle":s.st===2?"révision":"en apprentissage";
-  const src=c.deck==="zweig"?`<span class="src">Zweig, chapitre ${c.c}</span>`:"";
+  const src=c.deck==="zweig"?`<span class="src">Zweig, chapitre ${c.c}</span>`:c.src&&c.src.title?`<span class="src">Vu dans : ${esc(c.src.title)}</span>`:"";
   const masked=c.prod&&c.e?maskEx(c.e,c.d):"";
   const front=c.prod
     ? `<div class="word fr">${esc(c.f)}</div>${masked&&!session.shown?`<div class="ex">${masked}${src}</div>`:""}`
@@ -533,7 +683,10 @@ function renderReview(){
 function reveal(){session.shown=true;renderReview();$(".grades .g3")?.focus({preventScroll:true});}
 function speak(c){
   if(!c||(c.prod&&!session?.shown))return;
-  try{const u=new SpeechSynthesisUtterance(c.d.replace(/\(.*?\)|;.*$|,\s*-.*$/g,"")+(session&&session.shown&&c.e?". "+c.e:""));u.lang="de-DE";u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){toast("La synthèse vocale n'est pas disponible ici");}
+  const text=c.d.replace(/\(.*?\)|;.*$|,\s*-.*$/g,"")+(session&&session.shown&&c.e?". "+c.e:"");
+  const local=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){toast("La synthèse vocale n'est pas disponible ici");}};
+  // Voix de Claude si la page y a droit, sinon celle de l'appareil.
+  if(TTS) TTS.speak(text.slice(0,1900),{language:"de"}).catch(e=>{if(!e||(e.code!=="cancelled"&&e.code!=="busy"))local();}); else local();
 }
 function logDay(k,field,delta=1){state.log[k]=state.log[k]||{r:0,n:0};state.log[k][field]=Math.max(0,(state.log[k][field]||0)+delta);}
 function grade(g){
@@ -542,9 +695,11 @@ function grade(g){
   if(!prev||!(prev.st>0)){next.firstDay=day;fields.push("n");}
   else{fields.push("r"); if(prev.st===2){fields.push("v"); if(g===1)fields.push("a");}}
   fields.forEach(f=>logDay(day,f));
+  const ms=Math.min(60000,Math.max(0,now-(session.t0||now))); logDay(day,"ms",ms); // temps réel passé, plafonné à 1 min par carte
+  if(state.prio[key]) delete state.prio[key];
   state.cards[key]=next;
   const learning=next.st===1||next.st===3;
-  session.hist.push({key,prev,counted:!learning,day,fields,g});
+  session.hist.push({key,prev,counted:!learning,day,fields,g,ms});
   session.tally[g]++;
   if(learning){ if(next.due<=dayEnd()) session.learn.push(key); }
   else session.done++;
@@ -559,7 +714,7 @@ function markKnown(){
 function undo(){
   const h=session.hist.pop(); if(!h)return;
   if(h.prev) state.cards[h.key]=h.prev; else delete state.cards[h.key];
-  (h.fields||[]).forEach(f=>logDay(h.day,f,-1));
+  (h.fields||[]).forEach(f=>logDay(h.day,f,-1)); if(h.ms) logDay(h.day,"ms",-h.ms);
   if(h.g) session.tally[h.g]=Math.max(0,session.tally[h.g]-1);
   session.learn=session.learn.filter(k=>k!==h.key);
   if(session.cur&&session.cur!==h.key) session.main.unshift(session.cur);
@@ -588,14 +743,65 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="s"||e.key==="S") speak(BYKEY[session.cur]);
 });
 
-/* ---------- Lecture ---------- */
 let glossChap=null, glossQuery="";
-function renderLesen(){
+/* ---------- Lire : livre en cours, textes capturés, lecteur relié aux cartes ---------- */
+// Index des formes : retrouve la carte d'un mot rencontré dans un texte malgré la flexion.
+const SUFFIXES=["ern","est","ten","end","en","er","es","em","te","et","st","nd","e","n","s","t"];
+function forms(w){w=w.toLowerCase();const out=[w];for(const s of SUFFIXES) if(w.length-s.length>=4&&w.endsWith(s)) out.push(w.slice(0,-s.length));return out;}
+const STOP=new Set(["etwas","jemand","jemandem","jemanden","machen","werden","haben","lassen","gehen","kommen","stehen","nehmen","geben","halten","bringen","setzen","stellen","liegen","ziehen","einen","einem","einer","nicht","unter","gegen","durch","zwischen"]);
+let WIDX=null;
+function wordIndex(){
+  if(WIDX)return WIDX;
+  // Un nom (majuscule en allemand) ne répond qu'à un mot écrit avec une majuscule : « sprach » n'est pas « die Sprache ».
+  const idx=new Map(), late=[], put=(w,key)=>{const noun=isUpper(w); for(const f of forms(w)) if(!idx.has(f)) idx.set(f,{key,noun});};
+  for(const c of CARDS){ if(c.prod)continue;
+    for(const k of wordKeys(c.d,true)){
+      const parts=k.split(" ");
+      if(parts.length===1){ if(k.length>=4&&!STOP.has(k.toLowerCase())) put(k,c.key); }
+      else for(const p of parts) if(p.length>=6&&!STOP.has(p.toLowerCase())) late.push([p,c.key]);
+    }
+  }
+  for(const [p,key] of late) put(p,key);
+  return WIDX=idx;
+}
+const isUpper=w=>w[0]!==w[0].toLowerCase();
+function lookupKey(token){const idx=wordIndex(), up=isUpper(token);for(const f of forms(token)){const e=idx.get(f);if(e&&(up||!e.noun))return e.key;}return null;}
+function wordClass(key){const s=state.cards[key];return !s?"w-u":(s.st===2||s.st===-1)?"w-k":"w-l";}
+function splitSent(p){return p.split(/(?<=[.!?…»“"])\s+(?=[»«„"A-ZÄÖÜ0-9])/);}
+function wrapWords(s){
+  let out="",last=0;
+  for(const m of s.matchAll(/\p{L}+(?:-\p{L}+)*/gu)){
+    out+=esc(s.slice(last,m.index)); const w=m[0], k=w.length>2?lookupKey(w):null;
+    out+=`<span class="w${k?" "+wordClass(k):""}"${k?` data-k="${esc(k)}"`:""}>${esc(w)}</span>`; last=m.index+w.length;
+  }
+  return out+esc(s.slice(last));
+}
+function countWords(s){return (String(s).match(/\p{L}+/gu)||[]).length;}
+const KINDS={livre:"Livre",presse:"Presse",exercice:"Texte d'entraînement",autre:"Autre"};
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function addText({title,kind,body}){
+  body=String(body).replace(/\r/g,"").trim(); const id=newId("tx");
+  const t={id,title:(title||"").trim()||body.slice(0,48).replace(/\s+/g," ")+"…",kind:KINDS[kind]?kind:"autre",at:Date.now(),u:Date.now(),w:countWords(body)};
+  txPut(id,body); state.texts.push(t); markDirty("texts","tx-"+id); return t;
+}
+function deleteText(id){state.texts=state.texts.filter(t=>t.id!==id);state.deleted[id]=Date.now();txDel(id);markDirty("texts","meta","tx-"+id);}
+async function loadBody(id){
+  let b=txGet(id); if(b||!sync.db)return b;
+  try{const snap=await sync.db.doc(docPath("tx-"+id)).get(); if(snap.exists){b=String((snap.data()||{}).body||""); if(b)txPut(id,b);}}catch(e){}
+  return b;
+}
+const srcOf=t=>t?{t:t.id,title:t.title}:null;
+const bookSrc=()=>({title:`Zweig, chap. ${state.settings.chapter}`});
+
+let readerId=null, readerBody=null, pasteOpen=false, busy="", extract=null;
+function renderLesen(){ if(readerId&&state.texts.some(t=>t.id===readerId)) return renderReader(); readerId=null; renderLibrary(); }
+
+function renderLibrary(){
   const deck=DECKS.zweig, ch=state.settings.chapter, maxCh=deck.chapters+1;
   const chs=[]; for(let i=2;i<=maxCh;i++)chs.push(i);
   const byC={}; deck.cards.forEach(c=>{(byC[c.c]=byC[c.c]||[]).push(c);});
   const learned=c=>{const s=state.cards[c.id];return s&&(s.st===-1||s.st===2);};
-  if(glossChap==null)glossChap=Math.min(ch+1,maxCh);
+  if(glossChap==null)glossChap=ch;
   const grid=chs.map(i=>{const l=byC[i]||[];const k=l.filter(learned).length;return `<button class="chap${i===ch?" reading":""}" data-c="${i}" aria-current="${i===glossChap}" aria-label="Chapitre ${i}, ${plural(l.length,"mot")}, ${k} acquis"><b>${i}</b>${plural(l.length,"mot")}<div class="bar"><i style="width:${l.length?Math.round(k/l.length*100):0}%"></i></div></button>`;}).join("");
   const q=glossQuery.trim().toLowerCase();
   const list=(q?deck.cards.filter(c=>(c.d+" "+c.f).toLowerCase().includes(q)):(byC[glossChap]||[]));
@@ -603,14 +809,42 @@ function renderLesen(){
   // Mots encore jamais vus jusqu'au chapitre suivant (y compris les chapitres déjà lus : ils passent en premier)
   const unseen=deck.cards.filter(c=>c.c<=ch+1&&!state.cards[c.id]);
   const unseenNext=unseen.filter(c=>c.c===ch+1).length, before=unseen.length-unseenNext;
-  const b=state.settings.boost, boosted=b&&b.day===dayKey();
-  view.innerHTML=`<section class="panel book">
+  const b=state.settings.boost, isBoost=boosted();
+  const texts=[...state.texts].sort((a,b)=>b.at-a.at);
+  const capOf=id=>state.custom.filter(c=>c.src&&c.src.t===id).length;
+  const trow=t=>`<button class="trow" data-open="${esc(t.id)}"><span class="tt" lang="de">${esc(t.title)}</span><span class="sub">${KINDS[t.kind]||"Autre"} · ${fmtDate(t.at,{day:"numeric",month:"short"})} · ${plural(t.w||0,"mot")}${capOf(t.id)?` · ${plural(capOf(t.id),"capturé")}`:""}${t.read?" · lu":""}</span></button>`;
+  view.innerHTML=`
+  <section class="panel">
+    <h2>Un mot croisé en lisant</h2>
+    <p class="note" style="margin-bottom:12px">Tu lis sur papier : tape le mot. S'il est déjà dans tes decks, tu vois sa traduction tout de suite ; sinon ${AI?"Claude le traduit dans son contexte":"tu ajoutes sa traduction"}.</p>
+    <form id="qf" class="quick"><input id="qw" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" placeholder="z. B. Ungeduld" aria-label="Mot allemand" required>
+      <select id="qs" aria-label="Source"><option value="zweig">Zweig, chap. ${ch}</option><option value="presse">Journal</option><option value="autre">Autre</option></select>
+      <button class="btn" type="submit">Chercher</button></form>
+    <details class="ctx"><summary class="linkbtn">Ajouter la phrase où il apparaît</summary><textarea id="qc" rows="2" lang="de" placeholder="La phrase du livre ou de l'article (facultatif, améliore la traduction)" aria-label="Phrase de contexte"></textarea></details>
+  </section>
+  <h3>Lire un texte ici <span class="aside">chaque mot devient cliquable</span></h3>
+  <section class="panel">
+    <div class="row">
+      ${AI_IMG?`<button class="btn ghost" id="photo" ${busy?"disabled":""}>${busy==="photo"?"Lecture de la photo…":"Photographier une page"}</button><input type="file" id="photoin" accept="${esc((AI_IMG.mediaTypes||["image/*"]).join(","))}" capture="environment" hidden>`:""}
+      <button class="btn ghost" id="paste" aria-expanded="${pasteOpen}">Coller un texte</button>
+      ${AI?`<button class="btn ghost" id="exo" ${busy?"disabled":""}>${busy==="exo"?"Rédaction…":"Texte d'entraînement"}</button>`:""}
+    </div>
+    ${AI?"":`<p class="note" style="margin-top:10px">La photo d'une page et le texte d'entraînement demandent Claude, indisponible dans cette vue.</p>`}
+    ${AI?`<p class="note" style="margin-top:10px">Le texte d'entraînement est un court article fictif, écrit par Claude avec les mots que tu es en train d'apprendre.</p>`:""}
+    ${pasteOpen?`<form id="pf" style="margin-top:14px"><div class="field"><label for="pt">Titre</label><input id="pt" autocomplete="off" placeholder="Titre de l'article, ou « Zweig, p. 84 »"></div>
+      <div class="field"><label for="pk">Type</label><select id="pk"><option value="presse">Presse</option><option value="livre">Livre</option><option value="autre">Autre</option></select></div>
+      <div class="field"><label for="pb">Texte allemand</label><textarea id="pb" rows="7" lang="de" required placeholder="Colle ici l'article ou le passage."></textarea></div>
+      <button class="btn" type="submit">Enregistrer et lire</button></form>`:""}
+  </section>
+  ${texts.length?`<h3>Tes textes <span class="aside">${plural(texts.length,"texte")}</span></h3><section class="panel tlist">${texts.map(trow).join("")}</section>`:""}
+  <h3>Livre en cours</h3>
+  <section class="panel book">
     <div class="booktitle">${esc(deck.title)} <i>${esc(deck.author||"")}, 1939</i></div>
     <div><p class="muted" style="margin-bottom:8px">Je suis en train de lire le</p>
       <div class="stepper"><button id="cm" aria-label="Chapitre précédent" ${ch<=2?"disabled":""}>−</button><output class="num" aria-live="polite">chap. ${ch}</output><button id="cp" aria-label="Chapitre suivant" ${ch>=maxCh?"disabled":""}>+</button></div></div>
-    <p class="note">Le deck Lecture te présente les mots jusqu'au chapitre ${ch+1}, chapitre par chapitre, les plus fréquents d'abord. ${unseen.length?`Il reste <b>${unseen.length}</b> mot${unseen.length>1?"s":""} à découvrir${before?` (dont ${before} des chapitres précédents, qui passent en premier)`:""}.`:`Le chapitre ${ch+1} est prêt.`}</p>
-    ${boosted?`<div class="notice ok"><span>Aujourd'hui seulement : jusqu'à <b>${b.n}</b> nouvelles cartes Lecture.</span><button class="linkbtn" id="unboost">Revenir à ${state.settings.newPerDay.zweig} par jour</button></div>`
-      :`<div class="row"><button class="btn small" id="boost" ${unseen.length?"":"disabled"}>Tout préparer aujourd'hui</button><span class="note">${unseen.length?`Ajoute ${plural(unseen.length,"nouvelle carte","nouvelles cartes")} à la séance d'aujourd'hui${unseen.length>40?" — beaucoup de révisions à prévoir les jours suivants":""}. Ton réglage de ${state.settings.newPerDay.zweig} par jour ne change pas.`:"Rien à préparer."}</span></div>`}
+    <p class="note">Pour lire vite : garde le glossaire du chapitre ouvert pendant la lecture, sans chercher à tout mémoriser. Les cartes servent aux mots qui reviennent ; elles arrivent jusqu'au chapitre ${ch+1}, les plus fréquents d'abord. ${unseen.length?`Il reste <b>${unseen.length}</b> mot${unseen.length>1?"s":""} à découvrir${before?` (dont ${before} des chapitres précédents, qui passent en premier)`:""}.`:`Le chapitre ${ch+1} est prêt.`}</p>
+    ${isBoost?`<div class="notice ok"><span>Aujourd'hui seulement : jusqu'à <b>${b.n}</b> nouvelles cartes Zweig.</span><button class="linkbtn" id="unboost">Revenir au rythme habituel</button></div>`
+      :`<div class="row"><button class="btn ghost small" id="boost" ${unseen.length?"":"disabled"}>Tout préparer aujourd'hui</button><span class="note">${unseen.length?`Ajoute ${plural(unseen.length,"nouvelle carte","nouvelles cartes")} à la séance d'aujourd'hui, en plus de ton temps habituel${unseen.length>40?" — beaucoup de révisions à prévoir les jours suivants":""}.`:"Rien à préparer."}</span></div>`}
   </section>
   <h3>Glossaire par chapitre <span class="aside">à garder ouvert pendant la lecture</span></h3>
   <div class="chapgrid">${grid}</div>
@@ -618,18 +852,203 @@ function renderLesen(){
   <input class="search" id="gq" type="search" placeholder="Chercher un mot du livre (allemand ou français)" aria-label="Chercher dans le glossaire" value="${esc(glossQuery)}">
   <section class="gloss">${gl}</section>
   <p class="note" style="margin-top:20px">Texte : Projekt Gutenberg-DE. La numérotation des chapitres suit celle du site.</p>`;
-  const setCh=v=>{state.settings.chapter=Math.max(2,Math.min(maxCh,v));glossChap=Math.min(state.settings.chapter+1,maxCh);saved(`Lecture : chapitre ${state.settings.chapter}`);renderLesen();};
+  const setCh=v=>{state.settings.chapter=Math.max(2,Math.min(maxCh,v));glossChap=state.settings.chapter;saved(`Lecture : chapitre ${state.settings.chapter}`);renderLesen();};
   $("#cm").onclick=()=>setCh(ch-1); $("#cp").onclick=()=>setCh(ch+1);
-  $("#boost")?.addEventListener("click",()=>{const per=todayStats().zweig;state.settings.boost={day:dayKey(),n:per.newToday+unseen.length};saved(`Aujourd'hui : ${unseen.length} nouvelles cartes Lecture`);setTab("heute");});
-  $("#unboost")?.addEventListener("click",()=>{state.settings.boost=null;saved("Limite habituelle rétablie");renderLesen();});
+  $("#boost")?.addEventListener("click",()=>{const per=todayStats().zweig;state.settings.boost={day:dayKey(),n:per.newToday+unseen.length};saved(`Aujourd'hui : ${unseen.length} nouvelles cartes Zweig`);setTab("heute");});
+  $("#unboost")?.addEventListener("click",()=>{state.settings.boost=null;saved("Rythme habituel rétabli");renderLesen();});
   view.querySelectorAll(".chap").forEach(b=>b.onclick=()=>{glossChap=+b.dataset.c;glossQuery="";renderLesen();});
   bindSearch("#gq",v=>{glossQuery=v;},renderLesen);
+  $("#qf").onsubmit=ev=>{ev.preventDefault();const w=$("#qw").value.trim();if(!w)return;const k=$("#qs").value;
+    openSheet({token:w,sentence:$("#qc").value.trim(),src:k==="zweig"?bookSrc():{title:k==="presse"?"Journal":"Lecture"}});};
+  view.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openText(b.dataset.open));
+  $("#paste").onclick=()=>{pasteOpen=!pasteOpen;renderLesen();$("#pt")?.focus();};
+  $("#pf")?.addEventListener("submit",ev=>{ev.preventDefault();const body=$("#pb").value.trim();if(!body)return;const t=addText({title:$("#pt").value,kind:$("#pk").value,body});pasteOpen=false;toast("Texte enregistré");openText(t.id);});
+  $("#photo")?.addEventListener("click",()=>$("#photoin").click());
+  $("#photoin")?.addEventListener("change",photoToText);
+  $("#exo")?.addEventListener("click",trainingText);
 }
+async function openText(id){readerId=id;readerBody=null;extract=null;renderLesen();window.scrollTo(0,0);readerBody=await loadBody(id);if(readerId===id&&current==="lesen"&&!session)renderLesen();}
+
+function renderReader(){
+  const t=state.texts.find(x=>x.id===readerId), body=readerBody;
+  const mine=state.custom.filter(c=>c.src&&c.src.t===t.id);
+  let html="";
+  if(body==null) html=`<p class="muted">Chargement…</p>`;
+  else if(!body) html=`<p class="muted">Le texte n'est pas disponible sur cet appareil pour l'instant (pas de connexion ?).</p>`;
+  else html=body.split(/\n+/).filter(p=>p.trim()).map(p=>`<p>${splitSent(p.trim()).map(s=>`<span class="s">${wrapWords(s)}</span>`).join(" ")}</p>`).join("");
+  const ex=extract;
+  view.innerHTML=`<div class="rbar"><button class="linkbtn" id="back">← Tes textes</button><span>${KINDS[t.kind]||"Autre"} · ${fmtDate(t.at,{day:"numeric",month:"long"})}</span></div>
+  <h2 lang="de" style="margin:10px 0 4px">${esc(t.title)}</h2>
+  ${t.kind==="exercice"?`<p class="note">Texte d'entraînement fictif, écrit par Claude. Les faits et les noms ne renvoient à rien de réel.</p>`:""}
+  <p class="note" style="margin:6px 0 14px">Touche un mot pour le traduire ou l'ajouter. <span class="w w-l">Surligné</span> : en cours d'apprentissage. <span class="w w-u">Pointillé</span> : dans tes decks, pas encore appris.</p>
+  <article class="panel reader" lang="de" id="reader">${html}</article>
+  <div class="row" style="margin-top:14px">
+    ${AI&&body?`<button class="btn" id="ext" ${busy?"disabled":""}>${busy==="ext"?"Analyse…":"Proposer les mots utiles"}</button>`:""}
+    <button class="btn ghost" id="readit" ${t.read?"disabled":""}>${t.read?"Lu":"J'ai lu ce texte"}</button>
+    <button class="linkbtn${armed===t.id?" danger":""}" id="deltext">${armed===t.id?"Confirmer la suppression":"Supprimer le texte"}</button>
+  </div>
+  ${ex?`<h3>Mots proposés <span class="aside">${plural(ex.length,"mot")}</span></h3><section class="panel"><div class="gloss">${ex.map((c,i)=>`<div class="withacts"><span class="de" lang="de">${esc(c.d)}</span><span>${esc(c.f)}</span><span class="acts">${c.dup?`<span class="pill">déjà dans ${META[c.dup.deck].label}</span>`:c.added?`<span class="pill">ajouté</span>`:`<label class="toggle"><input type="checkbox" data-pick="${i}" ${c.pick?"checked":""}> garder</label>`}</span></div>`).join("")}</div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="addpick" ${ex.some(c=>c.pick&&!c.added&&!c.dup)?"":"disabled"}>Ajouter la sélection</button><span class="note">Garde peu de mots : ceux que tu veux vraiment retenir.</span></div></section>`:""}
+  ${mine.length?`<h3>Capturés dans ce texte <span class="aside">${plural(mine.length,"mot")}</span></h3><section class="gloss">${mine.map(c=>`<div><span class="de" lang="de">${esc(c.d)}</span><span>${esc(c.f)}</span></div>`).join("")}</section>`:""}`;
+  $("#back").onclick=()=>{readerId=null;armed=null;renderLesen();};
+  $("#reader").onclick=ev=>{const w=ev.target.closest(".w");if(!w)return;const s=w.closest(".s");openSheet({token:w.textContent,sentence:s?s.textContent.trim():"",src:srcOf(t),key:w.dataset.k||null});};
+  $("#readit").onclick=()=>{t.read=dayKey();t.u=Date.now();logDay(dayKey(),"t");markDirty("texts","meta");toast("Noté : lecture du jour faite");renderLesen();};
+  $("#deltext").onclick=()=>{if(armed!==t.id){armed=t.id;renderLesen();return;}armed=null;deleteText(t.id);readerId=null;toast("Texte supprimé (tes mots capturés restent)");renderLesen();};
+  $("#ext")?.addEventListener("click",()=>extractWords(t,body));
+  view.querySelectorAll("[data-pick]").forEach(i=>i.onchange=()=>{extract[+i.dataset.pick].pick=i.checked;$("#addpick").disabled=!extract.some(c=>c.pick&&!c.added&&!c.dup);});
+  $("#addpick")?.addEventListener("click",()=>{let n=0;for(const c of extract){if(!c.pick||c.added||c.dup)continue;captureWord(c.d,c.f,c.e,srcOf(t));c.added=true;n++;}toast(plural(n,"mot ajouté","mots ajoutés"));renderLesen();});
+}
+
+/* Fiche d'un mot : traduction hors ligne si le mot est déjà dans un deck, sinon Claude ou saisie manuelle. */
+let sheetCtx=null, sheetSeq=0;
+function captureWord(d,f,e,src){
+  const c=addCustom(d,f,e||"",src); state.prio[c.id]=Date.now(); logDay(dayKey(),"c"); rebuildIndex(); markDirty("meta"); return c;
+}
+function openSheet(ctx){
+  sheetCtx={ai:null,loading:false,err:"",...ctx};
+  if(!sheetCtx.key) sheetCtx.key=lookupKey(sheetCtx.token.replace(/^(der|die|das)\s+/i,""));
+  renderSheet();
+  if(!sheetCtx.key&&AI) translateInContext();
+}
+function closeSheet(changed){if(!sheetCtx)return;sheetCtx=null;sheetSeq++;$("#sheet").hidden=true;$("#backdrop").hidden=true;if(changed===true&&current==="lesen"&&!session)renderLesen();}
+async function translateInContext(){
+  const x=sheetCtx, seq=++sheetSeq; x.loading=true; x.err=""; renderSheet();
+  try{
+    const r=await AI.json(`Un francophone de niveau B2–C1 lit de l'allemand et bute sur « ${x.token} ».${x.sentence?`\nPhrase : « ${x.sentence.slice(0,600)} »`:""}${x.src&&x.src.title?`\nSource : ${x.src.title}.`:""}
+Réponds uniquement par un JSON {"d":"forme de dictionnaire : nom avec article et pluriel (« die Verhandlung, -en »), verbe à l'infinitif avec sa particule séparable recollée et sa rection utile","f":"traduction française du sens ${x.sentence?"dans cette phrase":"le plus courant"}, concise ; un second sens courant éventuel après « ; »","note":"une remarque brève si elle aide (registre, faux ami, construction), sinon chaîne vide"}`,{modelTier:"quick"});
+    if(seq!==sheetSeq||sheetCtx!==x)return;
+    if(r&&typeof r.d==="string"&&r.d.trim()) x.ai={d:r.d.trim().slice(0,120),f:String(r.f||"").trim().slice(0,200),note:String(r.note||"").trim().slice(0,200)};
+    else x.err="Réponse illisible — remplis à la main";
+  }catch(e){if(seq!==sheetSeq||sheetCtx!==x)return;x.err=aiError(e);}
+  x.loading=false; renderSheet();
+}
+function renderSheet(){
+  const x=sheetCtx, el=$("#sheet"); if(!x)return;
+  const card=x.key?BYKEY[x.key]:null, s=card?state.cards[card.key]:null;
+  const sent=x.sentence?`<p class="ex" lang="de">${highlight(x.sentence,x.token)}</p>`:"";
+  let bodyHtml;
+  if(card&&!x.other){
+    const status=!s?(state.prio[card.key]?"prévu en priorité":"pas encore appris"):s.st===-1?"marqué comme connu":s.st===2?"appris":"en cours d'apprentissage";
+    bodyHtml=`<p class="shword" lang="de">${esc(card.d)}</p><p class="shfr">${esc(card.f)}</p>
+      <p class="note">${META[card.deck].label}${card.deck==="zweig"?`, chapitre ${card.c}`:""} · ${status}</p>${sent}
+      <div class="row">${!s&&!state.prio[card.key]?`<button class="btn" id="shprio">Apprendre en priorité</button>`:""}<button class="btn ghost" id="shclose2">Fermer</button>${AI?`<button class="linkbtn" id="shother">Autre sens ici ? Demander à Claude</button>`:""}</div>`;
+  }else{
+    const d=x.ai?x.ai.d:x.token, f=x.ai?x.ai.f:"";
+    const dup=x.ai?findDuplicate(x.ai.d):null;
+    bodyHtml=`${sent}${x.loading?`<p class="muted" role="status">Traduction en cours…</p>`:""}${x.err?`<p class="note" style="color:var(--again)">${esc(x.err)}</p>`:""}
+      ${x.ai&&x.ai.note?`<p class="note">${esc(x.ai.note)}</p>`:""}
+      ${dup?`<p class="note">« ${esc(dup.d)} » existe déjà dans ${META[dup.deck].label} : ${esc(dup.f)}</p>`:""}
+      <form id="shf"><div class="field"><label for="shd">Allemand</label><input id="shd" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(d)}" required></div>
+      <div class="field"><label for="shfr">Français</label><input id="shfr" autocomplete="off" value="${esc(f)}" required ${x.loading?'placeholder="…"':""}></div>
+      <div class="row"><button class="btn" type="submit" ${x.loading?"disabled":""}>${dup?"Ajouter quand même":"Ajouter à mes mots"}</button><button class="btn ghost" type="button" id="shclose2">Fermer</button>${AI&&!x.loading&&(x.err||!x.ai)?`<button class="linkbtn" type="button" id="shretry">Traduire avec Claude</button>`:""}</div></form>`;
+  }
+  el.innerHTML=`<div class="shhead"><span class="shtoken" lang="de">${esc(x.token)}</span><button class="iconbtn" id="shclose" aria-label="Fermer">×</button></div>${bodyHtml}`;
+  el.hidden=false; $("#backdrop").hidden=false;
+  $("#shclose").onclick=()=>closeSheet(); $("#shclose2")?.addEventListener("click",()=>closeSheet());
+  $("#shprio")?.addEventListener("click",()=>{state.prio[card.key]=Date.now();logDay(dayKey(),"c");markDirty("meta");toast(`« ${card.d} » passera en premier`);closeSheet(true);});
+  $("#shother")?.addEventListener("click",()=>{x.other=true;translateInContext();});
+  $("#shretry")?.addEventListener("click",translateInContext);
+  $("#shf")?.addEventListener("submit",ev=>{ev.preventDefault();const d=$("#shd").value.trim(),f=$("#shfr").value.trim();if(!d||!f)return;captureWord(d,f,x.sentence,x.src);toast(`« ${d} » ajouté à tes mots`);closeSheet(true);});
+  if(!x.loading&&!card) $("#shfr")?.focus({preventScroll:true});
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheetCtx)closeSheet();});
+
+/* Claude : mots utiles d'un texte, photo d'une page, texte d'entraînement, renouvellement d'un deck. */
+async function extractWords(t,body){
+  busy="ext"; renderLesen();
+  try{
+    const r=await AI.json(`Voici un texte allemand lu par un francophone de niveau B2–C1.
+Choisis les 8 à 12 mots ou expressions du texte les plus utiles à mémoriser pour lui : assez fréquents en allemand pour resservir, mais probablement pas encore maîtrisés à ce niveau. Écarte les mots de base, les noms propres et les mots transparents pour un francophone.
+Pour chacun : "d" forme de dictionnaire (nom avec article et pluriel, verbe à l'infinitif avec rection utile), "f" traduction française du sens dans ce texte, concise, "e" la phrase exacte du texte où il apparaît (raccourcie si elle dépasse 25 mots).
+Réponds uniquement par un tableau JSON [{"d":"…","f":"…","e":"…"}].
+
+Texte :
+${body.slice(0,9000)}`,{modelTier:"default"});
+    extract=cleanEntries(r).map(c=>({...c,dup:findDuplicate(c.d),pick:false}));
+    if(!extract.length){extract=null;toast("Aucun mot proposé");}
+  }catch(e){toast(aiError(e));}
+  busy=""; if(readerId===t.id&&current==="lesen"&&!session)renderLesen();
+}
+function cleanEntries(r){
+  const out=[], seen=new Set();
+  for(const c of Array.isArray(r)?r:[]){
+    if(!c||typeof c.d!=="string"||typeof c.f!=="string")continue;
+    const d=c.d.trim().slice(0,120), f=c.f.trim().slice(0,200); if(!d||!f)continue;
+    const k=wordKeys(d)[0]; if(!k||seen.has(k))continue; seen.add(k);
+    out.push({d,f,e:typeof c.e==="string"?c.e.trim().slice(0,400):""});
+  }
+  return out;
+}
+async function shrink(file,max){
+  const bmp=await createImageBitmap(file), k=Math.min(1,2000/Math.max(bmp.width,bmp.height));
+  const cv=document.createElement("canvas"); cv.width=Math.round(bmp.width*k); cv.height=Math.round(bmp.height*k);
+  cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
+  for(const q of [0.85,0.7,0.5]){const b=await new Promise(r=>cv.toBlob(r,"image/jpeg",q)); if(b&&(!max||b.size<=max))return b;}
+  throw {code:"too_big"};
+}
+async function photoToText(ev){
+  const f=ev.target.files[0]; ev.target.value=""; if(!f||!AI)return;
+  busy="photo"; renderLesen();
+  try{
+    const img=await shrink(f,AI_IMG&&AI_IMG.maxBytes);
+    const r=await AI.json(`L'image est la photo d'une page imprimée en allemand (livre ou journal).
+Transcris fidèlement le texte allemand lisible, dans l'ordre de lecture, sans rien ajouter ni corriger. Recolle les mots coupés en fin de ligne. Ignore numéros de page, en-têtes courants, légendes et publicités.
+Réponds uniquement par un JSON {"title":"titre de l'article s'il est visible, sinon chaîne vide","text":"le texte, paragraphes séparés par une ligne vide"}. Si aucun texte allemand n'est lisible, renvoie {"title":"","text":""}.`,{images:[img],modelTier:"default"});
+    const text=r&&typeof r.text==="string"?r.text.trim():"";
+    if(text.length<20){toast("Texte illisible sur cette photo — rapproche-toi et évite les reflets");}
+    else{const t=addText({title:(r.title&&String(r.title).trim())||`Page photographiée, ${fmtDate(Date.now(),{day:"numeric",month:"long"})}`,kind:r.title?"presse":"livre",body:text});busy="";toast("Page transcrite — vérifie le texte, une photo peut contenir des erreurs");return openText(t.id);}
+  }catch(e){toast(e&&e.code==="too_big"?"Photo trop lourde":e&&e.code==="images_unavailable"?"L'envoi de photos n'est pas disponible ici":aiError(e));}
+  busy=""; if(current==="lesen"&&!session)renderLesen();
+}
+function learningWords(n){
+  const now=Date.now();
+  return CARDS.filter(c=>{if(c.prod)return false;const s=state.cards[c.key];return s&&s.st>0&&(s.st!==2||s.s<10);})
+    .sort((a,b)=>(state.cards[b.key].last||0)-(state.cards[a.key].last||0)).slice(0,n).map(c=>c.d.split(/[;,(]/)[0].trim());
+}
+async function trainingText(){
+  busy="exo"; renderLesen();
+  try{
+    const words=learningWords(10), th=THEMES.journal[Math.floor(Math.random()*THEMES.journal.length)];
+    const r=await AI.json(`Écris en allemand un court article d'entraînement à la lecture pour un francophone de niveau B2–C1, dans le style d'un quotidien allemand de qualité. Rubrique : ${th}.
+180 à 230 mots, 3 ou 4 paragraphes, phrases de longueur variée, vocabulaire de presse authentique.
+Le sujet est général et fictif : pas de personne réelle nommée, pas de citation attribuée, pas de chiffre présenté comme une statistique officielle.
+${words.length?`Emploie naturellement autant de ces mots que possible (sans les forcer) : ${words.join(" ; ")}.`:""}
+Réponds uniquement par un JSON {"title":"titre de l'article","text":"l'article, paragraphes séparés par une ligne vide"}.`,{modelTier:"default",cache:false});
+    const text=r&&typeof r.text==="string"?r.text.trim():"";
+    if(text.length<100) toast("Réponse illisible — réessaie");
+    else{const t=addText({title:String(r.title||"Texte d'entraînement").trim(),kind:"exercice",body:text});busy="";return openText(t.id);}
+  }catch(e){toast(aiError(e));}
+  busy=""; if(current==="lesen"&&!session)renderLesen();
+}
+const THEMES={
+  alltag:["Logement et voisinage","Santé et médecin","Administration et démarches","Travail et bureau","Courses et cuisine","Transports et voyages","Relations et émotions","Argent et banque","Loisirs et sorties","Expressions familières","Verbes à particule du quotidien","Téléphone et numérique"],
+  journal:["Politique intérieure","Europe et international","Économie et entreprises","Climat et énergie","Justice et police","Société et migration","Santé publique","Numérique et technologie","Culture et médias","Éducation et recherche","Conflits et diplomatie","Élections et sondages"]
+};
+// Thème par défaut : celui qui a reçu le moins de mots générés, pour varier.
+function nextTheme(deck){const n={};THEMES[deck].forEach(t=>n[t]=0);state.gen[deck].forEach(c=>{if(c.th in n)n[c.th]++;});return THEMES[deck].slice().sort((a,b)=>n[a]-n[b])[0];}
+async function generateWords(deck,theme){
+  const known=[...new Set(CARDS.filter(c=>!c.prod).map(c=>wordKeys(c.d)[0]).filter(Boolean))];
+  const press=deck==="journal";
+  const r=await AI.json(`Tu prépares des cartes de vocabulaire allemand pour un francophone de niveau B2–C1 qui ${press?"lit la presse allemande (Zeit, Süddeutsche, FAZ, Spiegel, Tagesschau)":"veut comprendre et parler l'allemand de tous les jours, naturel et idiomatique"}.
+Thème : ${theme}.
+Donne 15 entrées nouvelles, fréquentes ${press?"dans les articles de presse actuels":"dans la langue courante des natifs"} et vraiment utiles à ce niveau : noms, verbes avec leur rection, adjectifs, tournures figées. Pas de mots de débutant, pas de mots transparents pour un francophone.
+N'inclus aucun mot de cette liste, déjà connue de lui : ${known.join(", ")}.
+Pour chaque entrée : "d" forme de dictionnaire (nom avec article et pluriel, « die Verhandlung, -en » ; verbe à l'infinitif avec rection utile, « jdm etw. vorwerfen »), "f" traduction française concise (1 à 3 sens), "e" une phrase d'exemple allemande naturelle de 8 à 18 mots ${press?"au style d'un article de presse, sans personne réelle nommée":"telle qu'on la dirait à l'oral"}, contenant le mot.
+Réponds uniquement par un tableau JSON [{"d":"…","f":"…","e":"…"}].`,{modelTier:"default",cache:false});
+  const now=Date.now(); let n=0;
+  for(const c of cleanEntries(r)){
+    if(findDuplicate(c.d))continue;
+    state.gen[deck].push({id:`${deck}-g${now.toString(36)}${(n++).toString(36)}`,d:c.d,f:c.f,e:c.e,th:theme,u:now}); rebuildIndex();
+  }
+  if(n) markDirty("gen-"+deck);
+  return n;
+}
+
 // Recherche avec rendu différé et curseur conservé
 function bindSearch(sel,set,rerender){const el=$(sel);if(!el)return;el.oninput=()=>{set(el.value);clearTimeout(bindSearch.t);bindSearch.t=setTimeout(()=>{const pos=el.selectionStart;rerender();const n=$(sel);n.focus();n.setSelectionRange(pos,pos);},250);};}
 
 /* ---------- Decks ---------- */
-let browseDeck=null, browseQ="", browseLimit=200, editing=null, armed=null;
+let browseDeck=null, browseQ="", browseLimit=200, editing=null, armed=null, genDeck="journal", genTheme=null;
 function cardStatus(key){
   const s=state.cards[key]; if(!s) return {label:"",cls:""};
   if(s.st===-1) return {label:"connu",cls:""};
@@ -643,6 +1062,7 @@ function browseRows(list){
     const st=cardStatus(c.key), s=state.cards[c.key];
     const acts=[];
     if(c.deck==="perso"){acts.push(`<button class="linkbtn" data-editk="${esc(c.key)}">Modifier</button>`,`<button class="linkbtn${armed===c.key?" danger":""}" data-del="${esc(c.key)}">${armed===c.key?"Confirmer":"Supprimer"}</button>`);}
+    else if(isGen(c.key)) acts.push(`<button class="linkbtn${armed===c.key?" danger":""}" data-del="${esc(c.key)}">${armed===c.key?"Confirmer":"Supprimer"}</button>`);
     if(s&&s.st===-1) acts.push(`<button class="linkbtn" data-relearn="${esc(c.key)}" title="Remettre cette carte dans les nouvelles">Réapprendre</button>`);
     return `<div class="${acts.length?"withacts":""}"><span class="de" lang="de">${esc(c.d)}${st.label?`<span class="pill">${st.label}</span>`:""}${st.leech?'<span class="pill warn" title="Oubliée au moins '+LEECH+' fois : reformule-la ou ajoute un exemple">difficile</span>':""}</span><span>${esc(c.f)}</span>${acts.length?`<span class="acts">${acts.join("")}</span>`:""}</div>`;
   }).join("");
@@ -662,11 +1082,25 @@ function renderDecks(){
     <input class="search" id="bq" type="search" placeholder="Filtrer (allemand ou français)" aria-label="Filtrer les cartes" value="${esc(browseQ)}">
     <section class="gloss">${browseRows(list)}</section>${empty}
     ${list.length>browseLimit?`<div class="more"><button class="btn ghost small" id="moreb">Afficher ${Math.min(200,list.length-browseLimit)} de plus</button></div>`:""}`;}
-  view.innerHTML=`<p class="note" style="margin-bottom:12px">Le chiffre de droite fixe le nombre de mots nouveaux par jour pour chaque deck. Les révisions viennent en plus : compte environ 8 à 10 révisions quotidiennes par nouvelle carte au bout de quelques semaines.</p>
+  const sec=cardSecs(), capNow=Math.floor(cardBudgetSecs()/(sec*NEW_COST));
+  if(!GEN_DECKS.includes(genDeck))genDeck="journal";
+  const gth=genTheme&&THEMES[genDeck].includes(genTheme)?genTheme:nextTheme(genDeck);
+  const genBox=`<h3 id="genbox">Renouveler le vocabulaire</h3>
+  <section class="panel">${AI?`<p class="note" style="margin-bottom:12px">Claude ajoute 15 mots nouveaux au deck choisi, sur un thème, en écartant ceux que tu as déjà. Réserve actuelle : Presse ${reserve("journal")}, Courant ${reserve("alltag")}.</p>
+    <div class="row" style="margin-bottom:10px">${GEN_DECKS.map(id=>`<button class="chip" data-gd="${id}" aria-pressed="${genDeck===id}">${META[id].label}</button>`).join("")}</div>
+    <div class="row" style="margin-bottom:14px">${THEMES[genDeck].map(t=>`<button class="chip" data-gt="${esc(t)}" aria-pressed="${gth===t}">${esc(t)}</button>`).join("")}</div>
+    <button class="btn" id="gengo" ${busy?"disabled":""}>${busy==="gen"?"Claude rédige les cartes…":`Ajouter 15 mots : ${esc(gth)}`}</button>`
+    :`<p class="note">Le renouvellement demande Claude, indisponible dans cette vue. Ouvre l'app depuis claude.ai, ou ajoute des mots à la main dans l'onglet Ajouter.</p>`}</section>`;
+  view.innerHTML=`<p class="note" style="margin-bottom:12px">${state.settings.budget?`Tu disposes de ${state.settings.minutes} min par jour : l'app en déduit le nombre de mots nouveaux (${capNow} au plus un jour sans révisions, moins quand les révisions s'accumulent). Le chiffre de droite est le maximum de chaque deck et sert de clé de répartition.`:"Le chiffre de droite fixe le nombre de mots nouveaux par jour pour chaque deck. Les révisions viennent en plus : compte environ 8 à 10 révisions quotidiennes par nouvelle carte au bout de quelques semaines."}</p>
   <section class="panel decklist">${rows}</section>
   ${browse}
+  ${genBox}
   <h3>Réglages</h3>
-  <section class="panel"><div class="field"><label for="ret">Taux de rétention visé</label>
+  <section class="panel"><div class="field"><label for="mins">Temps par jour</label>
+    <select id="mins">${[5,10,15,20,30].map(m=>`<option value="${m}" ${state.settings.minutes===m?"selected":""}>${m} minutes</option>`).join("")}</select>
+    <label class="toggle"><input type="checkbox" id="budget" ${state.settings.budget?"checked":""}> régler le nombre de mots nouveaux sur ce temps</label>
+    <span class="note">Environ 70 % du temps va aux cartes, le reste à la lecture. Durée moyenne mesurée d'un passage de carte : ${Math.round(sec)} s.</span></div>
+  <div class="field"><label for="ret">Taux de rétention visé</label>
     <select id="ret">${[0.85,0.88,0.9,0.92,0.95].map(r=>`<option value="${r}" ${state.settings.retention===r?"selected":""}>${Math.round(r*100)} %${r===0.9?" (recommandé)":""}</option>`).join("")}</select>
     <span class="note">Plus haut = tu oublies moins, mais tu révises nettement plus. 90 % est le meilleur rapport effort / mémorisation.</span></div>
     <div class="row"><button class="btn ghost small" id="exp">Exporter une sauvegarde</button><button class="btn ghost small" id="impb">Importer une sauvegarde</button><input type="file" id="imp" accept="application/json,.json" hidden></div>
@@ -675,6 +1109,14 @@ function renderDecks(){
   view.querySelectorAll("[data-prod]").forEach(i=>i.onchange=()=>{state.settings.prod[i.dataset.prod]=i.checked;rebuildIndex();saved(i.checked?"Cartes FR → DE ajoutées (après la carte DE → FR)":"Cartes FR → DE retirées");});
   view.querySelectorAll("[data-np]").forEach(i=>i.onchange=()=>{const v=Math.max(0,Math.min(100,Math.round(+i.value)||0));i.value=v;state.settings.newPerDay[i.dataset.np]=v;saved(`${META[i.dataset.np].label} : ${v} nouvelles par jour`);});
   view.querySelectorAll("[data-browse]").forEach(b=>b.onclick=()=>{browseDeck=browseDeck===b.dataset.browse?null:b.dataset.browse;browseQ="";browseLimit=200;editing=null;renderDecks();if(browseDeck)$("#browse")?.scrollIntoView({behavior:"smooth",block:"start"});});
+  const replan=()=>{try{localStorage.removeItem(LS_PLAN);}catch(e){}};
+  $("#mins").onchange=e=>{state.settings.minutes=+e.target.value;replan();saved(`${state.settings.minutes} minutes par jour`);renderDecks();};
+  $("#budget").onchange=e=>{state.settings.budget=e.target.checked;replan();saved(e.target.checked?"Mots nouveaux réglés sur ton temps":"Mots nouveaux fixés par deck");renderDecks();};
+  view.querySelectorAll("[data-gd]").forEach(b=>b.onclick=()=>{genDeck=b.dataset.gd;genTheme=null;renderDecks();});
+  view.querySelectorAll("[data-gt]").forEach(b=>b.onclick=()=>{genTheme=b.dataset.gt;renderDecks();});
+  $("#gengo")?.addEventListener("click",async()=>{const d=genDeck,t=gth;busy="gen";renderDecks();let msg;
+    try{const n=await generateWords(d,t);msg=n?`${plural(n,"mot ajouté","mots ajoutés")} à ${META[d].label}`:"Aucun mot nouveau — essaie un autre thème";genTheme=null;}catch(e){msg=aiError(e);}
+    busy="";toast(msg);if(current==="decks"&&!session&&idle())renderDecks();});
   $("#ret").onchange=e=>{state.settings.retention=+e.target.value;saved(`Rétention visée : ${Math.round(state.settings.retention*100)} %`);};
   $("#exp").onclick=exportBackup;
   $("#impb").onclick=()=>$("#imp").click();
@@ -685,17 +1127,21 @@ function renderDecks(){
   view.querySelectorAll("[data-editk]").forEach(b=>b.onclick=()=>{editing=b.dataset.editk;armed=null;renderDecks();view.querySelector("[data-edit] input")?.focus();});
   view.querySelectorAll("[data-cancel]").forEach(b=>b.onclick=()=>{editing=null;renderDecks();});
   view.querySelectorAll("[data-edit]").forEach(f=>f.onsubmit=ev=>{ev.preventDefault();const d=f.d.value.trim(),fr=f.f.value.trim();if(!d||!fr)return;updateCustom(f.dataset.edit,{d,f:fr,e:f.e.value.trim()});editing=null;toast("Carte modifiée");renderDecks();});
-  view.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const k=b.dataset.del;if(armed!==k){armed=k;renderDecks();clearTimeout(renderDecks.t);renderDecks.t=setTimeout(()=>{if(armed===k){armed=null;if(current==="decks"&&!session)renderDecks();}},4000);return;}armed=null;const c=state.custom.find(x=>x.id===k);deleteCustom(k);toast(`« ${c?c.d:"Carte"} » supprimée`);renderDecks();});
+  view.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const k=b.dataset.del;if(armed!==k){armed=k;renderDecks();clearTimeout(renderDecks.t);renderDecks.t=setTimeout(()=>{if(armed===k){armed=null;if(current==="decks"&&!session)renderDecks();}},4000);return;}armed=null;const c=BYKEY[k];deleteCustom(k);toast(`« ${c?c.d:"Carte"} » supprimée`);renderDecks();});
   view.querySelectorAll("[data-relearn]").forEach(b=>b.onclick=()=>{const k=b.dataset.relearn;delete state.cards[k];markDirty(deckOfKey(k));toast("Remise dans les nouvelles cartes");renderDecks();});
 }
 function updateCustom(id,patch){const c=state.custom.find(x=>x.id===id);if(!c)return false;Object.assign(c,patch,{u:Date.now()});rebuildIndex();markDirty("meta");return true;}
-function deleteCustom(id){
-  state.custom=state.custom.filter(c=>c.id!==id); state.deleted[id]=Date.now();
+const isGen=id=>/^[a-z]+-g[0-9a-z]+$/.test(id);
+function deleteCustom(id){ // mot perso ou mot généré
+  const deck=deckOfKey(id);
+  state.custom=state.custom.filter(c=>c.id!==id); if(state.gen[deck]) state.gen[deck]=state.gen[deck].filter(c=>c.id!==id);
+  state.deleted[id]=Date.now(); delete state.prio[id];
   delete state.cards[id]; delete state.cards[id+"~p"];
-  rebuildIndex(); markDirty("meta","perso");
+  rebuildIndex(); markDirty("meta",deck,...(state.gen[deck]?["gen-"+deck]:[]));
 }
 async function exportBackup(){
-  const data=JSON.stringify({app:"wortwerk",v:2,at:new Date().toISOString(),settings:state.settings,cards:state.cards,log:state.log,custom:state.custom,deleted:state.deleted});
+  const bodies={}; for(const t of state.texts){const b=txGet(t.id); if(b) bodies[t.id]=b;}
+  const data=JSON.stringify({app:"wortwerk",v:3,at:new Date().toISOString(),settings:state.settings,cards:state.cards,log:state.log,custom:state.custom,deleted:state.deleted,gen:state.gen,texts:state.texts,prio:state.prio,bodies});
   const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
   if(dl){try{await dl.save({filename:`wortwerk-${dayKey()}.json`,data});toast("Sauvegarde prête");return;}catch(e){toast("Téléchargement annulé");return;}}
   try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=`wortwerk-${dayKey()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Sauvegarde téléchargée");}
@@ -705,15 +1151,22 @@ async function exportBackup(){
 function sanitizeBackup(d){
   if(!d||typeof d!=="object"||d.app!=="wortwerk") return null;
   const isObj=o=>o&&typeof o==="object"&&!Array.isArray(o), num=x=>typeof x==="number"&&isFinite(x);
-  const out={cards:{},log:{},custom:[],deleted:{}};
+  const out={cards:{},log:{},custom:[],deleted:{},gen:{},texts:[],prio:{},bodies:{}};
+  const str=(x,n)=>String(x||"").slice(0,n);
   if(isObj(d.cards)) for(const [k,v] of Object.entries(d.cards)) if(isObj(v)&&num(v.st)&&(v.st===-1||(num(v.due)&&num(v.s)&&num(v.d)))) out.cards[k]=v;
-  if(isObj(d.log)) for(const [k,v] of Object.entries(d.log)) if(/^\d{4}-\d\d-\d\d$/.test(k)&&isObj(v)) out.log[k]={r:+v.r||0,n:+v.n||0,v:+v.v||0,a:+v.a||0};
-  if(Array.isArray(d.custom)) for(const c of d.custom) if(isObj(c)&&typeof c.id==="string"&&c.id.startsWith("perso-")&&typeof c.d==="string") out.custom.push({id:c.id,d:c.d,f:String(c.f||""),e:String(c.e||""),u:+c.u||0});
+  if(isObj(d.log)) for(const [k,v] of Object.entries(d.log)) if(/^\d{4}-\d\d-\d\d$/.test(k)&&isObj(v)) {out.log[k]={r:+v.r||0,n:+v.n||0,v:+v.v||0,a:+v.a||0}; for(const f of LOG_EXTRA) if(num(v[f])&&v[f]>0) out.log[k][f]=v[f];}
+  if(Array.isArray(d.custom)) for(const c of d.custom) if(isObj(c)&&typeof c.id==="string"&&c.id.startsWith("perso-")&&typeof c.d==="string") {const o={id:c.id,d:c.d,f:String(c.f||""),e:String(c.e||""),u:+c.u||0}; if(isObj(c.src)&&typeof c.src.title==="string") o.src={title:str(c.src.title,200),...(typeof c.src.t==="string"?{t:c.src.t}:{})}; out.custom.push(o);}
+  if(isObj(d.gen)) for(const id of GEN_DECKS) if(Array.isArray(d.gen[id])) out.gen[id]=d.gen[id].filter(c=>isObj(c)&&typeof c.id==="string"&&c.id.startsWith(id+"-g")&&typeof c.d==="string").map(c=>({id:c.id,d:c.d,f:str(c.f,200),e:str(c.e,400),th:str(c.th,80),u:+c.u||0}));
+  if(Array.isArray(d.texts)) for(const t of d.texts) if(isObj(t)&&typeof t.id==="string"&&/^tx[0-9a-z]+$/.test(t.id)&&typeof t.title==="string"){const o={id:t.id,title:str(t.title,200),kind:KINDS[t.kind]?t.kind:"autre",at:+t.at||0,u:+t.u||0,w:+t.w||0}; if(typeof t.read==="string") o.read=t.read; out.texts.push(o); if(isObj(d.bodies)&&typeof d.bodies[t.id]==="string") out.bodies[t.id]=d.bodies[t.id];}
+  if(isObj(d.prio)) for(const [k,v] of Object.entries(d.prio)) if(num(v)) out.prio[k]=v;
   if(isObj(d.deleted)) for(const [k,v] of Object.entries(d.deleted)) if(num(v)) out.deleted[k]=v;
   if(isObj(d.settings)){
     const s=d.settings, o={updated:num(s.updated)?s.updated:0};
     if([0.85,0.88,0.9,0.92,0.95].includes(s.retention)) o.retention=s.retention;
     if(Number.isInteger(s.chapter)) o.chapter=s.chapter;
+    if([5,10,15,20,30].includes(s.minutes)) o.minutes=s.minutes;
+    if(typeof s.budget==="boolean") o.budget=s.budget;
+    if(s.v3) o.v3=1;
     for(const f of ["newPerDay","enabled","prod"]) if(isObj(s[f])){o[f]={};for(const id of ORDER) if(id in s[f]) o[f][id]=f==="newPerDay"?Math.max(0,Math.min(100,+s[f][id]||0)):!!s[f][id];}
     out.settings=o;
   }
@@ -724,21 +1177,22 @@ function importBackup(e){
   const rd=new FileReader();
   rd.onload=()=>{inp.value="";let d;try{d=sanitizeBackup(JSON.parse(rd.result));}catch(err){d=null;}
     if(!d){toast("Ce fichier n'est pas une sauvegarde Wortwerk");return;}
-    mergeInto(d);rebuildIndex();markDirty("meta",...ORDER);toast(`Sauvegarde fusionnée : ${plural(Object.keys(d.cards).length,"carte")}, ${plural(d.custom.length,"mot perso","mots perso")}`);render();};
+    const fresh=[];for(const [id,b] of Object.entries(d.bodies)) if(!txGet(id)){txPut(id,b);fresh.push("tx-"+id);}
+    mergeInto(d);rebuildIndex();markDirty(...SYNC_NAMES,...fresh);toast(`Sauvegarde fusionnée : ${plural(Object.keys(d.cards).length,"carte")}, ${plural(d.custom.length,"mot perso","mots perso")}`);render();};
   rd.onerror=()=>{inp.value="";toast("Lecture du fichier impossible");};
   rd.readAsText(f);
 }
 
 /* ---------- Ajouter ---------- */
 // Clés de comparaison d'une entrée : chaque variante séparée par ; ou /, sans article ni ponctuation.
-function wordKeys(d){return String(d).toLowerCase().split(/[;\/]/).map(p=>p.replace(/\(.*?\)/g,"").split(",")[0].replace(/^\s*(der|die|das|sich|jdm|jdn|etw\.?)\s+/g,"").replace(/[^\p{L}\s-]/gu,"").replace(/\s+/g," ").trim()).filter(Boolean);}
+function wordKeys(d,keepCase){return (keepCase?String(d):String(d).toLowerCase()).split(/[;\/]/).map(p=>p.replace(/\(.*?\)/g,"").split(",")[0].replace(/^\s*(der|die|das|sich|jdm|jdn|etw\.?)\s+/gi,"").replace(/[^\p{L}\s-]/gu,"").replace(/\s+/g," ").trim()).filter(Boolean);}
 function findDuplicate(d){const keys=new Set(wordKeys(d));if(!keys.size)return null;return CARDS.find(c=>!c.prod&&wordKeys(c.d).some(k=>keys.has(k)))||null;}
 function parseLine(l){const sep=l.includes("|")?"|":l.includes("\t")?"\t":";";const parts=l.split(sep);return {d:(parts[0]||"").trim(),f:(parts[1]||"").trim(),e:parts.slice(2).join(sep).trim()};}
-function addCustom(d,f,e){state.custom.push({id:"perso-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d,f,e,u:Date.now()});}
+function addCustom(d,f,e,src){const c={id:newId("perso-"),d,f,e,u:Date.now()};if(src&&src.title)c.src=src;state.custom.push(c);return c;}
 let dupOk=null;
 function renderNeu(){
   const recent=state.custom.slice(-8).reverse();
-  view.innerHTML=`<section class="panel"><h2>Ajouter un mot</h2><p class="note" style="margin-bottom:14px">Un mot croisé en lisant le journal, en cours ou dans un mail. Il rejoint le deck Perso.</p>
+  view.innerHTML=`<section class="panel"><h2>Ajouter un mot</h2><p class="note" style="margin-bottom:14px">Un mot entendu, vu en cours ou dans un mail. Il rejoint « Mes mots ». Pour un mot croisé dans un livre ou un journal, passe par l'onglet Lire : il garde sa phrase et sa source.</p>
   <form id="addf"><div class="field"><label for="ad">Allemand</label><input id="ad" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. die Gewinnwarnung"></div>
   <div class="field"><label for="af">Français</label><input id="af" required autocomplete="off" placeholder="l'avertissement sur résultats"></div>
   <div class="field"><label for="ae">Phrase d'exemple <span class="muted">(facultatif)</span></label><textarea id="ae" rows="2" placeholder="Der Konzern veröffentlichte eine Gewinnwarnung."></textarea></div>
@@ -748,14 +1202,14 @@ function renderNeu(){
   <section class="panel"><div class="field"><label for="bulk">Une ligne par mot : allemand | français | exemple</label><textarea id="bulk" rows="5" placeholder="der Umbruch | le bouleversement | Die Branche steckt im Umbruch."></textarea><span class="note">Séparateur <code>|</code>, tabulation (copier-coller d'un tableur) ou <code>;</code>. Les doublons et les lignes sans traduction sont ignorés.</span></div>
   <button class="btn ghost" id="bulkgo">Ajouter ces mots</button><p class="note" id="bulkres" role="status" style="margin-top:10px"></p></section>
   ${recent.length?`<h3>Derniers ajouts <button class="linkbtn aside" id="manage">Gérer tes mots perso (${state.custom.length}) →</button></h3><section class="gloss">${recent.map(c=>`<div><span class="de" lang="de">${esc(c.d)}</span><span>${esc(c.f)}</span></div>`).join("")}</section>`:""}
-  <h3>Un nouveau livre</h3><p class="note">Quand tu attaques un autre roman, envoie l'EPUB à Claude : le script <code>tools/extract_book.py</code> en tire le vocabulaire par chapitre, et Claude écrit les traductions contextuelles.</p>`;
+  <h3>Un nouveau livre</h3><p class="note">Quand tu attaques un autre roman, envoie l'EPUB à Claude dans le projet : il en tire le vocabulaire par chapitre avec des traductions en contexte, comme pour Zweig.</p>`;
   const ad=$("#ad");
   ad.oninput=()=>{dupOk=null;$("#dupmsg").innerHTML="";$("#addb").textContent="Ajouter";};
   $("#addf").onsubmit=ev=>{ev.preventDefault();
     const d=ad.value.trim(),f=$("#af").value.trim(),e=$("#ae").value.trim(); if(!d||!f)return;
     const dup=findDuplicate(d);
     if(dup&&dupOk!==d){dupOk=d;$("#dupmsg").innerHTML=`<div class="notice"><span>« ${esc(dup.d)} » existe déjà dans ${META[dup.deck].label} : ${esc(dup.f)}</span></div>`;$("#addb").textContent="Ajouter quand même";return;}
-    addCustom(d,f,e);dupOk=null;rebuildIndex();markDirty("meta");toast(`« ${d} » ajouté au deck Perso`);renderNeu();$("#ad").focus();};
+    addCustom(d,f,e);dupOk=null;rebuildIndex();markDirty("meta");toast(`« ${d} » ajouté à tes mots`);renderNeu();$("#ad").focus();};
   $("#bulkgo").onclick=()=>{
     let n=0;const dups=[],noFr=[];
     $("#bulk").value.split("\n").map(l=>l.trim()).filter(Boolean).forEach(l=>{const {d,f,e}=parseLine(l);if(!d)return;if(!f){noFr.push(d);return;}const dup=findDuplicate(d);if(dup){dups.push(d);return;}addCustom(d,f,e);rebuildIndex();n++;});
@@ -766,20 +1220,21 @@ function renderNeu(){
   };
   $("#manage")?.addEventListener("click",()=>{browseDeck="perso";browseQ="";browseLimit=200;setTab("decks");$("#browse")?.scrollIntoView({block:"start"});});
   // traduction optionnelle via Claude (si disponible pour ce lecteur)
-  (async()=>{const sample=window.claude&&window.claude.use?await window.claude.use("sample"):null;const b=$("#ai");if(!sample||!b||!b.isConnected)return;b.hidden=false;
+  (async()=>{const sample=AI||await cap("sample");const b=$("#ai");if(!sample||!b||!b.isConnected)return;b.hidden=false;
     b.onclick=async()=>{const w=$("#ad").value.trim();if(!w){toast("Écris d'abord le mot allemand");$("#ad").focus();return;}b.disabled=true;b.textContent="Traduction…";
       try{const r=await sample.json(`Tu aides un étudiant francophone de niveau C1 en allemand. Pour l'entrée « ${w} », renvoie un JSON {"d":"forme de dictionnaire avec article et pluriel pour un nom, ou rection pour un verbe","f":"traduction française concise, 1 à 3 sens","e":"une phrase d'exemple allemande naturelle"}. Uniquement le JSON.`,{modelTier:"quick"});
         if(r&&r.d){$("#ad").value=r.d;$("#af").value=r.f||"";if(!$("#ae").value)$("#ae").value=r.e||"";$("#ad").dispatchEvent(new Event("input"));}}
-      catch(e){toast(e&&e.code==="not_granted"?"Traduction refusée — remplis le champ à la main":"Traduction indisponible pour l'instant");}
+      catch(e){toast(aiError(e));}
       b.disabled=false;b.textContent="Traduire avec Claude";};})();
 }
 
 /* ---------- Démarrage ---------- */
-mergeInto(lsLoad()); rebuildIndex();
+mergeInto(lsLoad()); migrateDefaults(); rebuildIndex();
 try{const t=localStorage.getItem("wortwerk.tab");if(t&&TABS.includes(t))current=t;}catch(e){}
 syncTabs();
 setSync("local","Sur cet appareil");
-render(); connect();
+render(); connect(); initCaps();
+$("#backdrop").onclick=()=>closeSheet();
 window.addEventListener("pagehide",flush);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush();});
 </script>

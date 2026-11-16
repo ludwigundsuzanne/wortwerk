@@ -20,8 +20,9 @@ export function buildPage() {
 }
 
 // Faux runtime claude.use : db en mémoire partagée entre pages d'un même "serveur".
-export function mockClaude({ store = {}, uid = "u1", failWrites = false, withDb = true } = {}) {
-  return { store, uid, failWrites, withDb };
+export function mockClaude({ store = {}, uid = "u1", failWrites = false, withDb = true, ai = null } = {}) {
+  // ai : liste de réponses JSON que le faux Claude renvoie dans l'ordre (null = pas de Claude dans cette vue).
+  return { store, uid, failWrites, withDb, ai };
 }
 const INIT = (cfg) => {
   const store = cfg.store;
@@ -29,6 +30,7 @@ const INIT = (cfg) => {
   const snap = (p) => ({ exists: p in store, data: () => (p in store ? JSON.parse(store[p]) : undefined) });
   const db = { doc: (p) => ({
     get: async () => snap(p),
+    delete: async () => { delete store[p]; },
     set: async (d) => { await new Promise(r => setTimeout(r, 5)); if (window.__fail) { const e = new Error("offline"); e.code = "unavailable"; throw e; } window.__writes++; store[p] = JSON.stringify(d); },
   }) };
   const user = { id: async () => cfg.uid };
@@ -36,6 +38,13 @@ const INIT = (cfg) => {
     await new Promise(r => setTimeout(r, 20));
     if (name === "db") return cfg.withDb ? db : null;
     if (name === "user") return user;
+    if (name === "sample" && cfg.ai) {
+      window.__prompts = [];
+      const next = async (input, opts) => { await new Promise(r => setTimeout(r, 30)); window.__prompts.push({ input, images: (opts && opts.images || []).length }); const r = cfg.ai.shift(); if (r && r.__error) throw { code: r.__error }; return r; };
+      const sample = async (i, o) => ({ text: JSON.stringify(await next(i, o)), truncated: false });
+      sample.json = next; sample.limits = async () => ({ images: { maxCount: 4, maxBytes: 5e6, mediaTypes: ["image/jpeg", "image/png"] } });
+      return sample;
+    }
     return null;
   } };
 };

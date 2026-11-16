@@ -1,6 +1,17 @@
 # Wortwerk — vocabulaire allemand en répétition espacée
 
-- `app.html` : l'application (FSRS-5, decks, lecture par chapitre). `tools/build_app.py` y injecte `data/*.json` → `index.html`, la page publiée comme Artifact (capacités : `db`, `user`, `downloads`, `sample`).
+Version 3. L'application est une page HTML unique, publiée comme Artifact claude.ai.
+
+## Ce que la v3 ajoute
+
+- **Budget temps** (10 min par défaut) : le nombre de mots nouveaux du jour se déduit du temps disponible une fois les révisions comptées (`dayCap`, `todayStats`). Les réglages par deck servent de maximum et de clé de répartition.
+- **Routine du jour** en deux étapes : cartes, puis lecture.
+- **Lire** : saisie rapide d'un mot croisé sur papier, photo d'une page transcrite par Claude, texte collé, texte d'entraînement. Dans le lecteur chaque mot est cliquable ; les mots déjà présents dans un deck sont reconnus malgré la flexion (`wordIndex`).
+- **Capture** : un mot ajouté depuis une lecture garde sa phrase et sa source, et passe en tête des nouveautés (`state.prio`).
+- **Renouvellement** : Claude ajoute 15 mots par thème aux decks Courant et Presse (`generateWords`), en écartant les mots déjà présents.
+- Sans Claude (page ouverte hors de claude.ai), tout le reste fonctionne : révisions, glossaire, texte collé, saisie manuelle.
+
+- `app.html` : l'application (FSRS-5, decks, lecture par chapitre). `tools/build_app.py` y injecte `data/*.json` → `index.html`, la page publiée comme Artifact (capacités : `db`, `user`, `downloads`, `sample` avec images, `tts`).
 - `tools/extract_book.py livre.epub cand.json` : extrait le vocabulaire d'un EPUB par chapitre (simplemma + wordfreq).
 - `tools/zweig_fr_*.txt` : traductions `clé|affichage|français` ; `tools/build_book_deck.py` les fusionne avec l'analyse.
 - `tools/{wirtschaft,alltag,journal,literatur}.txt` : decks thématiques `affichage|français|exemple` ; `tools/build_theme_decks.py`.
@@ -11,6 +22,7 @@ Dépendances : `pip install simplemma wordfreq beautifulsoup4 lxml`
 ## Données utilisateur
 
 Stockées dans `localStorage` (`wortwerk.v1`) et, si l'Artifact a la capacité `db`, dans `data/users/<id>/p-<deck>` et `p-meta`.
+La v3 ajoute, sans rien retirer : `p-texts` (index des lectures), `p-tx-<id>` (corps d'un texte), `p-gen-<deck>` (mots générés), `prio` dans `p-meta`, `settings.minutes/budget/v3`, `log[jour].c/.t/.ms` (captures, textes lus, temps passé).
 Format rétrocompatible avec la v1 : champs ajoutés `deleted` (pierres tombales des mots perso supprimés), `u` (date de modification d'un mot perso), `settings.boost` (préparation de chapitre du jour), `log[jour].v/.a` (révisions et oublis, pour le taux de rappel).
 
 ## Tests
