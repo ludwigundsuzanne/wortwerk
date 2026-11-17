@@ -12,6 +12,7 @@ DECKS = [
     ("alltag", "Alltag", "Allemand du quotidien, expressions"),
     ("journal", "Journal", "Langue de la presse"),
     ("literatur", "Literatur", "Bagage du lecteur : parole, regard, émotions"),
+    ("landwirtschaft", "Landwirtschaft", "Exploitation, cultures, élevage, politique agricole"),
 ]
 
 for deck_id, title, sub in DECKS:

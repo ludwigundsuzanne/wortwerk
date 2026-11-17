@@ -1,0 +1,119 @@
+# Landwirtschaft — exploitation, cultures, élevage, machines, sol, politique agricole et marchés (niveau B2–C1)
+die Landwirtschaft|l'agriculture|Die Landwirtschaft steht unter großem Anpassungsdruck.
+der Landwirt, -e ; die Landwirtin, -nen|l'agriculteur ; l'agricultrice|Viele Landwirte finden keinen Nachfolger für ihren Hof.
+der Bauer, -n ; die Bäuerin, -nen|le paysan ; la paysanne|Der Bauer bringt seine Kartoffeln selbst auf den Wochenmarkt.
+der Hof, ¨-e ; der Bauernhof|la ferme ; l'exploitation|Der Hof ist seit vier Generationen in Familienbesitz.
+der landwirtschaftliche Betrieb, -e|l'exploitation agricole|Die Zahl der landwirtschaftlichen Betriebe sinkt seit Jahren.
+der Haupterwerb ; der Nebenerwerb|l'activité principale ; l'activité d'appoint|Er bewirtschaftet den Hof im Nebenerwerb und arbeitet sonst bei der Gemeinde.
+bewirtschaften|exploiter (des terres, une ferme)|Sie bewirtschaftet 120 Hektar Ackerland.
+die Hofnachfolge|la reprise de l'exploitation (succession)|Die Hofnachfolge ist auf vielen Betrieben ungeklärt.
+der Hektar, -e (ha)|l'hectare|Der durchschnittliche Betrieb umfasst rund 60 Hektar.
+die landwirtschaftliche Nutzfläche|la surface agricole utile (SAU)|Ein Drittel der landwirtschaftlichen Nutzfläche ist Grünland.
+das Ackerland ; der Acker, ¨|les terres arables ; le champ (cultivé)|Der Acker wurde im Herbst noch gepflügt.
+das Grünland ; die Weide, -n ; die Wiese, -n|les prairies ; le pâturage ; le pré|Im Sommer stehen die Kühe auf der Weide.
+die Pacht ; pachten ; der Pächter|le fermage ; prendre à bail ; le fermier (locataire)|Die Pachtpreise für Ackerland sind stark gestiegen.
+der Ackerbau|la culture des champs, les grandes cultures|Im Osten Deutschlands dominiert der Ackerbau.
+die Viehzucht ; die Tierhaltung|l'élevage ; la détention d'animaux|Die Tierhaltung steht wegen des Tierwohls in der Kritik.
+die Feldfrucht, ¨-e ; die Kultur, -en|la culture (plante cultivée)|Raps ist nach Weizen die wichtigste Feldfrucht.
+das Getreide|les céréales|Das Getreide wird Ende Juli gedroschen.
+der Weizen ; die Gerste ; der Roggen ; der Hafer|le blé ; l'orge ; le seigle ; l'avoine|Die Gerste geht größtenteils an Brauereien.
+der Mais|le maïs|Ein großer Teil des Maises landet in Biogasanlagen.
+der Raps|le colza|Der Raps blüht im Mai leuchtend gelb.
+die Zuckerrübe, -n|la betterave sucrière|Die Zuckerrüben werden im Oktober gerodet.
+die Hülsenfrüchte (Pl.)|les légumineuses|Hülsenfrüchte binden Stickstoff im Boden.
+der Anbau ; anbauen|la culture ; cultiver|Immer mehr Betriebe bauen Soja an.
+säen ; die Saat ; die Aussaat|semer ; la semence ; les semis|Die Aussaat verzögert sich wegen des nassen Frühjahrs.
+das Saatgut|les semences|Zertifiziertes Saatgut ist teurer, aber zuverlässiger.
+pflügen ; der Pflug, ¨-e|labourer ; la charrue|Auf erosionsgefährdeten Flächen wird nicht mehr gepflügt.
+die Bodenbearbeitung|le travail du sol|Pfluglose Bodenbearbeitung schont das Bodenleben.
+ernten ; die Ernte, -n|récolter ; la récolte|Die Ernte fiel wegen der Dürre deutlich geringer aus.
+der Ertrag, ¨-e|le rendement|Die Erträge lagen zehn Prozent unter dem Fünfjahresschnitt.
+die Missernte, -n|la mauvaise récolte|Nach zwei Missernten ist der Betrieb verschuldet.
+dreschen (drosch, gedroschen)|battre (le grain)|Bei feuchtem Wetter kann nicht gedroschen werden.
+der Mähdrescher, -|la moissonneuse-batteuse|Die Mähdrescher fahren bis spät in die Nacht.
+der Schlepper, - ; der Traktor, -en|le tracteur|Der Schlepper hat einen Frontlader.
+das Anbaugerät, -e|l'outil attelé|Das neue Anbaugerät lässt sich hydraulisch klappen.
+der Lohnunternehmer, -|l'entrepreneur de travaux agricoles (ETA)|Die Maisernte erledigt ein Lohnunternehmer.
+die Fruchtfolge, -n|la rotation des cultures|Eine weite Fruchtfolge beugt Schädlingen vor.
+die Zwischenfrucht, ¨-e|la culture intermédiaire (CIPAN)|Nach der Ernte wird eine Zwischenfrucht eingesät.
+die Brache ; brachliegen|la jachère ; être en friche|Ein Teil der Fläche muss brachliegen.
+die Monokultur, -en|la monoculture|Kritiker machen Monokulturen für das Insektensterben verantwortlich.
+der Boden, ¨ ; die Bodenfruchtbarkeit|le sol ; la fertilité du sol|Humus verbessert die Bodenfruchtbarkeit.
+der Humus|l'humus|Der Humusgehalt ist auf vielen Äckern gesunken.
+die Erosion ; abschwemmen|l'érosion ; emporter (par l'eau)|Starkregen hat den Oberboden abgeschwemmt.
+düngen ; der Dünger ; die Düngung|fertiliser ; l'engrais ; la fertilisation|Die Düngung muss genau dokumentiert werden.
+der Mineraldünger ; der Wirtschaftsdünger|l'engrais minéral ; l'engrais de ferme|Gülle und Mist zählen zu den Wirtschaftsdüngern.
+die Gülle ; der Mist|le lisier ; le fumier|Die Gülle darf im Winter nicht ausgebracht werden.
+ausbringen (Dünger, Gülle)|épandre|Die Gülle wird mit dem Schleppschlauch ausgebracht.
+der Stickstoff ; das Nitrat|l'azote ; le nitrate|Zu viel Nitrat gelangt ins Grundwasser.
+die Düngeverordnung|le règlement sur la fertilisation|Die verschärfte Düngeverordnung sorgt für Proteste.
+das rote Gebiet, -e|la zone vulnérable aux nitrates|In roten Gebieten gelten strengere Düngeregeln.
+der Pflanzenschutz ; das Pflanzenschutzmittel, -|la protection des cultures ; le produit phytosanitaire|Der Einsatz von Pflanzenschutzmitteln soll halbiert werden.
+spritzen ; die Feldspritze|pulvériser, traiter ; le pulvérisateur|Bei Wind darf nicht gespritzt werden.
+das Unkraut ; das Herbizid, -e|les mauvaises herbes ; l'herbicide|Statt Herbizide einzusetzen, hackt er das Unkraut mechanisch.
+der Schädling, -e ; das Insektizid|le ravageur ; l'insecticide|Der Rapsglanzkäfer ist ein gefürchteter Schädling.
+der Pilzbefall ; das Fungizid|l'attaque fongique ; le fongicide|Feuchtes Wetter begünstigt Pilzbefall.
+die Bewässerung ; bewässern|l'irrigation ; irriguer|Ohne Bewässerung wäre der Gemüseanbau hier unmöglich.
+die Dürre, -n ; die Trockenheit|la sécheresse|Die Dürre hat die Futtervorräte aufgezehrt.
+der Spätfrost|la gelée tardive|Der Spätfrost hat die Obstblüte vernichtet.
+das Hagelunwetter ; die Ernteversicherung|l'orage de grêle ; l'assurance récolte|Nach dem Hagelunwetter zahlte die Versicherung nur einen Teil.
+der Ökolandbau ; ökologisch wirtschaften|l'agriculture biologique ; produire en bio|Der Betrieb wirtschaftet seit 2015 ökologisch.
+konventionell|conventionnel|Konventionelle Betriebe dürfen synthetische Dünger einsetzen.
+umstellen (auf Bio) ; die Umstellung|se convertir (au bio) ; la conversion|Die Umstellung auf Bio dauert zwei bis drei Jahre.
+das Biosiegel|le label bio|Das Biosiegel garantiert Mindeststandards.
+die Milchkuh, ¨-e ; das Rind, -er|la vache laitière ; le bovin|Er hält 80 Milchkühe im Laufstall.
+das Kalb, ¨-er ; die Färse, -n|le veau ; la génisse|Die Kälber bleiben die ersten Tage bei der Mutter.
+das Schwein, -e ; die Sau, ¨-e ; das Ferkel, -|le porc ; la truie ; le porcelet|Die Ferkelerzeugung lohnt sich kaum noch.
+das Geflügel ; die Legehenne, -n|la volaille ; la poule pondeuse|Die Legehennen haben Auslauf ins Freie.
+der Stall, ¨-e ; der Laufstall|l'étable, l'écurie ; la stabulation libre|Der neue Laufstall bietet mehr Platz und Licht.
+die Anbindehaltung|la stabulation entravée|Die Anbindehaltung soll schrittweise verboten werden.
+das Tierwohl|le bien-être animal|Für mehr Tierwohl fehlt vielen Betrieben das Geld.
+die Haltungsform, -en|le mode d'élevage (étiquetage)|Die Haltungsform steht jetzt auf der Fleischverpackung.
+melken (molk/melkte, gemolken)|traire|Die Kühe werden zweimal täglich gemolken.
+der Melkroboter, -|le robot de traite|Mit dem Melkroboter entscheiden die Kühe selbst, wann sie gemolken werden.
+die Milchleistung|la production laitière (par vache)|Die durchschnittliche Milchleistung liegt bei 8.500 Litern im Jahr.
+das Futter ; füttern ; das Kraftfutter|le fourrage, l'aliment ; nourrir ; l'aliment concentré|Ein Großteil des Futters wird auf dem eigenen Hof erzeugt.
+die Silage ; das Heu ; das Stroh|l'ensilage ; le foin ; la paille|Die Silage reicht noch bis zum Frühjahr.
+mähen ; die Mahd|faucher ; la fauche|Die erste Mahd fand Mitte Mai statt.
+der Tierarzt ; die Tierseuche, -n|le vétérinaire ; l'épizootie|Die Tierseuche hat zu Exportverboten geführt.
+die Maul- und Klauenseuche|la fièvre aphteuse|Ein Fall von Maul- und Klauenseuche legte den Handel lahm.
+die Afrikanische Schweinepest|la peste porcine africaine|Wegen der Afrikanischen Schweinepest wurden Sperrzonen eingerichtet.
+die Vogelgrippe ; die Stallpflicht|la grippe aviaire ; l'obligation de confinement|Wegen der Vogelgrippe gilt eine Stallpflicht.
+der Schlachthof, ¨-e ; schlachten|l'abattoir ; abattre|Die Tiere werden zum nächsten Schlachthof gebracht.
+der Erzeuger, - ; der Erzeugerpreis|le producteur ; le prix à la production|Die Erzeugerpreise für Milch sind wieder gefallen.
+die Molkerei, -en|la laiterie|Die Molkerei zahlt 42 Cent pro Liter.
+der Milchpreis|le prix du lait|Bei diesem Milchpreis arbeiten viele Betriebe ohne Gewinn.
+der Lebensmitteleinzelhandel|la grande distribution alimentaire|Der Lebensmitteleinzelhandel diktiert die Preise.
+die Direktvermarktung ; der Hofladen, ¨|la vente directe ; la boutique à la ferme|Über den Hofladen verkauft sie Eier und Käse direkt.
+regional ; die Wertschöpfung|régional ; la valeur ajoutée|Mehr Wertschöpfung soll in der Region bleiben.
+die Genossenschaft, -en|la coopérative|Das Getreide wird über die Genossenschaft vermarktet.
+der Agrarhandel ; der Weltmarkt|le négoce agricole ; le marché mondial|Der Weizenpreis richtet sich nach dem Weltmarkt.
+die Agrarpolitik|la politique agricole|Die Agrarpolitik der EU wird alle sieben Jahre neu verhandelt.
+die Gemeinsame Agrarpolitik (GAP)|la Politique agricole commune (PAC)|Ein Drittel des EU-Haushalts fließt in die GAP.
+die Direktzahlung, -en ; die Flächenprämie|le paiement direct ; l'aide à l'hectare|Viele Betriebe sind auf die Direktzahlungen angewiesen.
+die Subvention, -en ; subventionieren|la subvention ; subventionner|Ohne Subventionen wäre der Betrieb nicht rentabel.
+die Auflage, -n|l'obligation, la condition imposée|Die Fördergelder sind an Umweltauflagen gebunden.
+die Agrardieselrückvergütung|le remboursement de la taxe sur le gazole agricole|Die Streichung der Agrardieselrückvergütung löste Bauernproteste aus.
+der Bauernverband|le syndicat agricole (FNSEA allemande)|Der Bauernverband kündigte weitere Proteste an.
+die Bauernproteste (Pl.) ; die Treckerdemo|les manifestations agricoles ; la manif de tracteurs|Bei der Treckerdemo blockierten Hunderte Traktoren die Innenstadt.
+die Bürokratie ; der Dokumentationsaufwand|la bureaucratie ; la charge administrative|Landwirte klagen über den wachsenden Dokumentationsaufwand.
+das Höfesterben|la disparition des fermes|Das Höfesterben hat sich in den letzten Jahren beschleunigt.
+der Strukturwandel|la mutation structurelle|Der Strukturwandel trifft vor allem kleine Betriebe.
+die Artenvielfalt ; die Biodiversität|la diversité des espèces ; la biodiversité|Blühstreifen sollen die Artenvielfalt fördern.
+der Blühstreifen, -|la bande fleurie|Am Feldrand hat er einen Blühstreifen angelegt.
+das Insektensterben|le déclin des insectes|Das Insektensterben wird auch mit der Landwirtschaft in Verbindung gebracht.
+das Glyphosat|le glyphosate|Die Zulassung von Glyphosat wurde verlängert.
+die Klimabilanz ; die Treibhausgase (Pl.)|le bilan climatique ; les gaz à effet de serre|Die Tierhaltung verschlechtert die Klimabilanz der Landwirtschaft.
+das Methan|le méthane|Wiederkäuer stoßen Methan aus.
+die Biogasanlage, -n|l'unité de méthanisation|Die Biogasanlage wird mit Mais und Gülle gefüttert.
+die Agri-Photovoltaik|l'agrivoltaïsme|Agri-Photovoltaik erlaubt Stromerzeugung und Ackerbau auf derselben Fläche.
+die Präzisionslandwirtschaft ; GPS-gesteuert|l'agriculture de précision ; guidé par GPS|GPS-gesteuerte Maschinen sparen Dünger und Diesel.
+die Ernährungssicherheit|la sécurité alimentaire|Der Krieg hat die Frage der Ernährungssicherheit neu gestellt.
+die Selbstversorgung ; der Selbstversorgungsgrad|l'autosuffisance ; le taux d'autosuffisance|Bei Gemüse liegt der Selbstversorgungsgrad unter 40 Prozent.
+der Erntehelfer, - ; die Saisonarbeitskraft|le saisonnier agricole|Ohne Erntehelfer aus Osteuropa bliebe der Spargel auf dem Feld.
+der Spargel|l'asperge|Die Spargelsaison endet traditionell am 24. Juni.
+der Obstbau ; der Weinbau ; der Winzer|l'arboriculture ; la viticulture ; le vigneron|Der Winzer rechnet mit einem guten Jahrgang.
+der Forst ; die Forstwirtschaft|la forêt exploitée ; la sylviculture|Der Hof hat neben Äckern auch zwölf Hektar Forst.
+der ländliche Raum|le monde rural, les zones rurales|Der ländliche Raum verliert junge Menschen.
+die Flurbereinigung|le remembrement|Die Flurbereinigung hat kleine Parzellen zusammengelegt.
+der Flächenverbrauch|l'artificialisation des sols|Täglich gehen durch Flächenverbrauch rund 50 Hektar Agrarland verloren.

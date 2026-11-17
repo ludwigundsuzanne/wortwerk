@@ -39,7 +39,7 @@ export async function reglages_v2_intacts_remplaces_reglages_modifies_gardes({ b
   const v2 = { zweig: 10, literatur: 3, wirtschaft: 5, alltag: 4, journal: 4, perso: 5 };
   const A = await open(browser, pageUrl, { local: { settings: { newPerDay: v2, updated: 5 } } });
   const a = await A.page.evaluate(`state.settings.newPerDay`); await A.ctx.close();
-  assert.deepEqual(a, { zweig: 10, literatur: 2, wirtschaft: 2, alltag: 3, journal: 4, perso: 5 });
+  assert.deepEqual(a, { zweig: 10, literatur: 2, wirtschaft: 2, alltag: 3, journal: 4, landwirtschaft: 3, perso: 5 });
   const B = await open(browser, pageUrl, { local: { settings: { newPerDay: { ...v2, wirtschaft: 8 }, updated: 5 } } });
   const b = await B.page.evaluate(`state.settings.newPerDay.wirtschaft`); await B.ctx.close();
   assert.equal(b, 8, "un réglage modifié par l'utilisateur n'est pas touché");
@@ -248,7 +248,7 @@ export async function sauvegarde_v3_aller_retour({ browser, pageUrl }) {
     return { texts: s.texts.map(x => x.title), bodies: Object.values(s.bodies), gen: Object.keys(s.gen), g: s.gen.journal.map(c => c.id), src: s.custom[0].src.title, prio: Object.keys(s.prio).length, c: s.log[dayKey()].c, min: s.settings.minutes };
   }, ARTICLE);
   await ctx.close();
-  assert.deepEqual(r, { texts: ["T"], bodies: [ARTICLE], gen: ["alltag", "journal"], g: ["journal-gabc0"], src: "T", prio: 1, c: 1, min: 10 });
+  assert.deepEqual(r, { texts: ["T"], bodies: [ARTICLE], gen: ["alltag", "journal", "landwirtschaft"], g: ["journal-gabc0"], src: "T", prio: 1, c: 1, min: 10 });
 }
 
 export async function lecteur_et_fiche_sans_debordement_mobile({ browser, pageUrl }) {
@@ -262,5 +262,19 @@ export async function lecteur_et_fiche_sans_debordement_mobile({ browser, pageUr
   await ctx.close();
   assert.ok(over <= 0, "le lecteur déborde de " + over + "px");
   assert.ok(box.x >= 0 && box.x + box.width <= 360, "la fiche tient dans l'écran");
+  assert.deepEqual(errors, []);
+}
+
+export async function deck_landwirtschaft_present_et_renouvelable({ browser, pageUrl }) {
+  const ai = [[{ d: "die Hofübergabe, -n", f: "la transmission de la ferme", e: "Die Hofübergabe an die Tochter ist für 2027 geplant." }]];
+  const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }), local: { settings: { newPerDay: { zweig: 10, literatur: 3, wirtschaft: 5, alltag: 4, journal: 4, perso: 5 }, updated: 5 } } });
+  const r = await page.evaluate(`({n:CARDS.filter(c=>c.deck==="landwirtschaft").length,np:state.settings.newPerDay.landwirtschaft,on:state.settings.enabled.landwirtschaft,left:todayStats().landwirtschaft.newLeft,ex:lookupKey("Gülle")&&BYKEY[lookupKey("Gülle")].deck})`);
+  assert.ok(r.n >= 110); assert.equal(r.np, 3); assert.equal(r.on, true); assert.ok(r.left > 0, "des mots Landwirtschaft entrent dans la séance"); assert.equal(r.ex, "landwirtschaft");
+  await page.click('[data-v="decks"]'); await page.waitForSelector("#gengo");
+  await page.click('[data-gd="landwirtschaft"]'); await page.click("#gengo");
+  await page.waitForFunction(`state.gen.landwirtschaft.length===1`);
+  const p = await page.evaluate(`({deck:BYKEY[state.gen.landwirtschaft[0].id].deck,prompt:/agricole/.test(window.__prompts[0].input)})`);
+  await ctx.close();
+  assert.deepEqual(p, { deck: "landwirtschaft", prompt: true });
   assert.deepEqual(errors, []);
 }

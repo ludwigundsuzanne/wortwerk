@@ -8,7 +8,7 @@
   --bg:#EEF1EF; --surface:#FFFFFF; --ink:#18202B; --muted:#5B6673; --line:#D5DBD8;
   --accent:#1F4E79; --accent-soft:#E1EAF3;
   --again:#B3261E; --hard:#8A5A00; --good:#256D45; --easy:#1F4E79;
-  --wirtschaft:#0F6E6E; --alltag:#B4561A; --journal:#8C2338; --literatur:#5A3E8C; --zweig:#3D5A2A; --perso:#5B6673;
+  --wirtschaft:#0F6E6E; --alltag:#B4561A; --journal:#8C2338; --literatur:#5A3E8C; --zweig:#3D5A2A; --landwirtschaft:#7A5A14; --perso:#5B6673;
   --serif:"Literata",Georgia,"Times New Roman",serif;
   --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:10px;
@@ -17,13 +17,13 @@
   --bg:#12171D; --surface:#1B222B; --ink:#E7ECEF; --muted:#9AA6B2; --line:#2C3641;
   --accent:#8DB7E2; --accent-soft:#1E2C3B;
   --again:#F08A80; --hard:#E2B45C; --good:#7BC79A; --easy:#8DB7E2;
-  --wirtschaft:#5CC2C2; --alltag:#EE9A62; --journal:#E37D93; --literatur:#B49BE3; --zweig:#9CC27E; --perso:#9AA6B2;
+  --wirtschaft:#5CC2C2; --alltag:#EE9A62; --journal:#E37D93; --literatur:#B49BE3; --zweig:#9CC27E; --landwirtschaft:#D8B460; --perso:#9AA6B2;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#12171D; --surface:#1B222B; --ink:#E7ECEF; --muted:#9AA6B2; --line:#2C3641;
   --accent:#8DB7E2; --accent-soft:#1E2C3B;
   --again:#F08A80; --hard:#E2B45C; --good:#7BC79A; --easy:#8DB7E2;
-  --wirtschaft:#5CC2C2; --alltag:#EE9A62; --journal:#E37D93; --literatur:#B49BE3; --zweig:#9CC27E; --perso:#9AA6B2;
+  --wirtschaft:#5CC2C2; --alltag:#EE9A62; --journal:#E37D93; --literatur:#B49BE3; --zweig:#9CC27E; --landwirtschaft:#D8B460; --perso:#9AA6B2;
   color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
@@ -230,14 +230,15 @@ h2{overflow-wrap:anywhere}
 "use strict";
 /* ---------- Données ---------- */
 const DECKS = JSON.parse(document.getElementById("decks-data").textContent);
-const ORDER = ["zweig","literatur","wirtschaft","alltag","journal","perso"];
+const ORDER = ["zweig","literatur","wirtschaft","alltag","journal","landwirtschaft","perso"];
 const V2_NEW = {zweig:10, literatur:3, wirtschaft:5, alltag:4, journal:4, perso:5}; // réglages par défaut de la v2
-const DEFAULT_NEW = {zweig:10, literatur:2, wirtschaft:2, alltag:3, journal:4, perso:5}; // v3 : livre, presse et courant d'abord
-const GEN_DECKS = ["alltag","journal"]; // decks renouvelables : Claude y ajoute des mots à la demande
+const DEFAULT_NEW = {zweig:10, literatur:2, wirtschaft:2, alltag:3, journal:4, landwirtschaft:3, perso:5}; // v3 : livre, presse et courant d'abord
+const GEN_DECKS = ["alltag","journal","landwirtschaft"]; // decks renouvelables : Claude y ajoute des mots à la demande
 const META = {
   zweig:{label:"Zweig", sub:"Ungeduld des Herzens"},
   literatur:{label:"Literatur", sub:"Verbes de parole, regard, émotions"},
   wirtschaft:{label:"Wirtschaft", sub:"Entreprise, finance, réunions"},
+  landwirtschaft:{label:"Landwirtschaft", sub:"Exploitation, cultures, élevage, politique agricole"},
   alltag:{label:"Courant", sub:"Allemand de tous les jours"},
   journal:{label:"Presse", sub:"Langue des journaux"},
   perso:{label:"Mes mots", sub:"Capturés en lisant ou ajoutés à la main"}
@@ -291,12 +292,12 @@ function fmtIvl(ms){const m=ms/MIN; if(m<60)return Math.max(1,Math.round(m))+" m
 /* ---------- État ---------- */
 const LS_KEY="wortwerk.v1", LS_DIRTY="wortwerk.dirty", LS_PLAN="wortwerk.plan";
 const state={
-  settings:{retention:0.9, chapter:2, newPerDay:{...DEFAULT_NEW}, enabled:{zweig:true,literatur:true,wirtschaft:true,alltag:true,journal:true,perso:true}, prod:{}, boost:null, minutes:10, budget:true, updated:0},
+  settings:{retention:0.9, chapter:2, newPerDay:{...DEFAULT_NEW}, enabled:{zweig:true,literatur:true,wirtschaft:true,alltag:true,journal:true,landwirtschaft:true,perso:true}, prod:{}, boost:null, minutes:10, budget:true, updated:0},
   cards:{},   // id -> état FSRS
   log:{},     // "AAAA-MM-JJ" -> {r:réponses hors nouvelles, n:nouvelles, v:révisions (cartes mûres), a:oublis parmi v}
   custom:[],  // cartes perso {id,d,f,e,u:dernière modification}
   deleted:{}, // id supprimé (mot perso, mot généré, texte) -> date (empêche la résurrection par la synchronisation)
-  gen:{alltag:[],journal:[]}, // mots générés par Claude {id,d,f,e,th:thème,u}
+  gen:{alltag:[],journal:[],landwirtschaft:[]}, // mots générés par Claude {id,d,f,e,th:thème,u}
   texts:[],   // index des lectures {id,title,kind,at,u,w:nombre de mots,read:jour}
   prio:{},    // clé de carte -> date : à présenter en premier
 };
@@ -1021,6 +1022,7 @@ Réponds uniquement par un JSON {"title":"titre de l'article","text":"l'article,
   busy=""; if(current==="lesen"&&!session)renderLesen();
 }
 const THEMES={
+  landwirtschaft:["Cultures et grandes cultures","Élevage et bien-être animal","Machines et technique","Sol, engrais et eau","Politique agricole et aides","Marchés et prix","Bio et environnement","Climat, météo et récoltes","Vie de l'exploitation","Fruits, légumes et vigne"],
   alltag:["Logement et voisinage","Santé et médecin","Administration et démarches","Travail et bureau","Courses et cuisine","Transports et voyages","Relations et émotions","Argent et banque","Loisirs et sorties","Expressions familières","Verbes à particule du quotidien","Téléphone et numérique"],
   journal:["Politique intérieure","Europe et international","Économie et entreprises","Climat et énergie","Justice et police","Société et migration","Santé publique","Numérique et technologie","Culture et médias","Éducation et recherche","Conflits et diplomatie","Élections et sondages"]
 };
@@ -1028,10 +1030,10 @@ const THEMES={
 function nextTheme(deck){const n={};THEMES[deck].forEach(t=>n[t]=0);state.gen[deck].forEach(c=>{if(c.th in n)n[c.th]++;});return THEMES[deck].slice().sort((a,b)=>n[a]-n[b])[0];}
 async function generateWords(deck,theme){
   const known=[...new Set(CARDS.filter(c=>!c.prod).map(c=>wordKeys(c.d)[0]).filter(Boolean))];
-  const press=deck==="journal";
-  const r=await AI.json(`Tu prépares des cartes de vocabulaire allemand pour un francophone de niveau B2–C1 qui ${press?"lit la presse allemande (Zeit, Süddeutsche, FAZ, Spiegel, Tagesschau)":"veut comprendre et parler l'allemand de tous les jours, naturel et idiomatique"}.
+  const press=deck==="journal", agri=deck==="landwirtschaft";
+  const r=await AI.json(`Tu prépares des cartes de vocabulaire allemand pour un francophone de niveau B2–C1 qui ${agri?"s'intéresse à l'agriculture allemande et veut comprendre les agriculteurs, la presse agricole (top agrar, agrarheute, Bauernzeitung) et les débats de politique agricole":press?"lit la presse allemande (Zeit, Süddeutsche, FAZ, Spiegel, Tagesschau)":"veut comprendre et parler l'allemand de tous les jours, naturel et idiomatique"}.
 Thème : ${theme}.
-Donne 15 entrées nouvelles, fréquentes ${press?"dans les articles de presse actuels":"dans la langue courante des natifs"} et vraiment utiles à ce niveau : noms, verbes avec leur rection, adjectifs, tournures figées. Pas de mots de débutant, pas de mots transparents pour un francophone.
+Donne 15 entrées nouvelles, fréquentes ${agri?"dans le monde agricole et la presse agricole":press?"dans les articles de presse actuels":"dans la langue courante des natifs"} et vraiment utiles à ce niveau : noms, verbes avec leur rection, adjectifs, tournures figées. Pas de mots de débutant, pas de mots transparents pour un francophone.
 N'inclus aucun mot de cette liste, déjà connue de lui : ${known.join(", ")}.
 Pour chaque entrée : "d" forme de dictionnaire (nom avec article et pluriel, « die Verhandlung, -en » ; verbe à l'infinitif avec rection utile, « jdm etw. vorwerfen »), "f" traduction française concise (1 à 3 sens), "e" une phrase d'exemple allemande naturelle de 8 à 18 mots ${press?"au style d'un article de presse, sans personne réelle nommée":"telle qu'on la dirait à l'oral"}, contenant le mot.
 Réponds uniquement par un tableau JSON [{"d":"…","f":"…","e":"…"}].`,{modelTier:"default",cache:false});
@@ -1086,7 +1088,7 @@ function renderDecks(){
   if(!GEN_DECKS.includes(genDeck))genDeck="journal";
   const gth=genTheme&&THEMES[genDeck].includes(genTheme)?genTheme:nextTheme(genDeck);
   const genBox=`<h3 id="genbox">Renouveler le vocabulaire</h3>
-  <section class="panel">${AI?`<p class="note" style="margin-bottom:12px">Claude ajoute 15 mots nouveaux au deck choisi, sur un thème, en écartant ceux que tu as déjà. Réserve actuelle : Presse ${reserve("journal")}, Courant ${reserve("alltag")}.</p>
+  <section class="panel">${AI?`<p class="note" style="margin-bottom:12px">Claude ajoute 15 mots nouveaux au deck choisi, sur un thème, en écartant ceux que tu as déjà. Réserve actuelle : ${GEN_DECKS.map(id=>`${META[id].label} ${reserve(id)}`).join(", ")}.</p>
     <div class="row" style="margin-bottom:10px">${GEN_DECKS.map(id=>`<button class="chip" data-gd="${id}" aria-pressed="${genDeck===id}">${META[id].label}</button>`).join("")}</div>
     <div class="row" style="margin-bottom:14px">${THEMES[genDeck].map(t=>`<button class="chip" data-gt="${esc(t)}" aria-pressed="${gth===t}">${esc(t)}</button>`).join("")}</div>
     <button class="btn" id="gengo" ${busy?"disabled":""}>${busy==="gen"?"Claude rédige les cartes…":`Ajouter 15 mots : ${esc(gth)}`}</button>`

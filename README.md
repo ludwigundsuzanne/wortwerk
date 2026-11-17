@@ -8,7 +8,7 @@ Version 3. L'application est une page HTML unique, publiée comme Artifact claud
 - **Routine du jour** en deux étapes : cartes, puis lecture.
 - **Lire** : saisie rapide d'un mot croisé sur papier, photo d'une page transcrite par Claude, texte collé, texte d'entraînement. Dans le lecteur chaque mot est cliquable ; les mots déjà présents dans un deck sont reconnus malgré la flexion (`wordIndex`).
 - **Capture** : un mot ajouté depuis une lecture garde sa phrase et sa source, et passe en tête des nouveautés (`state.prio`).
-- **Renouvellement** : Claude ajoute 15 mots par thème aux decks Courant et Presse (`generateWords`), en écartant les mots déjà présents.
+- **Renouvellement** : Claude ajoute 15 mots par thème aux decks Courant, Presse et Landwirtschaft (`generateWords`), en écartant les mots déjà présents.
 - Sans Claude (page ouverte hors de claude.ai), tout le reste fonctionne : révisions, glossaire, texte collé, saisie manuelle.
 
 - `app.html` : l'application (FSRS-5, decks, lecture par chapitre). `tools/build_app.py` y injecte `data/*.json` → `index.html`, la page publiée comme Artifact (capacités : `db`, `user`, `downloads`, `sample` avec images, `tts`).
@@ -31,3 +31,5 @@ Format rétrocompatible avec la v1 : champs ajoutés `deleted` (pierres tombales
 node tests/run.mjs          # parcours et logique dans Chromium (Playwright), faux runtime claude.use
 python3 -I tests/test_ids.py  # stabilité des ids
 ```
+
+Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modifie directement ; `patch/` ne garde que l’historique du passage v2 → v3.
