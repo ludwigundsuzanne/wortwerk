@@ -61,20 +61,19 @@ export async function onglet_pendant_revision_quitte_la_session({ browser, pageU
   assert.equal(sel, "true");
 }
 
-export async function fr_de_ne_revele_pas_la_reponse({ browser, pageUrl }) {
-  // Une carte Wirtschaft déjà en révision → sa carte inverse devient nouvelle.
-  const now = Date.now();
-  const { page, ctx } = await open(browser, pageUrl, { local: { settings: { prod: { wirtschaft: true }, dir: { wirtschaft: "de" }, enabled: { zweig: false, literatur: false, alltag: false, journal: false, perso: false }, newPerDay: { wirtschaft: 0 }, updated: 1 },
-    cards: { "wirtschaft-0000": { st: 2, d: 5, s: 30, reps: 2, last: now - 40 * 864e5, due: now + 10 * 864e5 } } } });
-  await page.evaluate(`state.settings.newPerDay.wirtschaft=1`);
+export async function toujours_allemand_vers_francais({ browser, pageUrl }) {
+  // v8 : plus de cartes FR → DE, même si d'anciens réglages les demandaient.
+  const { page, ctx } = await open(browser, pageUrl, { local: { settings: { prod: { wirtschaft: true }, dir: { wirtschaft: "fr" }, enabled: { zweig: false, literatur: false, alltag: false, journal: false, perso: false }, updated: 1 } } });
+  const r = await page.evaluate(`({prod:CARDS.some(c=>c.prod), fr:CARDS.some(c=>frFirst(c))})`);
   await page.evaluate(`startSession()`);
-  const prod = await page.evaluate(`BYKEY[session.cur].prod===true`);
+  const c = await page.evaluate(`BYKEY[session.cur]`);
   const front = await page.locator(".card").innerText();
-  const speakVisible = await page.locator("#speak").isVisible().catch(() => false);
+  const opts = await page.locator(".opt").allInnerTexts();
   await ctx.close();
-  assert.ok(prod, "la carte servie doit être FR → DE");
-  assert.ok(!/Umsatz/.test(front), "le recto ne doit pas contenir le mot allemand : " + front);
-  assert.equal(speakVisible, false, "pas de lecture audio avant la réponse");
+  assert.deepEqual(r, { prod: false, fr: false });
+  assert.ok(front.includes(c.d), "le recto montre l'allemand : " + front);
+  assert.ok(!front.includes(c.f), "pas de français au recto");
+  assert.ok(opts.some(o => o.includes(c.f)), "le QCM propose des sens français");
 }
 
 export async function compte_a_rebours_en_retard({ browser, pageUrl }) {

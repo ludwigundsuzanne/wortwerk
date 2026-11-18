@@ -300,22 +300,22 @@ export async function v5_les_revisions_comptent_dans_l_objectif({ browser, pageU
   assert.equal(n, 50, "20 révisions + 30 nouvelles");
 }
 
-export async function v4_carte_francais_d_abord_mot_allemand_masque({ browser, pageUrl }) {
+export async function v8_ecrire_en_allemand_dans_une_phrase_a_trou({ browser, pageUrl }) {
+  const now = Date.now();
   const { page, ctx, errors } = await open(browser, pageUrl, { local: { settings: { enabled: { zweig: false, literatur: false, alltag: false, journal: false, landwirtschaft: false, perso: false }, updated: 1 } } });
-  await page.click("#go");
+  const key = await page.evaluate(`CARDS.find(c=>c.deck==="wirtschaft"&&hasCloze(c)&&/^die /.test(c.d)).key`);
+  await page.evaluate(`(()=>{state.cards[${JSON.stringify(key)}]={st:2,d:5,s:12,reps:4,lv:2,last:${now}-13*DAY,due:${now}-1000};startSession({main:[${JSON.stringify(key)}],learn:[]});})()`);
   const c = await page.evaluate(`BYKEY[session.cur]`);
   const front = await page.locator(".card").innerText();
-  assert.ok(front.includes(c.f), "le recto montre le français");
-  assert.ok(!front.includes(c.d.split(",")[0].replace(/^(der|die|das) /, "")), "le mot allemand n'apparaît pas au recto : " + front);
-  assert.match(front, /…/, "la phrase allemande est là, mot masqué");
-  // v6 : un mot nouveau commence par un choix parmi quatre mots allemands.
-  const right = await page.evaluate(`session.q.right`);
-  await page.click(`[data-o="${right}"]`);
-  const back = await page.locator(".card").innerText();
-  assert.ok(back.includes(c.d), "la réponse est l'allemand");
-  const before = await page.evaluate(`session.main.length`);
-  await page.click('#next');
-  assert.equal(await page.evaluate(`session.main.length`), before - 1);
+  const word = c.d.split(",")[0].replace(/^(der|die|das) /, "");
+  assert.ok(!front.includes(c.f), "aucun indice en français : " + front);
+  assert.ok(!front.includes(word), "le mot allemand est masqué : " + front);
+  assert.match(front, new RegExp(word[0] + "…"), "première lettre en indice");
+  assert.equal(await page.locator("#speak").count(), 0, "pas d'audio qui donnerait la réponse");
+  await page.fill("#wi", word); await page.press("#wi", "Enter");
+  const v = await page.locator(".verdict").innerText();
+  assert.match(v, /Richtig/); assert.match(v, /die/, "rappel de l'article");
+  assert.ok((await page.locator(".card").innerText()).includes(c.f), "après réponse : le sens français");
   assert.deepEqual(errors, []); await ctx.close();
 }
 

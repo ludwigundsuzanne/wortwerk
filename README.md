@@ -69,3 +69,8 @@ Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modif
 - Toute l'interface est en allemand.
 - Nachrichten : en-tête dégradé façon une de journal et encart aux couleurs de tagesschau (« in 100 Sekunden »). Pas de photo du jour ni de lecteur vidéo intégré : la page ne peut charger aucun contenu externe sans coût (fetch, CSP).
 - Zweig, chapitres 4 à 10 du livre : environ 90 à 115 mots difficiles chacun, saisis dans `tools/zweig_extra.txt` (chapitre Gutenberg|allemand|français|phrase du livre) et fusionnés par `python3 -I tools/add_zweig_extra.py` (idempotent, ids stables). Attention : relancer `build_book_deck.py` réécrit `data/zweig.json` ; relancer ensuite `add_zweig_extra.py`.
+
+## v8 (18/11/2026)
+
+- Toujours allemand → français : recto allemand + phrase, QCM sur les sens français, verso français. Le réglage FR → DE et les cartes inverses sont supprimés.
+- Étape « écrire » en allemand sans indice français : phrase allemande à trou, première lettre et nombre de lettres ; on tape la forme de base (avec article pour un nom). Un mot sans phrase où le mot est repéré (~3 %) s'arrête à l'étape « retourner ». Pas de dictée (refusée).

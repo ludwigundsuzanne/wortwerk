@@ -285,6 +285,8 @@ nav.tabs button[aria-selected="true"]{color:var(--accent-ink);border-bottom-colo
 .chapbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0 10px}
 .chapbar h3{margin:0}
 .stepper button{border-radius:999px}
+.wtask{font-size:15px;font-weight:600;color:var(--muted)}
+.hint{margin:0;font-size:14px;color:var(--muted)}.hint b{color:var(--accent-ink)}
 .dirsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .dirsw button{border:0;background:var(--surface);padding:5px 10px;font-size:12px;cursor:pointer;color:var(--muted);min-height:32px}
 .dirsw button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
@@ -404,9 +406,8 @@ function splitGoal(n){ // répartit n mots nouveaux par jour selon SHARE (métho
   return out;
 }
 const goalOf=()=>Object.keys(SHARE).reduce((n,k)=>n+(state.settings.newPerDay[k]||0),0);
-// Sens des cartes : "fr" = le français d'abord, avec la phrase allemande en contexte ; la réponse est l'allemand.
-const dirOf=deck=>(state.settings.dir&&state.settings.dir[deck])||"fr";
-const frFirst=c=>(dirOf(c.deck)==="fr")!==!!c.prod;
+// Sens des cartes (v8) : toujours l'allemand d'abord, la réponse est le français. Jamais de FR → DE.
+const frFirst=()=>false;
 const bk=c=>Math.max(1,(c||2)-1); // chapitre du livre = chapitre Gutenberg − 1 (le chapitre 1 de Gutenberg est la page de titre)
 // Journaux en ligne gratuits : ouvre un article du jour, puis colle-le ici (« Coller un texte ») pour le lire avec tes cartes.
 const PRESS=[
@@ -459,7 +460,9 @@ const tomorrow=()=>dayEnd()+1; // demain, à la première séance
 /* Étapes d'un mot (x.lv) : 0 choisir (QCM), 1 retourner la carte, 2 écrire. Il n'entre en révision qu'une fois écrit sans faute.
    En révision : sans faute → intervalle FSRS (plafonné à MAX_IVL) ; avec une faute → demain, puis des intervalles qui regrandissent. */
 const STAGES=["choose","flip","write"];
-const lastStage=c=>(!c||frFirst(c))&&state.settings.write!==false?2:1;
+// L'étape « écrire » se fait dans une phrase allemande à trou : un mot sans phrase où on le repère s'arrête à « retourner ».
+const hasCloze=c=>{if(!c)return true; if(c._cz===undefined) c._cz=!!(c.e&&maskEx(c.e,c.d)); return c._cz;};
+const lastStage=c=>state.settings.write!==false&&hasCloze(c)?2:1;
 function stageIdx(c,s){if(!s||!(s.st>0))return 0; const L=lastStage(c); return s.st===2?L:Math.min(L,s.lv||0);}
 function schedule(c, g, now, card){
   const stage=stageIdx(card,c);
@@ -542,7 +545,7 @@ function allCards(){
   const out=[];
   for(const id of ORDER){
     const base = id==="perso" ? state.custom : (state.gen[id] ? [...(DECKS[id]?.cards||[]),...state.gen[id]] : (DECKS[id]?.cards||[]));
-    for(const c of base){ out.push({...c,deck:id,key:c.id}); if(state.settings.prod[id]) out.push({...c,deck:id,key:c.id+"~p",prod:true}); }
+    for(const c of base){ out.push({...c,deck:id,key:c.id}); }
   }
   return out;
 }
@@ -1019,6 +1022,12 @@ function checkAnswer(input,c){
   }
   return best;
 }
+// Étape « écrire » : en allemand, sans traduire depuis le français. Phrase allemande à trou + première lettre.
+function writeHint(c){
+  const a=String(c.d).split(/;|\//)[0].replace(/\(.*?\)/g,"").replace(/,.*$/,"").trim();
+  const m=a.match(/^(der|die|das)\s+(.+)$/i), w=(m?m[2]:a).replace(/^(sich|jdm\.?|jdn\.?|etw\.?)\s+/,"");
+  return {first:w.charAt(0), noun:!!m, n:w.length};
+}
 function renderReview(){
   const c=BYKEY[session.cur]; if(!c){nextCard();return;}
   const s=state.cards[c.key]; const isNew=!s||!(s.st>0); const now=Date.now();
@@ -1028,14 +1037,18 @@ function renderReview(){
   const src=c.deck==="zweig"?`<span class="src">Zweig, Kapitel ${bk(c.c)}</span>`:c.src&&c.src.title?`<span class="src">${esc(c.src.title)}</span>`:"";
   const fr=frFirst(c), sh=session.shown;
   const masked=fr&&c.e?maskEx(c.e,c.d):"";
-  const front=fr
+  const writing=Q.lv===3&&!sh, H=writing?writeHint(c):null;
+  const cloze=writing&&c.e?maskEx(c.e,c.d).replace("<b>…</b>",`<b>${esc(H.first)}…</b>`):"";
+  const front=writing
+    ? `<div class="wtask">Ergänze das Wort im Satz (Grundform)</div><div class="ex" lang="de">${cloze}${src}</div><p class="hint">Anfangsbuchstabe <b>${esc(H.first)}</b> · ${H.n} Buchstaben${H.noun?" · Nomen: Artikel nicht vergessen":""}</p>`
+    : fr
     ? `<div class="word fr">${esc(c.f)}</div>${!sh&&masked?`<div class="ex" lang="de">${masked}${src}</div>`:""}`
     : `<div class="word" lang="de">${esc(c.d)}</div>${c.e?`<div class="ex" lang="de">${highlight(c.e,c.d)}${src}</div>`:""}`;
   const back=fr?`<div class="word" lang="de">${esc(c.d)}</div>${c.e?`<div class="ex" lang="de">${highlight(c.e,c.d)}${src}</div>`:""}`:`<div class="fr">${esc(c.f)}</div>`;
   const prev=[1,2,3,4].map(g=>fmtIvl(schedule(s,g,now,c).due-now));
   const left=session.main.length+session.learn.length+1;
   const pct=Math.round((1-left/Math.max(left,session.total))*100);
-  const canSpeak=!fr||sh;
+  const canSpeak=sh||Q.lv!==3;
   const dots=[1,2,3].map(i=>`<i class="${i<=Q.lv?"on":""}"></i>`).join("");
   let below="";
   if(Q.lv===2){
@@ -1048,7 +1061,7 @@ function renderReview(){
     const V={ok:["ok","Richtig!"],mid:["mid","Fast"],ko:["ko","Nicht ganz"]}[Q.res&&Q.res.v||"ko"];
     below=sh?`<p class="verdict ${V[0]}" role="status">${V[1]}${Q.typed?` · du hast „${esc(Q.typed)}“ geschrieben`:""}${Q.res&&Q.res.note?`<span>${esc(Q.res.note)}</span>`:""}</p>
       <div class="twobtn"><button class="btn" id="next" data-g="${Q.g}">Weiter</button>${Q.g<3?`<button class="btn ghost" data-g="3">Ich hatte recht</button>`:`<button class="btn ghost" data-g="4">Leicht</button>`}</div>`
-      :`<form class="write" id="wf"><input id="wi" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Schreib das deutsche Wort" aria-label="Das deutsche Wort"><div class="twobtn"><button class="btn" type="submit">Prüfen</button><button class="btn ghost" type="button" id="dunno">Weiß ich nicht</button></div></form>`;
+      :`<form class="write" id="wf"><input id="wi" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${writeHint(c).noun?"Mit Artikel schreiben":"Das deutsche Wort"}" aria-label="Das deutsche Wort"><div class="twobtn"><button class="btn" type="submit">Prüfen</button><button class="btn ghost" type="button" id="dunno">Weiß ich nicht</button></div></form>`;
   }
   view.innerHTML=`<section class="review">
     <div class="rbar"><button class="linkbtn" id="quit">← Beenden</button><span class="num">${session.label?esc(session.label)+" · ":""}${left}</span></div>
@@ -1476,8 +1489,6 @@ function renderDecks(){
   const rows=ORDER.map(id=>{const p=per[id];return `<div class="drow" style="--c:var(--${id})"><span class="dot"></span>
     <div style="min-width:0"><div class="name">${META[id].label}</div><div class="sub">${plural(p.total,"Karte","Karten")} · ${plural(p.seen,"gesehen","gesehen")} · ${plural(p.mature,"sicher","sicher")} · ${p.known} schon bekannt${p.leech?` · <span style="color:var(--again)">${plural(p.leech,"schwierig","schwierig")}</span>`:""}</div>
     <div class="row" style="margin-top:6px"><label class="toggle"><input type="checkbox" data-en="${id}" ${state.settings.enabled[id]?"checked":""}> aktiv</label>
-    <span class="dirsw" role="group" aria-label="Kartenrichtung, ${META[id].label}"><button data-dir="${id}:fr" aria-pressed="${dirOf(id)==="fr"}">FR → DE</button><button data-dir="${id}:de" aria-pressed="${dirOf(id)==="de"}">DE → FR</button></span>
-    ${id!=="zweig"?`<label class="toggle"><input type="checkbox" data-prod="${id}" ${state.settings.prod[id]?"checked":""}> auch Gegenrichtung</label>`:""}
     <button class="linkbtn" data-browse="${id}" aria-expanded="${browseDeck===id}">${browseDeck===id?"Karten ausblenden":"Karten ansehen"}</button></div></div>
     <label class="toggle" hidden title="Neue Karten pro Tag"><input class="numin num" type="number" inputmode="numeric" min="0" max="100" data-np="${id}" value="${state.settings.newPerDay[id]||0}" aria-label="Neue pro Tag, ${META[id].label}">/j</label></div>`;}).join("");
   let browse="";
@@ -1514,8 +1525,6 @@ function renderDecks(){
     </div><div class="row"><button class="btn ghost small" id="exp">Sicherung exportieren</button><button class="btn ghost small" id="impb">Sicherung importieren</button><input type="file" id="imp" accept="application/json,.json" hidden></div>
     <p class="note" style="margin-top:8px">Der Import führt zusammen: Er löscht nichts und behält für jede Karte die neueste Fassung.</p></section>`;
   view.querySelectorAll("[data-en]").forEach(i=>i.onchange=()=>{state.settings.enabled[i.dataset.en]=i.checked;saved(`${META[i.dataset.en].label} : ${i.checked?"aktiv":"pausiert"}`);});
-  view.querySelectorAll("[data-prod]").forEach(i=>i.onchange=()=>{state.settings.prod[i.dataset.prod]=i.checked;rebuildIndex();saved(i.checked?"Karten in Gegenrichtung hinzugefügt (sobald die erste sitzt)":"Karten in Gegenrichtung entfernt");});
-  view.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{const [id,d]=b.dataset.dir.split(":");state.settings.dir={...(state.settings.dir||{}),[id]:d};saved(`${META[id].label} : ${d==="fr"?"Französisch zuerst, Antwort auf Deutsch":"Deutsch zuerst, Antwort auf Französisch"}`);renderDecks();});
   $("#goal").onchange=e=>{const n=+e.target.value;state.settings.daily=n;state.settings.budget=false;try{localStorage.removeItem(LS_PLAN);}catch(x){}saved(`${n} cartes par jour, tous decks mélangés`);renderDecks();};
   view.querySelectorAll("[data-np]").forEach(i=>i.onchange=()=>{const v=Math.max(0,Math.min(100,Math.round(+i.value)||0));i.value=v;state.settings.newPerDay[i.dataset.np]=v;saved(`${META[i.dataset.np].label} : ${v} nouvelles par jour`);});
   view.querySelectorAll("[data-browse]").forEach(b=>b.onclick=()=>{browseDeck=browseDeck===b.dataset.browse?null:b.dataset.browse;browseQ="";browseLimit=200;editing=null;renderDecks();if(browseDeck)$("#browse")?.scrollIntoView({behavior:"smooth",block:"start"});});
