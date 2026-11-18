@@ -72,5 +72,5 @@ Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modif
 
 ## v8 (18/11/2026)
 
-- Toujours allemand → français : recto allemand + phrase, QCM sur les sens français, verso français. Le réglage FR → DE et les cartes inverses sont supprimés.
+- Choisir (QCM) : mot français + phrase allemande à trou, 4 propositions en allemand. Retourner : allemand → français. Le réglage FR → DE et les cartes inverses sont supprimés.
 - Étape « écrire » en allemand sans indice français : phrase allemande à trou, première lettre et nombre de lettres ; on tape la forme de base (avec article pour un nom). Un mot sans phrase où le mot est repéré (~3 %) s'arrête à l'étape « retourner ». Pas de dictée (refusée).

@@ -71,9 +71,10 @@ export async function toujours_allemand_vers_francais({ browser, pageUrl }) {
   const opts = await page.locator(".opt").allInnerTexts();
   await ctx.close();
   assert.deepEqual(r, { prod: false, fr: false });
-  assert.ok(front.includes(c.d), "le recto montre l'allemand : " + front);
-  assert.ok(!front.includes(c.f), "pas de français au recto");
-  assert.ok(opts.some(o => o.includes(c.f)), "le QCM propose des sens français");
+  // Choisir : le mot français, la phrase allemande à trou, quatre propositions en allemand.
+  assert.ok(front.includes(c.f), "le QCM montre le français : " + front);
+  assert.ok(!front.includes(c.d.split(",")[0].replace(/^(der|die|das) /, "")), "mot allemand masqué : " + front);
+  assert.ok(opts.some(o => o.includes(c.d)) && !opts.some(o => o.includes(c.f)), "propositions en allemand");
 }
 
 export async function compte_a_rebours_en_retard({ browser, pageUrl }) {
