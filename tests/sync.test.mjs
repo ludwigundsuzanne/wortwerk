@@ -7,7 +7,7 @@ export async function ecritures_en_echec_sont_retentees({ browser, pageUrl }) {
   const claude = mockClaude({ store: {}, failWrites: true });
   const { page, ctx } = await open(browser, pageUrl, { claude });
   await page.waitForFunction(`document.getElementById("sync").textContent.length>0 && sync.db`);
-  await page.click("#go"); await page.keyboard.press("Space"); await page.keyboard.press("3");
+  await page.click("#go"); await page.keyboard.press("1"); await page.keyboard.press("Space");
   await page.waitForTimeout(2200);
   const syncTxt = await page.locator("#sync").innerText();
   await page.evaluate(`window.__fail=false; window.dispatchEvent(new Event("online"))`);

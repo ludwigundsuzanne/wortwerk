@@ -53,3 +53,12 @@ Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modif
 - Streaks (série, 7 derniers jours, record) à la place des statistiques.
 - « La presse du jour » (liens) à la place du texte d'entraînement.
 - Objectif 50 cartes/jour = révisions + nouvelles réparties à parts égales entre tous les decks (`migrateV5`).
+
+## v6 (18/11/2026)
+
+- Correctif : les migrations de réglages sont redatées après lecture du serveur (`runMigrations(bump)`), sinon la copie synchronisée, plus récente, les annulait (cas réel : seul Zweig actif, budget temps toujours en marche).
+- `migrateV6` : tous les decks actifs, nouvelles à parts égales, objectif ≥ 50.
+- Chaque mot passe par trois étapes (`x.lv`) : choisir (QCM) → retourner → écrire ; il n'entre en révision qu'écrit sans faute.
+- Révision écrite : sans faute → intervalle FSRS ; une faute (`mid` ou `ko`) → demain, puis l'intervalle regrandit. Intervalle plafonné à 45 jours (`MAX_IVL`).
+- Tri d'un chapitre de Zweig (`openTriage`) : je touche les mots connus (retirés, `tri:1`) ; les mots transparents (`guessable`) sont retirés d'office, récupérables.
+- Onglet « Actu » en premier, ouvert d'office à la première visite du jour : tagesschau in 100 Sekunden + rubriques politique intérieure du Spiegel, de la Zeit et de la FAZ.

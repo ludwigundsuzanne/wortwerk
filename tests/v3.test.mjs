@@ -231,7 +231,7 @@ export async function erreur_de_claude_ne_casse_rien({ browser, pageUrl }) {
 export async function temps_passe_mesure_et_annulable({ browser, pageUrl }) {
   const { page, ctx } = await open(browser, pageUrl);
   await page.click("#go"); await page.waitForTimeout(300);
-  await page.keyboard.press("Space"); await page.keyboard.press("3");
+  await page.keyboard.press("1"); await page.keyboard.press("Space");
   const ms = await page.evaluate(`(state.log[dayKey()]||{}).ms||0`);
   await page.click("#undo");
   const back = await page.evaluate(`(state.log[dayKey()]||{}).ms||0`);
@@ -308,11 +308,13 @@ export async function v4_carte_francais_d_abord_mot_allemand_masque({ browser, p
   assert.ok(front.includes(c.f), "le recto montre le français");
   assert.ok(!front.includes(c.d.split(",")[0].replace(/^(der|die|das) /, "")), "le mot allemand n'apparaît pas au recto : " + front);
   assert.match(front, /…/, "la phrase allemande est là, mot masqué");
-  await page.click(".card");
+  // v6 : un mot nouveau commence par un choix parmi quatre mots allemands.
+  const right = await page.evaluate(`session.q.right`);
+  await page.click(`[data-o="${right}"]`);
   const back = await page.locator(".card").innerText();
   assert.ok(back.includes(c.d), "la réponse est l'allemand");
   const before = await page.evaluate(`session.main.length`);
-  await page.click('[data-g="3"]');
+  await page.click('#next');
   assert.equal(await page.evaluate(`session.main.length`), before - 1);
   assert.deepEqual(errors, []); await ctx.close();
 }
@@ -373,4 +375,73 @@ export async function v5_correction_des_reponses_ecrites({ browser, pageUrl }) {
   const r = await page.evaluate(`[["Bilanz",{d:"die Bilanz, -en"}],["der Bilanz",{d:"die Bilanz, -en"}],["Bilnaz",{d:"die Bilanz, -en"}],["Bauerin",{d:"der Bauer, -n ; die Bäuerin, -nen"}],["sich verabreden",{d:"sich verabreden ; die Verabredung"}],["Katze",{d:"die Bilanz, -en"}]].map(([a,c])=>checkAnswer(a,c).v)`);
   await ctx.close();
   assert.deepEqual(r, ["ok", "mid", "mid", "mid", "ok", "ko"]);
+}
+
+export async function v6_choisir_puis_retourner_puis_ecrire({ browser, pageUrl }) {
+  const { page, ctx, errors } = await open(browser, pageUrl, { local: { settings: { enabled: { zweig: false, literatur: false, alltag: false, journal: false, landwirtschaft: false, perso: false }, updated: 1 } } });
+  const r = await page.evaluate(`(()=>{const c=CARDS.find(x=>x.deck==="wirtschaft"&&!x.prod), now=Date.now(), out=[];
+    let s=schedule(undefined,3,now,c); out.push(stageOf(c,s));          // choisi juste → retourner
+    s=schedule(s,3,now,c); out.push(stageOf(c,s), s.st);               // retourné, su → écrire, encore en apprentissage
+    s=schedule(s,1,now,c); out.push(stageOf(c,s));                     // écrit faux → on revient à retourner
+    s=schedule(s,3,now,c); s=schedule(s,3,now,c); out.push(s.st, Math.round((s.due-now)/DAY)>=1); // écrit juste → révision
+    out.push(stageOf(c,s));                                             // les révisions se font par écrit
+    return out;})()`);
+  assert.deepEqual(r, [2, 3, 1, 2, 2, true, 3]);
+  assert.deepEqual(errors, []); await ctx.close();
+}
+
+export async function v6_fautes_d_ecriture_demain_sinon_loin_et_plafond({ browser, pageUrl }) {
+  const { page, ctx } = await open(browser, pageUrl);
+  const r = await page.evaluate(`(()=>{const c=CARDS.find(x=>x.deck==="wirtschaft"&&!x.prod), now=Date.now();
+    const rev={st:2,d:4,s:200,reps:8,lapses:0,last:now-40*DAY,due:now,lv:2};
+    const ko=schedule(rev,1,now,c), mid=schedule(rev,2,now,c), ok=schedule(rev,3,now,c), easy=schedule(rev,4,now,c);
+    const after=schedule(ko,3,tomorrow()+1,c);
+    return {ko:ko.due===tomorrow(), mid:mid.due===tomorrow(), okDays:Math.round((ok.due-now)/DAY), easyDays:Math.round((easy.due-now)/DAY), lapses:ko.lapses, afterDays:Math.round((after.due-tomorrow())/DAY)};})()`);
+  await ctx.close();
+  assert.ok(r.ko && r.mid, "une faute → demain");
+  assert.ok(r.okDays <= 45 && r.easyDays <= 45 && r.okDays >= 20, "sans faute : loin, mais au plus 45 jours : " + JSON.stringify(r));
+  assert.equal(r.lapses, 1);
+  assert.ok(r.afterDays >= 1 && r.afterDays < r.okDays, "puis l'intervalle regrandit progressivement : " + r.afterDays);
+}
+
+export async function v6_tri_d_un_chapitre_de_zweig({ browser, pageUrl }) {
+  const { page, ctx, errors } = await open(browser, pageUrl);
+  await page.click("#tri");
+  const n = await page.locator(".chips .chip:not(.easy)").count();
+  assert.ok(n > 50, "beaucoup de mots à trier au chapitre 1 : " + n);
+  const ids = await page.evaluate(`[...document.querySelectorAll(".chips .chip:not(.easy)")].slice(0,3).map(b=>b.dataset.id)`);
+  for (const id of ids) await page.click(`.chip[data-id="${id}"]`);
+  await page.click("#tok");
+  const r = await page.evaluate(`({known:${JSON.stringify(ids)}.map(id=>state.cards[id]&&state.cards[id].st), tri:!!state.settings.triage[2], easy:triageWords(2).easy.length, kept:triageWords(2).hard.length})`);
+  assert.deepEqual(r.known, [-1, -1, -1]);
+  assert.ok(r.tri); assert.equal(r.easy, 0, "les mots transparents sont retirés d'office");
+  assert.equal(r.kept, n - 3, "les autres mots restent à apprendre");
+  assert.deepEqual(errors, []); await ctx.close();
+}
+
+export async function v6_reglages_migres_l_emportent_sur_la_copie_synchronisee({ browser, pageUrl }) {
+  // Copie serveur v5 avec seul Zweig actif (cas réel) : la v6 réactive tous les decks et le serveur reçoit les nouveaux réglages.
+  const store = { "data/users/u1/p-meta": JSON.stringify({ settings: { chapter: 2, budget: true, daily: 50, enabled: { zweig: true, alltag: false, journal: false, landwirtschaft: false, literatur: false, wirtschaft: false, perso: false }, newPerDay: { zweig: 10 }, v3: 1, v4: 1, v5: 1, updated: 1794933260938 } }) };
+  const { page, ctx } = await open(browser, pageUrl, { claude: mockClaude({ store }) });
+  await page.waitForFunction(`document.getElementById("sync").textContent==="Synchronisé"`, null, { timeout: 5000 });
+  await page.waitForTimeout(300);
+  const meta = JSON.parse(await page.evaluate(`window.__store["data/users/u1/p-meta"]`));
+  await ctx.close();
+  assert.ok(Object.values(meta.settings.enabled).every(Boolean), JSON.stringify(meta.settings.enabled));
+  assert.equal(meta.settings.budget, false); assert.equal(meta.settings.v6, 1);
+}
+
+export async function v6_page_actu_avec_trois_articles_du_jour({ browser, pageUrl }) {
+  const { page, ctx, errors } = await open(browser, pageUrl);
+  assert.equal(await page.evaluate(`TABS[0]`), "news", "Actu est le premier onglet");
+  await page.click('[data-v="news"]');
+  const links = await page.locator(".articles a").evaluateAll(a => a.map(x => x.href));
+  const seen = await page.evaluate(`newsSeen().day===dayKey()`);
+  await page.click("#tocards");
+  const cur = await page.evaluate(`current`);
+  await ctx.close();
+  assert.equal(links.length, 3);
+  assert.ok(links.some(u => u.includes("spiegel.de")) && links.some(u => u.includes("zeit.de")) && links.some(u => u.includes("faz.net")));
+  assert.ok(seen, "la visite du jour est notée : la page ne s'ouvre d'office qu'une fois par jour");
+  assert.equal(cur, "heute"); assert.deepEqual(errors, []);
 }

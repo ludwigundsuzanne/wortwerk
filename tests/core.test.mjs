@@ -10,9 +10,11 @@ export async function fsrs_intervalles_coherents({ browser, pageUrl }) {
     const rv=[1,2,3,4].map(x=>schedule(rev,x,now));
     return {newSt:g.map(c=>c.st),newDue:g.map(c=>Math.round((c.due-now)/MIN)),revSt:rv.map(c=>c.st),revDays:rv.map(c=>Math.round((c.due-now)/DAY)),lapses:rv[0].lapses};})()`);
   await ctx.close();
-  assert.deepEqual(r.newSt, [1, 1, 1, 2]);
-  assert.deepEqual(r.newDue.slice(0, 3), [1, 6, 10]);
-  assert.deepEqual(r.revSt, [3, 2, 2, 2]);
+  // v6 : un mot nouveau reste en apprentissage (choisir → retourner → écrire) et revient dans la séance.
+  assert.deepEqual(r.newSt, [1, 1, 1, 1]);
+  assert.deepEqual(r.newDue.slice(0, 3), [1, 1, 1]);
+  // v6 : une faute en révision → demain, sans réapprentissage dans la séance.
+  assert.deepEqual(r.revSt, [2, 2, 2, 2]);
   assert.ok(r.revDays[1] < r.revDays[2] && r.revDays[2] < r.revDays[3], "difficile < bien < facile : " + r.revDays);
   assert.equal(r.lapses, 1);
 }
@@ -28,8 +30,8 @@ export async function compteur_du_jour_egal_a_la_file({ browser, pageUrl }) {
 export async function annuler_retablit_le_journal({ browser, pageUrl }) {
   const { page, ctx } = await open(browser, pageUrl);
   await page.click("#go");
+  await page.keyboard.press("1"); // v6 : un mot nouveau commence par un choix
   await page.keyboard.press("Space");
-  await page.keyboard.press("3");
   const after = await page.evaluate(`(state.log[dayKey()]||{n:0}).n`);
   await page.click("#undo");
   const undone = await page.evaluate(`(state.log[dayKey()]||{n:0}).n`);

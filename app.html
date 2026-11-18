@@ -229,7 +229,7 @@ nav.tabs svg{width:20px;height:20px;flex:none}
 nav.tabs button[aria-selected="true"]{color:var(--accent-ink);border-bottom-color:var(--brand)}
 @media (max-width:700px){
   .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;margin:0;border:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;margin:0;border:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
   nav.tabs button{flex-direction:column;gap:2px;font-size:11px;padding:6px 2px;border:0;min-height:52px;justify-content:center}
   nav.tabs button[aria-selected="true"]{color:var(--accent-ink);background:var(--accent-soft);border-radius:14px}
   .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
@@ -336,6 +336,25 @@ nav.tabs button[aria-selected="true"]{color:var(--accent-ink);border-bottom-colo
 .press a{background:var(--surface);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);display:grid;gap:2px;box-shadow:0 1px 2px rgba(120,30,60,.06)}
 .press a b{color:var(--accent-ink)}
 .press a span{font-size:12px;color:var(--muted)}
+.ntitle{font:700 34px/1.1 var(--sans);margin:4px 0 0;color:var(--accent-ink)}
+.video .play{background:var(--brand)}
+.articles{display:grid;gap:8px}
+.art{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--surface);border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(120,30,60,.06)}
+.art .anum{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
+.art b{display:block}.art span span{font-size:13px;color:var(--muted)}
+.art:hover b,.video:hover b{color:var(--accent-ink)}
+.seen{color:var(--accent);font-weight:700}
+p.small{font-size:13px;margin:8px 2px 16px}
+.more{margin-top:18px}.more .press{margin-top:10px}
+.tribanner{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--accent-soft);border-radius:18px;padding:14px 16px;margin-top:12px;color:var(--accent-ink)}
+.tribanner b{display:block;color:var(--ink)}
+.triage h2{margin:6px 0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 110px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font:500 15px var(--read,serif);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;text-decoration:line-through;text-decoration-thickness:1px}
+.chip.easy{border-style:dashed;color:var(--muted)}
+.tribar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center}
+.tribar .btn{flex:1;max-width:420px}
 .twobtn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
 
@@ -345,7 +364,8 @@ nav.tabs button[aria-selected="true"]{color:var(--accent-ink);border-bottom-colo
     <div class="sync" id="sync" role="status">Chargement…</div>
   </header>
   <nav class="tabs" role="tablist" id="tabs" aria-label="Sections">
-    <button role="tab" id="tab-heute" aria-controls="view" data-v="heute" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Aujourd'hui</button>
+    <button role="tab" id="tab-news" aria-controls="view" data-v="news" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 16h3"/></svg>Actu</button>
+    <button role="tab" id="tab-heute" aria-controls="view" data-v="heute" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Aujourd'hui</button>
     <button role="tab" id="tab-lesen" aria-controls="view" data-v="lesen" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>Lire</button>
     <button role="tab" id="tab-decks" aria-controls="view" data-v="decks" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2.5"/><path d="M7 4h11.5A2.5 2.5 0 0 1 21 6.5V16"/></svg>Decks</button>
     <button role="tab" id="tab-neu" aria-controls="view" data-v="neu" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Ajouter</button>
@@ -388,6 +408,13 @@ const PRESS=[
   {n:"nachrichtenleicht",s:"Actualité en allemand simple",u:"https://www.nachrichtenleicht.de/"}
 ];
 const VIDEO={url:"https://www.tagesschau.de/tagesschau_in_100_sekunden",title:"tagesschau in 100 Sekunden",sub:"Dernière édition, moins de 2 min"};
+// Politique allemande : la rubrique « Inland » de chaque journal s'ouvre sur les articles du jour (le premier = la une politique).
+const POLITIK=[
+  {n:"DER SPIEGEL",s:"Politik · Deutschland",u:"https://www.spiegel.de/politik/deutschland/"},
+  {n:"ZEIT ONLINE",s:"Politik · Deutschland",u:"https://www.zeit.de/politik/deutschland/index"},
+  {n:"Frankfurter Allgemeine",s:"Politik · Inland",u:"https://www.faz.net/aktuell/politik/inland/"}
+];
+const NEWS_LS="wortwerk.news";
 const GEN_DECKS = ["alltag","journal","landwirtschaft"]; // decks renouvelables : Claude y ajoute des mots à la demande
 const META = {
   zweig:{label:"Zweig", sub:"Ungeduld des Herzens"},
@@ -412,32 +439,41 @@ const nextD=(d,g)=>{const damp=d-W[6]*(g-3)*(10-d)/9; return clampD(W[7]*D0(4)+(
 const recallS=(d,s,r,g)=>s*(1+Math.exp(W[8])*(11-d)*Math.pow(s,-W[9])*(Math.exp(W[10]*(1-r))-1)*(g===2?W[15]:1)*(g===4?W[16]:1));
 const forgetS=(d,s,r)=>Math.min(s,W[11]*Math.pow(d,-W[12])*(Math.pow(s+1,W[13])-1)*Math.exp(W[14]*(1-r)));
 const shortS=(s,g)=>s*Math.exp(W[17]*(g-3+W[18]));
-function ivlDays(s){const r=state.settings.retention;const i=s/FACTOR*(Math.pow(r,1/DECAY)-1);return Math.min(36500,Math.max(1,Math.round(i)));}
+function ivlDays(s){const r=state.settings.retention;const i=s/FACTOR*(Math.pow(r,1/DECAY)-1);return Math.min(MAX_IVL,Math.max(1,Math.round(i)));}
 const LEARN=[1*MIN,10*MIN], RELEARN=[10*MIN];
+const MAX_IVL=45; // jours : même un mot bien su revient au moins toutes les 6 semaines
+const AGAIN=1*MIN; // retour dans la séance entre deux étapes d'un mot
+const tomorrow=()=>dayEnd()+1; // demain, à la première séance
 
 /* st : 0 nouveau, 1 apprentissage, 2 révision, 3 réapprentissage, -1 déjà connu */
-function schedule(c, g, now){
+/* Étapes d'un mot (x.lv) : 0 choisir (QCM), 1 retourner la carte, 2 écrire. Il n'entre en révision qu'une fois écrit sans faute.
+   En révision : sans faute → intervalle FSRS (plafonné à MAX_IVL) ; avec une faute → demain, puis des intervalles qui regrandissent. */
+const STAGES=["choose","flip","write"];
+const lastStage=c=>(!c||frFirst(c))&&state.settings.write!==false?2:1;
+function stageIdx(c,s){if(!s||!(s.st>0))return 0; const L=lastStage(c); return s.st===2?L:Math.min(L,s.lv||0);}
+function schedule(c, g, now, card){
+  const stage=stageIdx(card,c);
   const x = c&&c.st>0 ? {...c} : {st:0,reps:0,lapses:0};
   x.reps=(x.reps||0)+1;
-  if(!x.st){ // nouveau
-    x.d=D0(g); x.s=W[g-1];
-    if(g===4){x.st=2; x.due=now+ivlDays(x.s)*DAY;}
-    else{x.st=1; x.step=g===3?1:0; x.due=now+(g===1?LEARN[0]:g===2?(LEARN[0]+LEARN[1])/2:LEARN[1]);}
+  const last=stage===lastStage(card); // dernière étape pour ce mot
+  if(!x.st){ // nouveau : première rencontre (QCM)
+    x.d=D0(g); x.s=W[g-1]; x.st=1; x.lv=g>=3?1:0; x.due=now+AGAIN;
   } else if(x.st===1||x.st===3){
-    const steps=x.st===1?LEARN:RELEARN;
     x.s=shortS(x.s,g); x.d=nextD(x.d,g);
-    if(g===1){x.step=0; x.due=now+steps[0];}
-    else if(g===2){x.due=now+steps[Math.min(x.step||0,steps.length-1)];}
-    else if(g===3){x.step=(x.step||0)+1; if(x.step>=steps.length){x.st=2; x.due=now+ivlDays(x.s)*DAY;} else x.due=now+steps[x.step];}
-    else {x.st=2; x.due=now+Math.max(ivlDays(x.s),2)*DAY;}
+    if(last&&g>=3){x.st=2; x.lv=2; x.due=now+(g===4?Math.max(ivlDays(x.s),2):ivlDays(x.s))*DAY;}
+    else{
+      if(g>=3) x.lv=Math.min(2,(x.lv||0)+1);
+      else if(g===1) x.lv=Math.max(0,(x.lv||0)-1);
+      x.due=now+AGAIN;
+    }
   } else { // révision
     const t=Math.max(0,(now-(x.last||now))/DAY), r=R(t,x.s);
-    if(g===1){x.lapses=(x.lapses||0)+1; x.s=forgetS(x.d,x.s,r); x.d=nextD(x.d,1); x.st=3; x.step=0; x.due=now+RELEARN[0];}
+    if(g===1){x.lapses=(x.lapses||0)+1; x.s=forgetS(x.d,x.s,r); x.d=nextD(x.d,1); x.due=Math.max(now+AGAIN,tomorrow());}
     else{
       const sOf=gg=>t<1?shortS(x.s,gg):recallS(x.d,x.s,r,gg);
-      const ih=ivlDays(sOf(2)), ig=Math.max(ivlDays(sOf(3)),ih+1), ie=Math.max(ivlDays(sOf(4)),ig+1);
-      x.s=sOf(g); x.d=nextD(x.d,g);
-      x.due=now+({2:ih,3:ig,4:ie}[g])*DAY;
+      const ig=ivlDays(sOf(3)), ie=Math.min(MAX_IVL,Math.max(ivlDays(sOf(4)),ig+1));
+      if(g===2){x.s=Math.min(x.s,sOf(2)); x.d=nextD(x.d,2); x.due=Math.max(now+AGAIN,tomorrow());} // presque : demain aussi
+      else{x.s=sOf(g); x.d=nextD(x.d,g); x.due=now+(g===3?ig:ie)*DAY;}
     }
   }
   x.last=now; return x;
@@ -466,6 +502,10 @@ function migrateDefaults(){
 // v5 : objectif de 50 cartes par jour (révisions + nouvelles), nouvelles réparties à parts égales entre TOUS les decks.
 const DAILY=50, EQUAL={zweig:50,literatur:50,wirtschaft:50,alltag:50,journal:50,landwirtschaft:50,perso:50};
 function migrateV5(){const s=state.settings; if(s.v5)return; s.daily=DAILY; s.newPerDay={...EQUAL}; s.budget=false; s.v5=1; try{localStorage.removeItem(LS_PLAN);}catch(e){}}
+// v6 : tous les decks actifs (demande explicite : mélange de TOUS les decks), objectif ≥ 50, plus de plafond par le temps.
+function migrateV6(){const s=state.settings; if(s.v6)return; for(const id of ORDER) s.enabled[id]=true; s.newPerDay={...EQUAL}; s.daily=Math.max(DAILY,s.daily||0); s.budget=false; s.triage=s.triage||{}; s.v6=1; try{localStorage.removeItem(LS_PLAN);}catch(e){}}
+// Une migration qui change les réglages les date de maintenant : sinon la copie synchronisée, plus récente, les écrase au chargement.
+function runMigrations(bump){const before=stable(state.settings); migrateDefaults(); migrateV4(); migrateV5(); migrateV6(); if(stable(state.settings)!==before&&bump){state.settings.updated=Date.now(); return true;} return false;}
 // Plafond de nouvelles du jour : ce qui manque pour atteindre l'objectif une fois les révisions comptées, figé au premier calcul.
 function goalCap(dueNow,newToday){
   const day=dayKey(), g=state.settings.daily; let p=null;
@@ -507,7 +547,8 @@ function unionById(a,b){const m=new Map((a||[]).map(c=>[c.id,c]));for(const c of
 const LOG_CORE=["r","n","v","a"], LOG_EXTRA=["c","t","ms"];
 function mergeInto(src){
   if(!src||typeof src!=="object")return;
-  if(src.settings && (src.settings.updated||0)>=(state.settings.updated||0)) state.settings={...state.settings,...src.settings,newPerDay:{...state.settings.newPerDay,...(src.settings.newPerDay||{})},enabled:{...state.settings.enabled,...(src.settings.enabled||{})},prod:{...(src.settings.prod||state.settings.prod||{})},dir:{...(src.settings.dir||state.settings.dir||{})}};
+  if(src.settings && (src.settings.updated||0)>=(state.settings.updated||0)){ state.settings={...state.settings,...src.settings,newPerDay:{...state.settings.newPerDay,...(src.settings.newPerDay||{})},enabled:{...state.settings.enabled,...(src.settings.enabled||{})},prod:{...(src.settings.prod||state.settings.prod||{})},dir:{...(src.settings.dir||state.settings.dir||{})}};
+    for(const f of ["v3","v4","v5","v6"]) if(!src.settings[f]) delete state.settings[f]; } // une copie non migrée le sera (et sera redatée) juste après
   for(const [k,v] of Object.entries(src.cards||{})){const cur=state.cards[k]; if(!cur||(v.last||0)>(cur.last||0)) state.cards[k]=v;}
   for(const [k,v] of Object.entries(src.log||{})){const cur=state.log[k]||{}; const o={}; for(const f of LOG_CORE) o[f]=Math.max(cur[f]||0,(v&&v[f])||0); for(const f of LOG_EXTRA){const m=Math.max(cur[f]||0,(v&&v[f])||0); if(m)o[f]=m;} state.log[k]=o;}
   for(const [k,v] of Object.entries(src.deleted||{})) state.deleted[k]=Math.max(state.deleted[k]||0,+v||0);
@@ -595,7 +636,7 @@ async function connect(){
     const raw={};
     snaps.forEach((s,i)=>{if(s.exists) raw[names[i]]=s.data()||{};});
     for(const n of names) if(raw[n]) mergeInto(remoteToState(n,raw[n]));
-    migrateDefaults(); migrateV4(); migrateV5(); rebuildIndex(); lsSave();
+    if(runMigrations(true)) sync.dirty.add("meta"); rebuildIndex(); lsSave();
     // Pousse ce qui diffère du serveur : révisions faites hors ligne ou avant la fin de la connexion.
     const hasLocal=Object.keys(state.cards).length||state.custom.length||Object.keys(state.log).length||state.settings.updated;
     for(const n of names){
@@ -711,14 +752,15 @@ function reserve(id){return CARDS.filter(c=>c.deck===id&&!c.prod&&!state.cards[c
 /* ---------- Vues ---------- */
 const $=s=>document.querySelector(s);
 const view=$("#view");
-const TABS=["heute","lesen","decks","neu"];
-let current="heute";
+const TABS=["news","heute","lesen","decks","neu"];
+let current="news";
 function esc(s){return String(s??"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));}
 function plural(n,w,ws){return n+" "+(n>1?(ws||w+"s"):w);}
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2400);}
 function saved(msg){state.settings.updated=Date.now();markDirty("meta");toast(msg||"Réglage enregistré");}
 function syncTabs(){document.querySelectorAll("#tabs button").forEach(b=>{const on=b.dataset.v===current;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;});view.setAttribute("aria-labelledby","tab-"+current);}
 function setTab(v){
+  if(triage){triage=null;document.body.classList.remove("insession");}
   if(session){session=null;document.body.classList.remove("insession");flush();} // quitter une session ne perd rien : la file se reconstruit à partir de l'état
   current=v;syncTabs();try{localStorage.setItem("wortwerk.tab",v);}catch(e){}render();window.scrollTo(0,0);
 }
@@ -729,7 +771,7 @@ $("#tabs").addEventListener("keydown",e=>{
   i=e.key==="Home"?0:e.key==="End"?TABS.length-1:(i+(e.key==="ArrowRight"?1:-1)+TABS.length)%TABS.length;
   setTab(TABS[i]);$("#tab-"+TABS[i]).focus();
 });
-function render(){ if(session)return renderReview(); ({heute:renderHeute,lesen:renderLesen,decks:renderDecks,neu:renderNeu})[current](); }
+function render(){ if(session)return renderReview(); if(triage)return renderTriage(); ({news:renderNews,heute:renderHeute,lesen:renderLesen,decks:renderDecks,neu:renderNeu})[current](); }
 
 function bestStreak(){const days=Object.keys(state.log).filter(k=>{const l=state.log[k];return l&&((l.r||0)+(l.n||0))>0;}).sort();let best=0,run=0,prev=null;for(const k of days){const t=Date.parse(k+"T12:00:00");run=prev!=null&&Math.round((t-prev)/DAY)===1?run+1:1;best=Math.max(best,run);prev=t;}return Math.max(best,streak());}
 function streak(){let n=0,t=Date.now();const today=state.log[dayKey(t)];if(!today||!((today.r||0)+(today.n||0)))t-=DAY;for(;;){const l=state.log[dayKey(t)];if(l&&((l.r||0)+(l.n||0))>0){n++;t-=DAY;}else break;}return n;}
@@ -770,7 +812,7 @@ function renderHeute(){
   const low=GEN_DECKS.filter(id=>state.settings.enabled[id]&&(state.settings.newPerDay[id]||0)>0&&reserve(id)<10);
   const DOW=["L","M","M","J","V","S","D"], week=[];
   for(let i=6;i>=0;i--){const t=now-i*DAY,l=state.log[dayKey(t)],d=(new Date(t-4*3600e3).getDay()+6)%7;week.push({on:!!(l&&((l.r||0)+(l.n||0))),today:i===0,l:DOW[d],label:fmtDate(t,{weekday:"long",day:"numeric"})});}
-  const best=bestStreak();
+  const best=bestStreak(), pend=pendingTriage();
   const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
   const mastery=id=>{let k=0,n=0;for(const c of CARDS){if(c.deck!==id||c.prod)continue;n++;const s=state.cards[c.key];if(s&&(s.st===-1||(s.st===2&&s.s>21)))k++;}return n?Math.round(k/n*100):0;};
   const tiles=ORDER.filter(id=>id!=="perso"||state.custom.length).map(id=>{const p=per[id],on=state.settings.enabled[id],today=p.newLeft+p.learn+p.due,m=mastery(id);
@@ -783,18 +825,91 @@ function renderHeute(){
     <button class="btn go" id="go" ${total?"":"disabled"}>${doneToday&&total?"Continuer":total?"C'est parti":"Rien à réviser"}</button>
   </section>
   ${(AI?low:[]).map(id=>`<div class="notice" style="margin-top:12px"><span>${META[id].label} : plus que ${reserve(id)} mots.</span><button class="btn small" data-refill="${id}">Renouveler</button></div>`).join("")}
+  ${pend?`<div class="tribanner"><span><b>Zweig, chapitre ${bk(pend.ch)}</b>Trie ses ${pend.n} mots : coche ceux que tu connais.</span><button class="btn small" id="tri">Trier</button></div>`:""}
   <h3>Tes decks</h3>
   <section class="tiles">${tiles}</section>
-  <a class="video" href="${VIDEO.url}" target="_blank" rel="noopener"><span class="play">${ICON_PLAY}</span><span><b>Actu en allemand</b><span>${esc(VIDEO.title)}</span></span><span aria-hidden="true">↗</span></a>
   <section class="streakbox" aria-label="Série">
     <div class="flame"><span class="num">${st}</span><small>${st>1?"jours de suite":"jour de suite"}</small></div>
     <div class="week">${week.map(w=>`<span class="${w.on?"on":""}${w.today?" today":""}" title="${w.label}"><i>${w.on?"✓":""}</i>${w.l}</span>`).join("")}</div>
     <p class="streaknote">${doneToday?(total?"Série du jour validée. Termine tes cartes !":"Série du jour validée."):st?`Fais au moins une carte aujourd'hui pour garder ta série de ${st}.`:"Une carte aujourd'hui lance ta série."} Record : ${best}.</p>
   </section>`;
   $("#go")?.addEventListener("click",startSession);
+  $("#tri")?.addEventListener("click",()=>openTriage(pend.ch));
   $("#toread")?.addEventListener("click",()=>setTab("lesen"));
   view.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>startSession(deckQueue(b.dataset.deck)));
   view.querySelectorAll("[data-refill]").forEach(b=>b.onclick=()=>{genDeck=b.dataset.refill;setTab("decks");$("#genbox")?.scrollIntoView({block:"center"});});
+}
+
+
+/* ---------- Actu : la vidéo et trois articles de politique allemande du jour ---------- */
+function newsSeen(){try{const o=JSON.parse(localStorage.getItem(NEWS_LS)||"{}");return o.day===dayKey()?o:{day:dayKey(),open:{}};}catch(e){return {day:dayKey(),open:{}};}}
+function newsMark(k){const o=newsSeen();if(k)o.open[k]=1;try{localStorage.setItem(NEWS_LS,JSON.stringify(o));}catch(e){}}
+function renderNews(){
+  newsMark(null);
+  const o=newsSeen(), per=todayStats(); let total=0; for(const id of ORDER) total+=per[id].due+per[id].learn+per[id].newLeft;
+  const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+  const done=k=>o.open[k]?'<span class="seen" aria-label="lu">✓</span>':'<span aria-hidden="true">↗</span>';
+  view.innerHTML=`
+  <section class="hero news">
+    <div class="kicker">${fmtDate(Date.now(),{weekday:"long",day:"numeric",month:"long"})}</div>
+    <h2 class="ntitle" lang="de">Nachrichten</h2>
+  </section>
+  <a class="video" data-k="video" href="${VIDEO.url}" target="_blank" rel="noopener"><span class="play">${ICON_PLAY}</span><span><b>${esc(VIDEO.title)}</b><span>${esc(VIDEO.sub)}</span></span>${done("video")}</a>
+  <h3>Politique allemande du jour</h3>
+  <div class="articles">${POLITIK.map((x,i)=>`<a class="art" data-k="a${i}" href="${x.u}" target="_blank" rel="noopener"><span class="anum num">${i+1}</span><span><b>${x.n}</b><span>${x.s}</span></span>${done("a"+i)}</a>`).join("")}</div>
+  <p class="muted small">Chaque lien ouvre la rubrique du jour : lis le premier article.</p>
+  <button class="btn go" id="tocards" ${total?"":"disabled"}>${total?`Mes ${total} cartes du jour →`:"Cartes à jour"}</button>
+  <details class="more"><summary class="linkbtn">Autres journaux</summary><div class="press">${PRESS.map(x=>`<a href="${x.u}" target="_blank" rel="noopener"><b>${x.n}</b><span>${x.s}</span></a>`).join("")}</div></details>`;
+  view.querySelectorAll("[data-k]").forEach(a=>a.addEventListener("click",()=>{newsMark(a.dataset.k);setTimeout(()=>{if(current==="news"&&!session)renderNews();},300);}));
+  $("#tocards")?.addEventListener("click",()=>setTab("heute"));
+}
+
+
+/* ---------- Tri des mots d'un chapitre de Zweig : je coche ce que je connais, le deck garde le reste ---------- */
+// Mot « transparent » pour un francophone : sa forme ressemble à sa traduction (Nervosität ≈ nervosité). Heuristique, d'où la liste à part.
+const frNorm=x=>String(x).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function deNorm(w){return deUml(String(w).toLowerCase()).replace(/sch/g,"ch").replace(/k/g,"c").replace(/z/g,"s").replace(/w/g,"v").replace(/ie/g,"i").replace(/ph/g,"f").replace(/th/g,"t").replace(/(ieren|ern|eln|en|e|n)$/,"");}
+function guessable(c){
+  const toks=coreOf(String(c.d).split(/;|\//)[0]).split(/[\s-]+/).filter(t=>t.length>=4);
+  if(!toks.length)return false;
+  const g=deNorm(toks.sort((a,b)=>b.length-a.length)[0]); if(g.length<4)return false;
+  const frs=frNorm(String(c.f).split(";")[0]).replace(/\(.*?\)/g," ").split(/[^a-z]+/).filter(t=>t.length>=4).map(t=>t.replace(/(ement|er|ir|re|e|s)$/,""));
+  return frs.some(t=>t.length>=4&&g.slice(0,2)===t.slice(0,2)&&(1-lev(g,t)/Math.max(g.length,t.length)>=0.6||(t.length>=6&&g.startsWith(t.slice(0,6)))));
+}
+function triageWords(ch){
+  const l=DECKS.zweig.cards.filter(c=>c.c===ch&&!state.cards[c.id]).sort((a,b)=>(b.n||0)-(a.n||0));
+  return {hard:l.filter(c=>!guessable(c)),easy:l.filter(guessable)};
+}
+// Chapitre ouvert à l'apprentissage (en cours ou suivant) dont les mots n'ont pas encore été triés.
+function pendingTriage(){
+  const t=state.settings.triage||{}, ch=state.settings.chapter;
+  for(let i=2;i<=ch+1;i++){ if(t[i])continue; const w=triageWords(i); if(w.hard.length+w.easy.length>=5) return {ch:i,n:w.hard.length}; }
+  return null;
+}
+let triage=null;
+function openTriage(ch){const w=triageWords(ch);triage={ch,hard:w.hard,easy:w.easy,known:new Set(),keep:new Set()};document.body.classList.add("insession");render();window.scrollTo(0,0);}
+function closeTriage(){triage=null;document.body.classList.remove("insession");render();window.scrollTo(0,0);}
+function renderTriage(){
+  const T=triage, kept=T.hard.length-T.known.size+T.keep.size;
+  const chip=(c,easy)=>{const on=easy?!T.keep.has(c.id):T.known.has(c.id);return `<button class="chip${easy?" easy":""}" data-id="${esc(c.id)}" data-easy="${easy?1:0}" aria-pressed="${on}" lang="de">${esc(c.d.replace(/,\s*(¨?-\p{L}*|-)(?=\s|;|$)/gu,""))}</button>`;};
+  view.innerHTML=`<section class="triage">
+    <div class="rbar"><button class="linkbtn" id="tlater">← Plus tard</button><span class="num">Zweig · chap. ${bk(T.ch)}</span></div>
+    <h2>Tu connais déjà lesquels ?</h2>
+    <p class="muted">Touche les mots que tu connais. Le deck garde les autres.</p>
+    <div class="chips">${T.hard.map(c=>chip(c,false)).join("")||'<p class="muted">Aucun mot difficile à trier.</p>'}</div>
+    ${T.easy.length?`<details class="more"><summary class="linkbtn">${plural(T.easy.length,"mot transparent","mots transparents")}, retirés d'office</summary><p class="muted small">Touche un mot pour le garder quand même.</p><div class="chips" style="margin-bottom:110px">${T.easy.map(c=>chip(c,true)).join("")}</div></details>`:""}
+    <div class="tribar"><button class="btn" id="tok">Garder ${plural(kept,"mot")} à apprendre</button></div>
+  </section>`;
+  view.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const id=b.dataset.id,S=b.dataset.easy==="1"?T.keep:T.known;S.has(id)?S.delete(id):S.add(id);const easy=b.dataset.easy==="1";b.setAttribute("aria-pressed",String(easy?!T.keep.has(id):T.known.has(id)));const k=T.hard.length-T.known.size+T.keep.size;$("#tok").textContent=`Garder ${plural(k,"mot")} à apprendre`;});
+  $("#tlater").onclick=closeTriage;
+  $("#tok").onclick=()=>{
+    const now=Date.now(), out=[...T.known,...T.easy.filter(c=>!T.keep.has(c.id)).map(c=>c.id)];
+    for(const id of out) if(!state.cards[id]) state.cards[id]={st:-1,last:now,tri:1};
+    state.settings.triage={...(state.settings.triage||{}),[T.ch]:dayKey()};
+    state.settings.updated=now; markDirty("zweig","meta");
+    toast(`${plural(kept,"mot gardé","mots gardés")}, ${plural(out.length,"retiré")}`);
+    const nxt=pendingTriage(); if(nxt&&nxt.ch!==T.ch) openTriage(nxt.ch); else {current="heute";syncTabs();closeTriage();}
+  };
 }
 
 /* ---------- Session de révision ---------- */
@@ -854,12 +969,8 @@ function highlight(ex,word){if(!ex)return "";const safe=esc(ex),re=wordRe(word);
 function maskEx(ex,word){const h=highlight(ex,word);return h.includes("<b>")?h.replace(/<b>.*?<\/b>/g,"<b>…</b>").replace(/(<b>…<\/b>)(\s*<b>…<\/b>)+/g,"$1"):"";}
 const ICON_TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 /* Niveaux d'apprentissage, façon Quizlet : 1 découvrir (carte à retourner), 2 reconnaître (QCM), 3 écrire le mot. */
-const LEVELS=["","Découvrir","Reconnaître","Écrire"];
-function stageOf(c,s){
-  if(!s||!(s.st>0))return 1;
-  if(s.st===2&&frFirst(c)&&state.settings.write!==false)return 3;
-  return 2;
-}
+const LEVELS=["","Choisir","Retourner","Écrire"];
+function stageOf(c,s){return stageIdx(c,s)+1;}
 const shown=x=>String(x).trim();
 function qcmOptions(c){
   const fr=frFirst(c), lab=x=>fr?x.d:x.f, right=lab(c);
@@ -898,7 +1009,7 @@ function renderReview(){
   const c=BYKEY[session.cur]; if(!c){nextCard();return;}
   const s=state.cards[c.key]; const isNew=!s||!(s.st>0); const now=Date.now();
   const lv=stageOf(c,s);
-  if(!session.q) session.q={lv, ...(lv===2?qcmOptions(c):{})};
+  if(!session.q) session.q={lv, ...(lv===1?qcmOptions(c):{})};
   const Q=session.q;
   const src=c.deck==="zweig"?`<span class="src">Zweig, chapitre ${bk(c.c)}</span>`:c.src&&c.src.title?`<span class="src">${esc(c.src.title)}</span>`:"";
   const fr=frFirst(c), sh=session.shown;
@@ -907,16 +1018,16 @@ function renderReview(){
     ? `<div class="word fr">${esc(c.f)}</div>${!sh&&masked?`<div class="ex" lang="de">${masked}${src}</div>`:""}`
     : `<div class="word" lang="de">${esc(c.d)}</div>${c.e?`<div class="ex" lang="de">${highlight(c.e,c.d)}${src}</div>`:""}`;
   const back=fr?`<div class="word" lang="de">${esc(c.d)}</div>${c.e?`<div class="ex" lang="de">${highlight(c.e,c.d)}${src}</div>`:""}`:`<div class="fr">${esc(c.f)}</div>`;
-  const prev=[1,2,3,4].map(g=>fmtIvl(schedule(s,g,now).due-now));
+  const prev=[1,2,3,4].map(g=>fmtIvl(schedule(s,g,now,c).due-now));
   const left=session.main.length+session.learn.length+1;
   const pct=Math.round((1-left/Math.max(left,session.total))*100);
   const canSpeak=!fr||sh;
   const dots=[1,2,3].map(i=>`<i class="${i<=Q.lv?"on":""}"></i>`).join("");
   let below="";
-  if(Q.lv===1){
+  if(Q.lv===2){
     below=sh?`<div class="grades three">${[[1,"À revoir"],[3,"Su"],[4,"Facile"]].map(([g,l])=>`<button class="g${g}" data-g="${g}" aria-label="${l}, prochaine dans ${prev[g-1]}">${l}<small>${prev[g-1]}</small></button>`).join("")}</div>`
       :`<button class="btn reveal" id="show">Retourner</button>`;
-  }else if(Q.lv===2){
+  }else if(Q.lv===1){
     below=`<div class="opts">${Q.opts.map((o,i)=>`<button class="opt${sh?(i===Q.right?" right":i===Q.pick?" wrong":""):""}" data-o="${i}" ${sh?"disabled":""} lang="${fr?"de":"fr"}"><span class="k">${i+1}</span>${esc(o)}</button>`).join("")}</div>
       ${sh?`<button class="btn reveal" id="next" data-g="${Q.g}">Continuer</button>`:""}`;
   }else{
@@ -928,7 +1039,7 @@ function renderReview(){
   view.innerHTML=`<section class="review">
     <div class="rbar"><button class="linkbtn" id="quit">← Terminer</button><span class="num">${session.label?esc(session.label)+" · ":""}${left}</span></div>
     <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progression de la session"><i style="width:${pct}%"></i></div>
-    <article class="card${sh||Q.lv>1?" flipped":""}" id="fcard" style="--c:var(--${c.deck})" aria-live="polite" ${!sh&&Q.lv===1?'role="button" tabindex="0" aria-label="Retourner la carte"':""}>
+    <article class="card${sh||Q.lv!==2?" flipped":""}" id="fcard" style="--c:var(--${c.deck})" aria-live="polite" ${!sh&&Q.lv===2?'role="button" tabindex="0" aria-label="Retourner la carte"':""}>
       <div class="tag">${META[c.deck].label}<span class="level" title="Niveau ${Q.lv} : ${LEVELS[Q.lv]}" aria-label="Niveau ${Q.lv} sur 3, ${LEVELS[Q.lv]}">${dots}</span>${s&&(s.lapses||0)>=LEECH?'<span class="pill warn">difficile</span>':""}</div>
       <div class="tools">${canSpeak?`<button class="iconbtn" id="speak" aria-label="Écouter en allemand" title="Écouter (S)">${ICON_SPEAK}</button>`:""}<button class="iconbtn" id="known" aria-label="Retirer cette carte : trop facile" title="Trop facile : retirer la carte">${ICON_TRASH}</button></div>
       ${front}
@@ -947,11 +1058,11 @@ function renderReview(){
   $("#wf")?.addEventListener("submit",ev=>{ev.preventDefault();submitWrite($("#wi").value);});
   $("#dunno")?.addEventListener("click",()=>submitWrite(""));
   if(Q.lv===3&&!sh) $("#wi").focus({preventScroll:true});
-  if(sh&&Q.lv>1) $("#next")?.focus({preventScroll:true});
+  if(sh&&Q.lv!==2) $("#next")?.focus({preventScroll:true});
   const card=$("#fcard");
-  if(Q.lv===1){ if(!sh){card.onclick=reveal;card.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();reveal();}};} else swipeable(card); }
+  if(Q.lv===2){ if(!sh){card.onclick=reveal;card.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();reveal();}};} else swipeable(card); }
 }
-function pickOpt(i){const Q=session.q;if(session.shown||!Q||Q.lv!==2)return;Q.pick=i;Q.g=i===Q.right?3:1;session.shown=true;renderReview();}
+function pickOpt(i){const Q=session.q;if(session.shown||!Q||Q.lv!==1)return;Q.pick=i;Q.g=i===Q.right?3:1;session.shown=true;renderReview();}
 function submitWrite(v){const Q=session.q;if(session.shown||!Q)return;Q.typed=String(v).trim();Q.res=checkAnswer(v,BYKEY[session.cur]);Q.g={ok:3,mid:2,ko:1}[Q.res.v];session.shown=true;renderReview();}
 // Glisser la carte retournée : à droite = Su, à gauche = À revoir.
 function swipeable(el){
@@ -961,7 +1072,7 @@ function swipeable(el){
   const end=()=>{if(x0==null)return;x0=null;el.style.transform="";el.classList.remove("swipe-r","swipe-l");if(dx>90)grade(3);else if(dx<-90)grade(1);dx=0;};
   el.addEventListener("pointerup",end);el.addEventListener("pointercancel",()=>{x0=null;el.style.transform="";el.classList.remove("swipe-r","swipe-l");});
 }
-function reveal(){if(session.q&&session.q.lv>1)return;session.shown=true;renderReview();$(".grades .g3")?.focus({preventScroll:true});}
+function reveal(){if(session.q&&session.q.lv!==2)return;session.shown=true;renderReview();$(".grades .g3")?.focus({preventScroll:true});}
 function speak(c){
   if(!c||(frFirst(c)&&!session?.shown))return;
   const text=c.d.replace(/\(.*?\)|;.*$|,\s*-.*$/g,"")+(session&&session.shown&&c.e?". "+c.e:"");
@@ -972,7 +1083,7 @@ function speak(c){
 function logDay(k,field,delta=1){state.log[k]=state.log[k]||{r:0,n:0};state.log[k][field]=Math.max(0,(state.log[k][field]||0)+delta);}
 function grade(g){
   const key=session.cur, prev=state.cards[key], now=Date.now(), day=dayKey(now);
-  const next=schedule(prev,g,now), fields=[];
+  const next=schedule(prev,g,now,BYKEY[key]), fields=[];
   if(!prev||!(prev.st>0)){next.firstDay=day;fields.push("n");}
   else{fields.push("r"); if(prev.st===2){fields.push("v"); if(g===1)fields.push("a");}}
   fields.forEach(f=>logDay(day,f));
@@ -1018,11 +1129,11 @@ document.addEventListener("keydown",e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key===" "||e.key==="Enter"){
     if(e.target.matches("button")&&e.key==="Enter")return; // Entrée sur un bouton : son action propre
-    e.preventDefault(); const Q=session.q||{lv:1};
-    if(Q.lv>1){ if(session.shown) grade(Q.g); return; }
+    e.preventDefault(); const Q=session.q||{lv:2};
+    if(Q.lv!==2){ if(session.shown) grade(Q.g); return; }
     if(!session.shown)reveal(); else if(e.key===" ")grade(3);
   }
-  else if(session.q&&session.q.lv===2&&!session.shown&&["1","2","3","4"].includes(e.key)) pickOpt(+e.key-1);
+  else if(session.q&&session.q.lv===1&&!session.shown&&["1","2","3","4"].includes(e.key)) pickOpt(+e.key-1);
   else if(session.shown&&["1","2","3","4"].includes(e.key)) grade(+e.key);
   else if(e.key==="s"||e.key==="S") speak(BYKEY[session.cur]);
 });
@@ -1105,7 +1216,7 @@ function renderLibrary(){
   </section>
   <h3>Chapitres</h3>
   <div class="chapgrid">${grid}</div>
-  ${q?`<h3>Résultats <span class="aside">${plural(list.length,"mot")}</span></h3>`:`<div class="chapbar"><h3>Chapitre ${bk(glossChap)} <span class="aside">${plural(list.length,"mot")}</span></h3>${list.length?`<button class="btn small" id="chapgo" data-ch="${glossChap}">Réviser ce chapitre</button>`:""}</div>`}
+  ${q?`<h3>Résultats <span class="aside">${plural(list.length,"mot")}</span></h3>`:`<div class="chapbar"><h3>Chapitre ${bk(glossChap)} <span class="aside">${plural(list.length,"mot")}</span></h3><span class="row">${triageWords(glossChap).hard.length+triageWords(glossChap).easy.length?`<button class="btn ghost small" id="chaptri">Trier</button>`:""}${list.length?`<button class="btn small" id="chapgo" data-ch="${glossChap}">Réviser ce chapitre</button>`:""}</span></div>`}
   <input class="search" id="gq" type="search" placeholder="Chercher un mot du livre" aria-label="Chercher dans le glossaire" value="${esc(glossQuery)}">
   <section class="gloss">${gl}</section>
   <h3>Un mot inconnu ?</h3>
@@ -1121,19 +1232,18 @@ function renderLibrary(){
       <button class="btn ghost small" id="paste" aria-expanded="${pasteOpen}">Coller un texte</button>
       ${AI?`<button class="btn ghost small" id="exo" ${busy?"disabled":""}>${busy==="exo"?"Rédaction…":"Texte d'entraînement"}</button>`:""}
   </div>
-  <h3>La presse du jour</h3>
-  <div class="press">${PRESS.map(x=>`<a href="${x.u}" target="_blank" rel="noopener"><b>${x.n}</b><span>${x.s}</span></a>`).join("")}</div>
   ${pasteOpen?`<form id="pf" class="panel" style="margin-top:12px"><div class="field"><label for="pt">Titre</label><input id="pt" autocomplete="off"></div>
       <div class="field"><label for="pk">Type</label><select id="pk"><option value="presse">Presse</option><option value="livre">Livre</option><option value="autre">Autre</option></select></div>
       <div class="field"><label for="pb">Texte allemand</label><textarea id="pb" rows="7" lang="de" required></textarea></div>
       <button class="btn" type="submit">Lire</button></form>`:""}
   ${texts.length?`<section class="panel tlist" style="margin-top:12px">${texts.map(trow).join("")}</section>`:""}`;
-  const setCh=v=>{state.settings.chapter=Math.max(2,Math.min(maxCh,v));glossChap=state.settings.chapter;saved(`Chapitre ${bk(state.settings.chapter)}`);renderLesen();};
+  const setCh=v=>{const up=v>ch;state.settings.chapter=Math.max(2,Math.min(maxCh,v));glossChap=state.settings.chapter;saved(`Chapitre ${bk(state.settings.chapter)}`);const p=up&&pendingTriage();if(p)openTriage(p.ch);else renderLesen();};
   $("#cm").onclick=()=>setCh(ch-1); $("#cp").onclick=()=>setCh(ch+1);
   $("#boost")?.addEventListener("click",()=>{const per=todayStats().zweig;state.settings.boost={day:dayKey(),n:per.newToday+unseen.length};saved(`Aujourd'hui : ${unseen.length} nouvelles cartes Zweig`);setTab("heute");});
   $("#unboost")?.addEventListener("click",()=>{state.settings.boost=null;saved("Rythme habituel rétabli");renderLesen();});
   view.querySelectorAll(".chap").forEach(b=>b.onclick=()=>{glossChap=+b.dataset.c;glossQuery="";renderLesen();$("#chapgo")?.scrollIntoView({block:"center",behavior:"smooth"});});
   $("#chapgo")?.addEventListener("click",()=>startSession(chapterQueue(+$("#chapgo").dataset.ch)));
+  $("#chaptri")?.addEventListener("click",()=>openTriage(glossChap));
   bindSearch("#gq",v=>{glossQuery=v;},renderLesen);
   $("#qf").onsubmit=ev=>{ev.preventDefault();const w=$("#qw").value.trim();if(!w)return;const k=$("#qs").value;
     openSheet({token:w,sentence:$("#qc").value.trim(),src:k==="zweig"?bookSrc():{title:k==="presse"?"Journal":"Lecture"}});};
@@ -1515,8 +1625,9 @@ function renderNeu(){
 }
 
 /* ---------- Démarrage ---------- */
-mergeInto(lsLoad()); migrateDefaults(); migrateV4(); migrateV5(); rebuildIndex();
-try{const t=localStorage.getItem("wortwerk.tab");if(t&&TABS.includes(t))current=t;}catch(e){}
+mergeInto(lsLoad()); runMigrations(false); rebuildIndex(); // redaté seulement après lecture du serveur (connect)
+// Première ouverture du jour : la page Actu ; ensuite, le dernier onglet utilisé.
+try{const t=localStorage.getItem("wortwerk.tab"),seen=(JSON.parse(localStorage.getItem(NEWS_LS)||"{}").day===dayKey());current=seen||window.__noNewsLanding?(t&&TABS.includes(t)?t:"heute"):"news";}catch(e){current="heute";}
 syncTabs();
 setSync("local","Sur cet appareil");
 render(); connect(); initCaps();

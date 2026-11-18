@@ -94,7 +94,8 @@ export async function compatible_avec_les_donnees_existantes({ browser, pageUrl 
   const r = await page.evaluate(`({ret:state.settings.retention,ch:state.settings.chapter,np:state.settings.newPerDay.zweig,journal:state.settings.enabled.journal,custom:state.custom.map(c=>c.d),z:state.cards["zweig-0001"].s,log:state.log["2026-11-01"]})`);
   for (const v of ["heute", "lesen", "decks", "neu"]) await page.click(`[data-v="${v}"]`);
   await ctx.close();
-  assert.deepEqual(r, { ret: 0.92, ch: 5, np: 12, journal: false, custom: ["das Altwort"], z: 12, log: { r: 40, n: 10, v: 0, a: 0 } });
+  // v6 : tous les decks réactivés, nouvelles à parts égales ; le reste des réglages est gardé.
+  assert.deepEqual(r, { ret: 0.92, ch: 5, np: 50, journal: true, custom: ["das Altwort"], z: 12, log: { r: 40, n: 10, v: 0, a: 0 } });
   assert.deepEqual(errors, []);
 }
 

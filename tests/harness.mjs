@@ -59,6 +59,9 @@ export async function open(browser, pageUrl, { claude = null, local = null, view
   page.on("pageerror", e => errors.push(String(e)));
   page.on("console", m => { if (m.type() === "error" && !/fonts|ERR_|net::/.test(m.text())) errors.push(m.text()); });
   if (now) await page.addInitScript(`(()=>{const off=${now}-Date.now();const D=Date;const N=D.now.bind(D);D.now=()=>N()+off;globalThis.Date=class extends D{constructor(...a){if(a.length)super(...a);else super(N()+off);} static now(){return N()+off;}};})()`);
+  await page.addInitScript(`window.__noNewsLanding=true;`);
+  // v6 réactive tous les decks une fois ; les états de test qui en mettent en pause l'ont déjà « vue », sauf v6:0 explicite.
+  if (local && local.settings && !("v6" in local.settings)) local = { ...local, settings: { ...local.settings, v6: 1 } };
   if (local) await page.addInitScript(`try{localStorage.clear();localStorage.setItem("wortwerk.v1", ${JSON.stringify(JSON.stringify(local))});}catch(e){}`);
   else await page.addInitScript(`try{if(!sessionStorage.getItem("__kept"))localStorage.clear();sessionStorage.setItem("__kept","1")}catch(e){}`);
   if (claude) await page.addInitScript(INIT, claude);
