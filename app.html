@@ -407,7 +407,7 @@ function splitGoal(n){ // répartit n mots nouveaux par jour selon SHARE (métho
 }
 const goalOf=()=>Object.keys(SHARE).reduce((n,k)=>n+(state.settings.newPerDay[k]||0),0);
 // Sens des cartes : choisir (QCM) = mot français + phrase allemande à trou, propositions en allemand ;
-// retourner = allemand → français ; écrire = mot allemand dans une phrase allemande à trou.
+// retourner = mot français + phrase allemande à trou, verso allemand ; écrire = mot allemand dans une phrase allemande à trou.
 const frFirst=()=>false;
 const bk=c=>Math.max(1,(c||2)-1); // chapitre du livre = chapitre Gutenberg − 1 (le chapitre 1 de Gutenberg est la page de titre)
 // Journaux en ligne gratuits : ouvre un article du jour, puis colle-le ici (« Coller un texte ») pour le lire avec tes cartes.
@@ -1036,7 +1036,7 @@ function renderReview(){
   if(!session.q) session.q={lv, ...(lv===1?qcmOptions(c):{})};
   const Q=session.q;
   const src=c.deck==="zweig"?`<span class="src">Zweig, Kapitel ${bk(c.c)}</span>`:c.src&&c.src.title?`<span class="src">${esc(c.src.title)}</span>`:"";
-  const fr=Q.lv===1, sh=session.shown;
+  const fr=Q.lv!==3, sh=session.shown;
   const masked=fr&&c.e?maskEx(c.e,c.d):"";
   const writing=Q.lv===3&&!sh, H=writing?writeHint(c):null;
   const cloze=writing&&c.e?maskEx(c.e,c.d).replace("<b>…</b>",`<b>${esc(H.first)}…</b>`):"";
@@ -1049,7 +1049,7 @@ function renderReview(){
   const prev=[1,2,3,4].map(g=>fmtIvl(schedule(s,g,now,c).due-now));
   const left=session.main.length+session.learn.length+1;
   const pct=Math.round((1-left/Math.max(left,session.total))*100);
-  const canSpeak=sh||Q.lv===2;
+  const canSpeak=sh;
   const dots=[1,2,3].map(i=>`<i class="${i<=Q.lv?"on":""}"></i>`).join("");
   let below="";
   if(Q.lv===2){
@@ -1102,7 +1102,7 @@ function swipeable(el){
 }
 function reveal(){if(session.q&&session.q.lv!==2)return;session.shown=true;renderReview();$(".grades .g3")?.focus({preventScroll:true});}
 function speak(c){
-  if(!c||(session&&!session.shown&&session.q&&session.q.lv!==2))return; // pas d'audio qui donnerait la réponse
+  if(!c||(session&&!session.shown))return; // pas d'audio qui donnerait la réponse
   const text=c.d.replace(/\(.*?\)|;.*$|,\s*-.*$/g,"")+(session&&session.shown&&c.e?". "+c.e:"");
   const local=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){toast("Sprachausgabe hier nicht verfügbar");}};
   // Voix de Claude si la page y a droit, sinon celle de l'appareil.

@@ -316,11 +316,13 @@ export async function v8_ecrire_en_allemand_dans_une_phrase_a_trou({ browser, pa
   const v = await page.locator(".verdict").innerText();
   assert.match(v, /Richtig/); assert.match(v, /die/, "rappel de l'article");
   assert.ok((await page.locator(".card").innerText()).includes(c.f), "après réponse : le sens français");
-  // Retourner : allemand au recto, français au verso.
+  // Retourner : français au recto, allemand au verso.
   await page.evaluate(`(()=>{const k=CARDS.find(c=>c.deck==="wirtschaft"&&c.key!==${JSON.stringify(key)}).key;state.cards[k]={st:1,d:5,s:1,reps:1,lv:1,last:Date.now(),due:Date.now()-1};session.cur=k;session.q=null;session.shown=false;renderReview();})()`);
   const c2 = await page.evaluate(`BYKEY[session.cur]`);
   const f2 = await page.locator(".card").innerText();
-  assert.ok(f2.includes(c2.d) && !f2.includes(c2.f), "carte à retourner : allemand d'abord");
+  assert.ok(f2.includes(c2.f) && !f2.includes(c2.d.split(",")[0].replace(/^(der|die|das) /, "")), "carte à retourner : français d'abord, allemand masqué");
+  await page.click("#show");
+  assert.ok((await page.locator(".card").innerText()).includes(c2.d), "verso : l'allemand");
   assert.deepEqual(errors, []); await ctx.close();
 }
 
