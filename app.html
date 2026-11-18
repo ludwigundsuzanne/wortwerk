@@ -459,26 +459,52 @@ const tomorrow=()=>dayEnd()+1; // demain, à la première séance
 
 /* st : 0 nouveau, 1 apprentissage, 2 révision, 3 réapprentissage, -1 déjà connu */
 /* Chaque jour où une carte revient (nouvelle ou en révision) : Wählen → Umdrehen → Schreiben, dans la même séance.
-   Seul le résultat de Schreiben fixe la date suivante : faute → demain et retour au début de l'échelle ;
-   sans faute → J+2, puis J+5, J+10, J+30, puis tous les 30 jours. x.lv = étape du jour, x.lvDay = jour de cette étape. */
+   La date suivante suit l'algorithme d'Anki (SM-2, réglages par défaut) appliqué à la réponse écrite :
+   apprentissage 1 min puis 10 min, passage à 1 jour (Leicht : 4 jours), facilité de départ 250 % ;
+   en révision Schwer ×1,2, Gut ×facilité, Leicht ×facilité×1,3 ; faute = Nochmal : facilité −20 %, réapprentissage 10 min, puis 1 jour.
+   x.lv = étape du jour, x.lvDay = jour de cette étape ; x.ivl jours, x.ease facilité, x.step étape d'apprentissage. */
 const STAGES=["choose","flip","write"];
-const LADDER=[2,5,10,30];
+const ANKI={learn:[1*MIN,10*MIN], relearn:[10*MIN], grad:1, easyGrad:4, ease0:2.5, minEase:1.3, hard:1.2, easyBonus:1.3, lapseMult:0, minIvl:1, maxIvl:36500};
 // L'étape « écrire » se fait dans une phrase allemande à trou : un mot sans phrase où on le repère s'arrête à « retourner ».
 const hasCloze=c=>{if(!c)return true; if(c._cz===undefined) c._cz=!!(c.e&&maskEx(c.e,c.d)); return c._cz;};
 const lastStage=c=>state.settings.write!==false&&hasCloze(c)?2:1;
 function stageIdx(c,s,now=Date.now()){if(!s||!(s.st>0)||s.lvDay!==dayKey(now))return 0; return Math.min(lastStage(c),s.lv||0);}
-const legacyStep=x=>x.st===2?((x.s||0)>=20?3:(x.s||0)>=8?2:(x.s||0)>=4?1:0):0;
+const dueDays=(now,n)=>tomorrow()+(n-1)*DAY; // « dans n jours » = au début de la journée J+n
 function schedule(c, g, now, card){
   const stage=stageIdx(card,c,now), L=lastStage(card), today=dayKey(now);
-  const x = c&&c.st>0 ? {...c} : {st:0,reps:0,lapses:0,step:0};
-  if(x.step===undefined) x.step=legacyStep(x);
-  x.reps=(x.reps||0)+1; x.last=now; if(!x.st) x.st=1; x.lvDay=today;
-  if(stage<L){ // Wählen (juste → Umdrehen) ; Umdrehen (Nochmal → la revoir, sinon → Schreiben) : on reste dans la séance
+  const x = c&&c.st>0 ? {...c} : {st:0,reps:0,lapses:0};
+  if(x.ivl===undefined) x.ivl=x.st===2?Math.max(1,Math.round(x.s||1)):0; // cartes d'avant : l'ancien intervalle
+  if(x.ease===undefined) x.ease=ANKI.ease0;
+  x.reps=(x.reps||0)+1; x.last=now; x.lvDay=today;
+  if(!x.st){x.st=1; x.step=0;}
+  if(stage<L){ // Wählen (juste → Umdrehen) ; Umdrehen (Nochmal → la revoir, sinon → Schreiben) : pas de date
     x.lv=(stage===0?g>=3:g>=2)?stage+1:stage; x.due=now+AGAIN; return x;
   }
-  x.lv=0;
-  if(g<=2){ if(x.st===2)x.lapses=(x.lapses||0)+1; if(x.st===2)x.st=3; x.step=0; x.s=1; x.due=tomorrow(); }
-  else{ const k=Math.min(x.step,LADDER.length-1), days=LADDER[k]; x.st=2; x.step=Math.min(k+1,LADDER.length-1); x.s=days; x.due=tomorrow()+(days-1)*DAY; }
+  const inLearn=(steps)=>{ // étapes d'apprentissage d'Anki, rejouées à l'écrit
+    const k=x.step||0;
+    if(g===1){x.step=0; x.lv=L; x.due=now+steps[0]; return true;}
+    if(g===2){x.lv=L; x.due=now+(k===0&&steps.length>1?(steps[0]+steps[1])/2:steps[k]); return true;}
+    if(g===3&&k+1<steps.length){x.step=k+1; x.lv=L; x.due=now+steps[k+1]; return true;}
+    return false; // passe en révision
+  };
+  if(x.st===1){
+    if(inLearn(ANKI.learn)) return x;
+    x.ivl=g===4?ANKI.easyGrad:ANKI.grad;
+  } else if(x.st===3){
+    if(inLearn(ANKI.relearn)) return x;
+    x.ivl=Math.max(ANKI.minIvl,x.ivl)+(g===4?1:0);
+  } else { // révision
+    const late=Math.max(0,Math.floor((now-(x.due||now))/DAY)), I=Math.max(1,x.ivl);
+    if(g===1){
+      x.lapses=(x.lapses||0)+1; x.ease=Math.max(ANKI.minEase,x.ease-0.2); x.ivl=Math.max(ANKI.minIvl,Math.round(I*ANKI.lapseMult));
+      x.st=3; x.step=0; x.lv=L; x.due=now+ANKI.relearn[0]; x.s=x.ivl; return x;
+    }
+    const hard=Math.max(I+1,Math.round(I*ANKI.hard)), good=Math.max(hard+1,Math.round((I+late/2)*x.ease)), easy=Math.max(good+1,Math.round((I+late)*x.ease*ANKI.easyBonus));
+    if(g===2){x.ease=Math.max(ANKI.minEase,x.ease-0.15); x.ivl=hard;}
+    else if(g===3) x.ivl=good;
+    else {x.ease+=0.15; x.ivl=easy;}
+  }
+  x.ivl=Math.min(ANKI.maxIvl,x.ivl); x.st=2; x.step=0; x.lv=0; x.s=x.ivl; x.due=dueDays(now,x.ivl);
   return x;
 }
 function fmtIvl(ms){const m=ms/MIN; if(m<60)return Math.max(1,Math.round(m))+" Min."; const toNight=dayEnd()-Date.now(); if(ms>toNight){const d=Math.round((ms-toNight)/DAY)+1; if(d<30)return d+(d>1?" Tage":" Tag"); if(d<365)return (d/30).toFixed(1).replace(".0","").replace(".",",")+" Mon."; return (d/365).toFixed(1).replace(".0","").replace(".",",")+" J.";} return Math.round(m/60)+" Std.";}
@@ -503,12 +529,13 @@ function migrateDefaults(){
 }
 // v4 : réglages par défaut de la v3 jamais touchés → 15 mots nouveaux par jour en mélange ; plus de plafond par le temps.
 // v5 : objectif de 50 cartes par jour (révisions + nouvelles), nouvelles réparties à parts égales entre TOUS les decks.
-const DAILY=50, EQUAL={zweig:50,literatur:50,wirtschaft:50,alltag:50,journal:50,landwirtschaft:50,perso:50};
+const DAILY=30, EQUAL={zweig:50,literatur:50,wirtschaft:50,alltag:50,journal:50,landwirtschaft:50,perso:50};
 function migrateV5(){const s=state.settings; if(s.v5)return; s.daily=DAILY; s.newPerDay={...EQUAL}; s.budget=false; s.v5=1; try{localStorage.removeItem(LS_PLAN);}catch(e){}}
 // v6 : tous les decks actifs (demande explicite : mélange de TOUS les decks), objectif ≥ 50, plus de plafond par le temps.
 function migrateV6(){const s=state.settings; if(s.v6)return; for(const id of ORDER) s.enabled[id]=true; s.newPerDay={...EQUAL}; s.daily=Math.max(DAILY,s.daily||0); s.budget=false; s.triage=s.triage||{}; s.v6=1; try{localStorage.removeItem(LS_PLAN);}catch(e){}}
 // Une migration qui change les réglages les date de maintenant : sinon la copie synchronisée, plus récente, les écrase au chargement.
-function runMigrations(bump){const before=stable(state.settings); migrateDefaults(); migrateV4(); migrateV5(); migrateV6(); if(stable(state.settings)!==before&&bump){state.settings.updated=Date.now(); return true;} return false;}
+function migrateV9(){const s=state.settings; if(s.v9)return; s.daily=DAILY; s.v9=1; try{localStorage.removeItem(LS_PLAN);}catch(e){}} // 30 cartes par jour
+function runMigrations(bump){const before=stable(state.settings); migrateDefaults(); migrateV4(); migrateV5(); migrateV6(); migrateV9(); if(stable(state.settings)!==before&&bump){state.settings.updated=Date.now(); return true;} return false;}
 // Plafond de nouvelles du jour : ce qui manque pour atteindre l'objectif une fois les révisions comptées, figé au premier calcul.
 function goalCap(dueNow,newToday){
   const day=dayKey(), g=state.settings.daily; let p=null;
@@ -551,7 +578,7 @@ const LOG_CORE=["r","n","v","a"], LOG_EXTRA=["c","t","ms"];
 function mergeInto(src){
   if(!src||typeof src!=="object")return;
   if(src.settings && (src.settings.updated||0)>=(state.settings.updated||0)){ state.settings={...state.settings,...src.settings,newPerDay:{...state.settings.newPerDay,...(src.settings.newPerDay||{})},enabled:{...state.settings.enabled,...(src.settings.enabled||{})},prod:{...(src.settings.prod||state.settings.prod||{})},dir:{...(src.settings.dir||state.settings.dir||{})}};
-    for(const f of ["v3","v4","v5","v6"]) if(!src.settings[f]) delete state.settings[f]; } // une copie non migrée le sera (et sera redatée) juste après
+    for(const f of ["v3","v4","v5","v6","v9"]) if(!src.settings[f]) delete state.settings[f]; } // une copie non migrée le sera (et sera redatée) juste après
   for(const [k,v] of Object.entries(src.cards||{})){const cur=state.cards[k]; if(!cur||(v.last||0)>(cur.last||0)) state.cards[k]=v;}
   for(const [k,v] of Object.entries(src.log||{})){const cur=state.log[k]||{}; const o={}; for(const f of LOG_CORE) o[f]=Math.max(cur[f]||0,(v&&v[f])||0); for(const f of LOG_EXTRA){const m=Math.max(cur[f]||0,(v&&v[f])||0); if(m)o[f]=m;} state.log[k]=o;}
   for(const [k,v] of Object.entries(src.deleted||{})) state.deleted[k]=Math.max(state.deleted[k]||0,+v||0);
@@ -1046,8 +1073,9 @@ function renderReview(){
       ${sh?`<button class="btn reveal" id="next" data-g="${Q.g}">Weiter</button>`:""}`;
   }else{
     const V={ok:["ok","Richtig!"],mid:["mid","Fast"],ko:["ko","Nicht ganz"]}[Q.res&&Q.res.v||"ko"];
-    below=sh?`<p class="verdict ${V[0]}" role="status">${V[1]}${Q.typed?` · du hast „${esc(Q.typed)}“ geschrieben`:""}${Q.res&&Q.res.note?`<span>${esc(Q.res.note)}</span>`:""}<span>Wieder in ${prev[Q.g-1]}</span></p>
-      <div class="twobtn"><button class="btn" id="next" data-g="${Q.g}">Weiter</button>${Q.g<3?`<button class="btn ghost" data-g="3">Ich hatte recht</button>`:`<button class="btn ghost" data-g="4">Leicht</button>`}</div>`
+    below=sh?`<p class="verdict ${V[0]}" role="status">${V[1]}${Q.typed?` · du hast „${esc(Q.typed)}“ geschrieben`:""}${Q.res&&Q.res.note?`<span>${esc(Q.res.note)}</span>`:""}${Q.g<3?`<span>Wieder in ${prev[0]}</span>`:""}</p>
+      ${Q.g<3?`<div class="twobtn"><button class="btn" id="next" data-g="1">Weiter</button><button class="btn ghost" id="overrule">Ich hatte recht</button></div>`
+        :`<div class="grades three">${[[2,"Schwer"],[3,"Gut"],[4,"Leicht"]].map(([g,l])=>`<button class="g${g}" data-g="${g}" ${g===3?'id="next"':""} aria-label="${l}, wieder in ${prev[g-1]}">${l}<small>${prev[g-1]}</small></button>`).join("")}</div>`}`
       :`<form class="write" id="wf"><input id="wi" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${writeHint(c).noun?"Mit Artikel schreiben":"Das deutsche Wort"}" aria-label="Das deutsche Wort"><div class="twobtn"><button class="btn" type="submit">Prüfen</button><button class="btn ghost" type="button" id="dunno">Weiß ich nicht</button></div></form>`;
   }
   view.innerHTML=`<section class="review">
@@ -1066,6 +1094,7 @@ function renderReview(){
   $("#speak")?.addEventListener("click",e=>{e.stopPropagation();speak(c);});
   $("#show")?.addEventListener("click",reveal);
   view.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>grade(+b.dataset.g));
+  $("#overrule")?.addEventListener("click",overrule);
   view.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>pickOpt(+b.dataset.o));
   $("#known").addEventListener("click",e=>{e.stopPropagation();markKnown();});
   $("#undo").onclick=undo;
@@ -1077,7 +1106,8 @@ function renderReview(){
   if(Q.lv===2){ if(!sh){card.onclick=reveal;card.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();reveal();}};} else swipeable(card); }
 }
 function pickOpt(i){const Q=session.q;if(session.shown||!Q||Q.lv!==1)return;Q.pick=i;Q.g=i===Q.right?3:1;session.shown=true;renderReview();}
-function submitWrite(v){const Q=session.q;if(session.shown||!Q)return;Q.typed=String(v).trim();Q.res=checkAnswer(v,BYKEY[session.cur]);Q.g={ok:3,mid:2,ko:1}[Q.res.v];session.shown=true;renderReview();}
+function submitWrite(v){const Q=session.q;if(session.shown||!Q)return;Q.typed=String(v).trim();Q.res=checkAnswer(v,BYKEY[session.cur]);Q.g=Q.res.v==="ok"?3:1;session.shown=true;renderReview();}
+function overrule(){const Q=session.q;if(!Q)return;Q.res={v:"ok",note:"Als richtig gezählt."};Q.g=3;renderReview();}
 // Glisser la carte retournée : à droite = Su, à gauche = À revoir.
 function swipeable(el){
   let x0=null,y0=0,dx=0;
@@ -1513,7 +1543,7 @@ function renderDecks(){
     </div><div class="row"><button class="btn ghost small" id="exp">Sicherung exportieren</button><button class="btn ghost small" id="impb">Sicherung importieren</button><input type="file" id="imp" accept="application/json,.json" hidden></div>
     <p class="note" style="margin-top:8px">Der Import führt zusammen: Er löscht nichts und behält für jede Karte die neueste Fassung.</p></section>`;
   view.querySelectorAll("[data-en]").forEach(i=>i.onchange=()=>{state.settings.enabled[i.dataset.en]=i.checked;saved(`${META[i.dataset.en].label} : ${i.checked?"aktiv":"pausiert"}`);});
-  $("#goal").onchange=e=>{const n=+e.target.value;state.settings.daily=n;state.settings.budget=false;try{localStorage.removeItem(LS_PLAN);}catch(x){}saved(`${n} cartes par jour, tous decks mélangés`);renderDecks();};
+  $("#goal").onchange=e=>{const n=+e.target.value;state.settings.daily=n;state.settings.budget=false;try{localStorage.removeItem(LS_PLAN);}catch(x){}saved(`${n} Karten pro Tag, alle Decks gemischt`);renderDecks();};
   view.querySelectorAll("[data-np]").forEach(i=>i.onchange=()=>{const v=Math.max(0,Math.min(100,Math.round(+i.value)||0));i.value=v;state.settings.newPerDay[i.dataset.np]=v;saved(`${META[i.dataset.np].label} : ${v} nouvelles par jour`);});
   view.querySelectorAll("[data-browse]").forEach(b=>b.onclick=()=>{browseDeck=browseDeck===b.dataset.browse?null:b.dataset.browse;browseQ="";browseLimit=200;editing=null;renderDecks();if(browseDeck)$("#browse")?.scrollIntoView({behavior:"smooth",block:"start"});});
   const replan=()=>{try{localStorage.removeItem(LS_PLAN);}catch(e){}};

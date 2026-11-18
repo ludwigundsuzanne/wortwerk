@@ -80,3 +80,9 @@ Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modif
 - Chaque carte du jour, nouvelle ou en révision, passe par Wählen → Umdrehen → Schreiben dans la même séance (`x.lv` + `x.lvDay`).
 - Seul Schreiben fixe la date : faute (y compris faute de frappe ou d'article) → demain et retour au début ; sans faute → J+2, J+5, J+10, J+30, puis tous les 30 jours (`LADDER`, `x.step`). Wählen faux → reposé dans la séance ; Umdrehen « Nochmal » → la carte revient dans la séance, sinon → Schreiben. FSRS n'est plus utilisé pour les dates.
 - Cartes migrées : le palier de départ est déduit de l'ancien intervalle (`legacyStep`).
+
+## v10 (18/11/2026)
+
+- Dates selon Anki (SM-2, réglages par défaut, constante `ANKI`) appliqué au résultat de Schreiben ; les 3 étapes quotidiennes restent. Apprentissage 1 min / 10 min, passage 1 j (Leicht 4 j), facilité 250 %, Schwer ×1,2 (−15 %), Gut ×facilité, Leicht ×facilité×1,3 (+15 %), faute : −20 %, réapprentissage 10 min puis 1 j. Pas de plafond (36 500 j comme Anki), pas de « fuzz » aléatoire.
+- Après une réponse écrite juste : boutons Schwer / Gut / Leicht ; après une faute : Nochmal (avec « Ich hatte recht » pour corriger l'app).
+- Objectif par défaut : 30 cartes/jour (migration `v9`, aussi dans la copie synchronisée).

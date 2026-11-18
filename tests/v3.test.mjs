@@ -282,11 +282,11 @@ export async function deck_landwirtschaft_present_et_renouvelable({ browser, pag
 }
 
 // ---------- v4 ----------
-export async function v5_cinquante_cartes_par_jour_tous_decks_a_parts_egales({ browser, pageUrl }) {
+export async function v5_objectif_quotidien_tous_decks_a_parts_egales({ browser, pageUrl }) {
   const { page, ctx } = await open(browser, pageUrl);
   const r = await page.evaluate(`(()=>{const q=buildQueue();const decks={};q.main.forEach(k=>{const d=BYKEY[k].deck;decks[d]=(decks[d]||0)+1;});return {n:q.main.length,decks};})()`);
   await ctx.close();
-  assert.equal(r.n, 50);
+  assert.equal(r.n, 30, "objectif par défaut : 30 cartes");
   const v = ["zweig", "wirtschaft", "alltag", "journal", "landwirtschaft", "literatur"].map(d => r.decks[d] || 0);
   assert.ok(Math.max(...v) - Math.min(...v) <= 1, "parts égales : " + JSON.stringify(r.decks));
 }
@@ -297,7 +297,7 @@ export async function v5_les_revisions_comptent_dans_l_objectif({ browser, pageU
   const { page, ctx } = await open(browser, pageUrl, { local: { cards } });
   const n = await page.evaluate(`(()=>{const q=buildQueue();return q.main.length+q.learn.length;})()`);
   await ctx.close();
-  assert.equal(n, 50, "20 révisions + 30 nouvelles");
+  assert.equal(n, 30, "20 révisions + 10 nouvelles");
 }
 
 export async function v8_ecrire_en_allemand_dans_une_phrase_a_trou({ browser, pageUrl }) {
@@ -428,23 +428,27 @@ export async function v6_page_actu_avec_trois_articles_du_jour({ browser, pageUr
 }
 
 
-export async function v9_trois_etapes_chaque_jour_et_echelle_2_5_10_30({ browser, pageUrl }) {
+export async function v10_algorithme_anki_sur_la_reponse_ecrite({ browser, pageUrl }) {
   const { page, ctx, errors } = await open(browser, pageUrl);
   const r = await page.evaluate(`(()=>{const c=CARDS.find(x=>x.deck==="wirtschaft"&&hasCloze(x)), out={}, real=Date.now;
-    const d0=new Date(); d0.setHours(12,0,0,0); let T=d0.getTime(); Date.now=()=>T;   // horloge simulée, à midi
-    const run=(s,wGrade)=>{const st=[]; s=schedule(s,1,T,c); st.push(stageIdx(c,s,T)); s=schedule(s,3,T,c); s=schedule(s,1,T,c); st.push(stageIdx(c,s,T));
-      s=schedule(s,3,T,c); st.push(stageIdx(c,s,T)); s=schedule(s,wGrade,T,c); return [s,st];}; // Wählen faux puis juste, Umdrehen Nochmal puis Gewusst, Schreiben
-    const gap=s=>Math.round((s.due-T)/DAY), go=s=>{T+=gap(s)*DAY;};
-    let s, st; [s,st]=run(undefined,3); out.stages=st; out.seq=[gap(s)];
-    for(let i=0;i<4;i++){ go(s); out.start=out.start??stageIdx(c,s,T); [s]=run(s,3); out.seq.push(gap(s)); }
-    go(s); [s]=run(s,2); out.fault=gap(s); out.st=s.st; go(s); [s]=run(s,3); out.after=gap(s);
-    out.flipNoDate=schedule({st:2,step:2,s:10,lv:1,lvDay:dayKey(T),due:T},4,T,c).due<dayEnd();
+    const d0=new Date(); d0.setHours(12,0,0,0); let T=d0.getTime(); Date.now=()=>T;
+    const toWrite=s=>{s=schedule(s,3,T,c); return schedule(s,3,T,c);};       // Wählen juste, Umdrehen Gewusst
+    const mins=s=>Math.round((s.due-T)/MIN), days=s=>Math.round((s.due-T)/DAY), go=s=>{T+=days(s)*DAY;};
+    let s=toWrite(undefined); out.stage=stageIdx(c,s,T);
+    s=schedule(s,3,T,c); out.l1=mins(s); s=schedule(s,3,T,c); out.grad=days(s);       // Gut : 10 min, puis 1 jour
+    go(s); out.start=stageIdx(c,s,T); s=toWrite(s); out.ease0=s.ease; s=schedule(s,3,T,c); out.r1=days(s);   // 1 × 2,5 → 3 jours
+    go(s); s=toWrite(s); s=schedule(s,3,T,c); out.r2=days(s);                     // 3 × 2,5 → 8 jours
+    go(s); s=toWrite(s); const h=schedule(s,2,T,c), e=schedule(s,4,T,c); out.hard=days(h); out.easy=days(e); out.easeH=h.ease; out.easeE=e.ease;
+    s=schedule(s,1,T,c); out.lapse=[s.st,mins(s),s.ease,s.lapses]; s=schedule(s,3,T,c); out.relearned=days(s);
+    const n=schedule(toWrite(undefined),4,T,c); out.easyNew=days(n);
     Date.now=real; return out;})()`);
-  assert.deepEqual(r.stages, [0, 1, 2], "Wählen → Umdrehen → Schreiben");
-  assert.equal(r.start, 0, "le jour suivant on recommence par Wählen");
-  assert.deepEqual(r.seq, [2, 5, 10, 30, 30], "sans faute : J+2, J+5, J+10, J+30, puis tous les 30 jours");
-  assert.equal(r.fault, 1, "faute à l'écrit : le lendemain"); assert.equal(r.st, 3);
-  assert.equal(r.after, 2, "puis l'échelle reprend à J+2");
-  assert.ok(r.flipNoDate, "Umdrehen ne fixe pas de date");
+  assert.equal(r.stage, 2, "Wählen et Umdrehen d'abord");
+  assert.equal(r.l1, 10, "apprentissage : 10 min"); assert.equal(r.grad, 1, "puis 1 jour");
+  assert.equal(r.start, 0, "chaque jour on recommence par Wählen");
+  assert.equal(r.ease0, 2.5); assert.equal(r.r1, 3); assert.equal(r.r2, 8);
+  assert.equal(r.hard, 10, "Schwer : ×1,2"); assert.equal(r.easy, 26, "Leicht : ×2,5×1,3");
+  assert.ok(Math.abs(r.easeH - 2.35) < 1e-9 && Math.abs(r.easeE - 2.65) < 1e-9);
+  assert.deepEqual(r.lapse, [3, 10, 2.3, 1], "faute : réapprentissage 10 min, facilité −20 %");
+  assert.equal(r.relearned, 1, "puis 1 jour"); assert.equal(r.easyNew, 4, "nouveau mot Leicht : 4 jours");
   assert.deepEqual(errors, []); await ctx.close();
 }
