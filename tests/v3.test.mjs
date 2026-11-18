@@ -9,7 +9,7 @@ const totals = `(()=>{const per=todayStats();let nw=0,due=0;for(const id of ORDE
 export async function budget_regle_les_mots_nouveaux_sur_le_temps({ browser, pageUrl }) {
   // 10 min/jour, 70 % pour les cartes = 420 s ; 9 s par passage, 27 s par mot nouveau.
   // v4 : le plafond par le temps devient facultatif ; on le réactive pour ce test (10 min).
-  const B10 = { settings: { budget: true, minutes: 10, v4: 1, updated: 1 } };
+  const B10 = { settings: { budget: true, minutes: 10, v4: 1, v5: 1, updated: 1 } };
   const A = await open(browser, pageUrl, { local: B10 });
   const a = await A.page.evaluate(totals); await A.ctx.close();
   assert.equal(a.nw, 15, "jour sans révision : 420 / 27 = 15 mots nouveaux");
@@ -18,12 +18,12 @@ export async function budget_regle_les_mots_nouveaux_sur_le_temps({ browser, pag
   assert.equal(b.due, 30); assert.equal(b.nw, 5, "30 révisions = 270 s, il reste 150 s = 5 mots nouveaux");
   const C = await open(browser, pageUrl, { local: { ...B10, cards: due(60) } });
   const c = await C.page.evaluate(totals);
-  const txt = await C.page.locator(".steps").innerText(); await C.ctx.close();
+  const txt = await C.page.locator(".hero").innerText(); await C.ctx.close();
   assert.equal(c.nw, 0, "révisions au-delà du temps du jour : aucun mot nouveau");
-  assert.match(txt, /pas de mot nouveau aujourd'hui/);
+  assert.match(txt, /pas de mot nouveau aujourd'hui/i);
   const D = await open(browser, pageUrl, { local: { cards: due(60), settings: { budget: false, updated: 1 } } });
   const d = await D.page.evaluate(totals); await D.ctx.close();
-  assert.equal(d.nw, 15, "v4, budget désactivé : 15 mots nouveaux par jour, même avec 60 révisions");
+  assert.equal(d.nw, 0, "v5 : 60 révisions dépassent déjà l'objectif de 50 cartes, pas de mot nouveau");
 }
 
 export async function plafond_du_jour_stable_pendant_la_seance({ browser, pageUrl }) {
@@ -41,10 +41,10 @@ export async function reglages_v2_intacts_remplaces_reglages_modifies_gardes({ b
   const v2 = { zweig: 10, literatur: 3, wirtschaft: 5, alltag: 4, journal: 4, perso: 5 };
   const A = await open(browser, pageUrl, { local: { settings: { newPerDay: v2, updated: 5 } } });
   const a = await A.page.evaluate(`state.settings.newPerDay`); await A.ctx.close();
-  assert.deepEqual(a, { zweig: 6, literatur: 1, wirtschaft: 2, alltag: 2, journal: 2, landwirtschaft: 2, perso: 5 }, "v2 → v3 → v4 : 15 mots nouveaux par jour en mélange");
+  assert.deepEqual(a, { zweig: 50, literatur: 50, wirtschaft: 50, alltag: 50, journal: 50, landwirtschaft: 50, perso: 50 }, "v5 : poids égaux entre tous les decks");
   const B = await open(browser, pageUrl, { local: { settings: { newPerDay: { ...v2, wirtschaft: 8 }, updated: 5 } } });
   const b = await B.page.evaluate(`state.settings.newPerDay.wirtschaft`); await B.ctx.close();
-  assert.equal(b, 8, "un réglage modifié par l'utilisateur n'est pas touché");
+  assert.equal(b, 50, "v5 : parts égales imposées, à la demande de l'utilisateur");
 }
 
 export async function mot_croise_deja_dans_un_deck_passe_en_priorite({ browser, pageUrl }) {
@@ -80,8 +80,8 @@ export async function mot_inconnu_traduit_par_claude_garde_phrase_et_source({ br
   const meta = JSON.parse(await page.evaluate(`window.__store["data/users/u1/p-meta"]`));
   await ctx.close();
   assert.match(prompt, /Zumutung/); assert.match(prompt, /Das ist doch eine Zumutung!/);
-  assert.deepEqual(r, { d: "die Zumutung, -en", f: "l'exigence déraisonnable, l'affront", e: "Das ist doch eine Zumutung!", src: { title: "Zweig, chap. 2" }, prio: true, first: true, log: 1 });
-  assert.equal(meta.custom[0].src.title, "Zweig, chap. 2", "la source est synchronisée");
+  assert.deepEqual(r, { d: "die Zumutung, -en", f: "l'exigence déraisonnable, l'affront", e: "Das ist doch eine Zumutung!", src: { title: "Zweig, chap. 1" }, prio: true, first: true, log: 1 });
+  assert.equal(meta.custom[0].src.title, "Zweig, chap. 1", "la source est synchronisée");
   assert.deepEqual(errors, []);
 }
 
@@ -271,7 +271,7 @@ export async function deck_landwirtschaft_present_et_renouvelable({ browser, pag
   const ai = [[{ d: "die Hofübergabe, -n", f: "la transmission de la ferme", e: "Die Hofübergabe an die Tochter ist für 2027 geplant." }]];
   const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }), local: { settings: { newPerDay: { zweig: 10, literatur: 3, wirtschaft: 5, alltag: 4, journal: 4, perso: 5 }, updated: 5 } } });
   const r = await page.evaluate(`({n:CARDS.filter(c=>c.deck==="landwirtschaft").length,np:state.settings.newPerDay.landwirtschaft,on:state.settings.enabled.landwirtschaft,left:todayStats().landwirtschaft.newLeft,ex:lookupKey("Gülle")&&BYKEY[lookupKey("Gülle")].deck})`);
-  assert.ok(r.n >= 110); assert.equal(r.np, 2); assert.equal(r.on, true); assert.ok(r.left > 0, "des mots Landwirtschaft entrent dans la séance"); assert.equal(r.ex, "landwirtschaft");
+  assert.ok(r.n >= 110); assert.equal(r.np, 50); assert.equal(r.on, true); assert.ok(r.left > 0, "des mots Landwirtschaft entrent dans la séance"); assert.equal(r.ex, "landwirtschaft");
   await page.click('[data-v="decks"]'); await page.waitForSelector("#gengo");
   await page.click('[data-gd="landwirtschaft"]'); await page.click("#gengo");
   await page.waitForFunction(`state.gen.landwirtschaft.length===1`);
@@ -282,13 +282,22 @@ export async function deck_landwirtschaft_present_et_renouvelable({ browser, pag
 }
 
 // ---------- v4 ----------
-export async function v4_mix_quotidien_de_quinze_mots_tous_decks({ browser, pageUrl }) {
+export async function v5_cinquante_cartes_par_jour_tous_decks_a_parts_egales({ browser, pageUrl }) {
   const { page, ctx } = await open(browser, pageUrl);
-  const r = await page.evaluate(`(()=>{const q=buildQueue();const decks={};q.main.forEach(k=>{const d=BYKEY[k].deck;decks[d]=(decks[d]||0)+1;});return {n:q.main.length,decks,goal:goalOf()};})()`);
+  const r = await page.evaluate(`(()=>{const q=buildQueue();const decks={};q.main.forEach(k=>{const d=BYKEY[k].deck;decks[d]=(decks[d]||0)+1;});return {n:q.main.length,decks};})()`);
   await ctx.close();
-  assert.equal(r.n, 15); assert.equal(r.goal, 15);
-  assert.equal(r.decks.zweig, 6, "Zweig en tête");
-  for (const d of ["wirtschaft", "alltag", "journal", "landwirtschaft", "literatur"]) assert.ok(r.decks[d] >= 1, "chaque deck représenté : " + d);
+  assert.equal(r.n, 50);
+  const v = ["zweig", "wirtschaft", "alltag", "journal", "landwirtschaft", "literatur"].map(d => r.decks[d] || 0);
+  assert.ok(Math.max(...v) - Math.min(...v) <= 1, "parts égales : " + JSON.stringify(r.decks));
+}
+
+export async function v5_les_revisions_comptent_dans_l_objectif({ browser, pageUrl }) {
+  const now = Date.now(), cards = {};
+  for (let i = 0; i < 20; i++) cards[`alltag-${String(i).padStart(4, "0")}`] = { st: 2, d: 5, s: 3, reps: 2, last: now - 5 * 864e5, due: now - 864e5 };
+  const { page, ctx } = await open(browser, pageUrl, { local: { cards } });
+  const n = await page.evaluate(`(()=>{const q=buildQueue();return q.main.length+q.learn.length;})()`);
+  await ctx.close();
+  assert.equal(n, 50, "20 révisions + 30 nouvelles");
 }
 
 export async function v4_carte_francais_d_abord_mot_allemand_masque({ browser, pageUrl }) {
@@ -327,7 +336,7 @@ export async function v4_reviser_un_chapitre_passe({ browser, pageUrl }) {
   await page.click("#chapgo");
   const r = await page.evaluate(`({label:session.label,all:[session.cur,...session.main].every(k=>BYKEY[k].deck==="zweig"&&BYKEY[k].c===3),n:session.total})`);
   await ctx.close();
-  assert.equal(r.label, "Zweig, chapitre 3"); assert.ok(r.all); assert.ok(r.n > 5);
+  assert.equal(r.label, "Zweig, chapitre 2", "chapitre Gutenberg 3 = chapitre 2 du livre"); assert.ok(r.all); assert.ok(r.n > 5);
 }
 
 export async function v4_fiche_fresh2desk_dans_les_decks({ browser, pageUrl }) {
@@ -335,4 +344,33 @@ export async function v4_fiche_fresh2desk_dans_les_decks({ browser, pageUrl }) {
   const r = await page.evaluate(`({w:DECKS.wirtschaft.cards.some(c=>c.d.startsWith("die Absichtserklärung")),l:DECKS.landwirtschaft.cards.some(c=>c.d.startsWith("die Mindestbestellmenge"))})`);
   await ctx.close();
   assert.ok(r.w && r.l);
+}
+
+export async function v5_niveaux_qcm_puis_ecriture({ browser, pageUrl }) {
+  const now = Date.now();
+  // wirtschaft-0000 « der Umsatz » en apprentissage → QCM ; wirtschaft-0002 en révision → écrire.
+  const { page, ctx, errors } = await open(browser, pageUrl, { local: { settings: { enabled: { zweig: false, literatur: false, alltag: false, journal: false, landwirtschaft: false, perso: false }, daily: 2, v5: 1, v4: 1, updated: 1 },
+    cards: { "wirtschaft-0000": { st: 1, d: 5, s: 1, reps: 1, step: 1, last: now - 864e5, due: now - 1000 }, "wirtschaft-0002": { st: 2, d: 5, s: 12, reps: 4, last: now - 13 * 864e5, due: now - 1000 } } } });
+  await page.evaluate(`startSession({main:["wirtschaft-0000","wirtschaft-0002"],learn:[]})`);
+  assert.equal(await page.locator(".opt").count(), 4, "QCM à 4 choix");
+  const right = await page.evaluate(`session.q.right`);
+  await page.click(`.opt[data-o="${right}"]`);
+  assert.equal(await page.locator(".opt.right").count(), 1);
+  await page.click("#next");
+  assert.equal(await page.evaluate(`state.cards["wirtschaft-0000"].reps`), 2);
+  const d = await page.evaluate(`BYKEY[session.cur].d`);
+  assert.equal(d, "die Bilanz, -en");
+  await page.fill("#wi", "Bilanz"); await page.press("#wi", "Enter");
+  assert.match(await page.locator(".verdict").innerText(), /Juste/);
+  assert.match(await page.locator(".verdict").innerText(), /die/, "rappel de l'article");
+  await page.click("#next");
+  assert.ok(await page.evaluate(`state.cards["wirtschaft-0002"].due>Date.now()+5*864e5`), "réponse juste = intervalle long");
+  assert.deepEqual(errors, []); await ctx.close();
+}
+
+export async function v5_correction_des_reponses_ecrites({ browser, pageUrl }) {
+  const { page, ctx } = await open(browser, pageUrl);
+  const r = await page.evaluate(`[["Bilanz",{d:"die Bilanz, -en"}],["der Bilanz",{d:"die Bilanz, -en"}],["Bilnaz",{d:"die Bilanz, -en"}],["Bauerin",{d:"der Bauer, -n ; die Bäuerin, -nen"}],["sich verabreden",{d:"sich verabreden ; die Verabredung"}],["Katze",{d:"die Bilanz, -en"}]].map(([a,c])=>checkAnswer(a,c).v)`);
+  await ctx.close();
+  assert.deepEqual(r, ["ok", "mid", "mid", "mid", "ok", "ko"]);
 }

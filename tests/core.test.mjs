@@ -44,7 +44,7 @@ export async function preparer_chapitre_ne_vaut_que_pour_aujourdhui({ browser, p
   await page.click("#boost");
   const r = await page.evaluate(`({setting:state.settings.newPerDay.zweig, left:todayStats().zweig.newLeft, unseen:CARDS.filter(c=>c.deck==="zweig"&&!state.cards[c.key]&&c.c<=state.settings.chapter+1).length})`);
   await ctx.close();
-  assert.equal(r.setting, 6, "le réglage permanent ne doit pas changer");
+  assert.equal(r.setting, 50, "le réglage permanent ne doit pas changer");
   assert.equal(r.left, r.unseen, "tous les mots jusqu'au chapitre suivant sont proposés aujourd'hui");
 }
 

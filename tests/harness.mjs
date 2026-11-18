@@ -27,6 +27,7 @@ export function mockClaude({ store = {}, uid = "u1", failWrites = false, withDb 
 const INIT = (cfg) => {
   const store = cfg.store;
   window.__store = store; window.__writes = 0; window.__fail = cfg.failWrites;
+  window.__wortwerkClaude = !!cfg.ai; // v5 : Claude désactivé dans l'app publiée, réactivé ici pour tester ces fonctions
   const snap = (p) => ({ exists: p in store, data: () => (p in store ? JSON.parse(store[p]) : undefined) });
   const db = { doc: (p) => ({
     get: async () => snap(p),

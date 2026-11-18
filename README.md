@@ -43,3 +43,13 @@ python3 -I tests/test_ids.py  # stabilité des ids
 ```
 
 Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modifie directement ; `patch/` ne garde que l’historique du passage v2 → v3.
+
+## v5 (18/11/2026)
+
+- Chapitres numérotés comme dans le livre (chapitre Gutenberg − 1) : on peut revenir au chapitre 1.
+- Palette rose, pages allégées, decks affichés en tuiles (tap = session de ce deck).
+- Trois niveaux par carte : carte retournée (nouveau), QCM (en apprentissage), saisie du mot (révision).
+- Plus aucun appel à Claude (`window.__wortwerkClaude` désactivé) : liens LEO/PONS/Linguee/DWDS, voix de l'appareil.
+- Streaks (série, 7 derniers jours, record) à la place des statistiques.
+- « La presse du jour » (liens) à la place du texte d'entraînement.
+- Objectif 50 cartes/jour = révisions + nouvelles réparties à parts égales entre tous les decks (`migrateV5`).
