@@ -336,7 +336,17 @@ nav.tabs button[aria-selected="true"]{color:var(--accent-ink);border-bottom-colo
 .press a{background:var(--surface);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);display:grid;gap:2px;box-shadow:0 1px 2px rgba(120,30,60,.06)}
 .press a b{color:var(--accent-ink)}
 .press a span{font-size:12px;color:var(--muted)}
-.ntitle{font:700 34px/1.1 var(--sans);margin:4px 0 0;color:var(--accent-ink)}
+.hero.news{background:linear-gradient(135deg,#2a0e1d 0%,#5c1235 55%,#c2185b 100%);color:#fff;position:relative;overflow:hidden}
+.hero.news::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(255,255,255,.08)}
+.hero.news .kicker{color:rgba(255,255,255,.8)}
+.ntitle{font:700 34px/1.1 var(--sans);margin:4px 0 0;color:#fff}
+.ts{display:block;margin-top:12px;border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(160deg,#0b3a75,#002050);box-shadow:0 2px 8px rgba(0,32,80,.25)}
+.ts .tslogo{display:block;padding:14px 16px 6px;font:700 26px/1 var(--sans);letter-spacing:-.5px}
+.ts .tsline{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:8px 16px 16px}
+.ts .play{width:42px;height:42px;border-radius:50%;background:#fff;color:#002050;display:grid;place-items:center}
+.ts .play svg{width:16px;height:16px;margin-left:2px}
+.ts b{display:block}.ts span span{font-size:13px;color:rgba(255,255,255,.75)}
+.ts .seen{color:#fff}
 .video .play{background:var(--brand)}
 .articles{display:grid;gap:8px}
 .art{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--surface);border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(120,30,60,.06)}
@@ -364,16 +374,16 @@ p.small{font-size:13px;margin:8px 2px 16px}
     <div class="sync" id="sync" role="status">Chargement…</div>
   </header>
   <nav class="tabs" role="tablist" id="tabs" aria-label="Sections">
-    <button role="tab" id="tab-news" aria-controls="view" data-v="news" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 16h3"/></svg>Actu</button>
-    <button role="tab" id="tab-heute" aria-controls="view" data-v="heute" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Aujourd'hui</button>
-    <button role="tab" id="tab-lesen" aria-controls="view" data-v="lesen" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>Lire</button>
+    <button role="tab" id="tab-news" aria-controls="view" data-v="news" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 16h3"/></svg>Aktuell</button>
+    <button role="tab" id="tab-heute" aria-controls="view" data-v="heute" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Heute</button>
+    <button role="tab" id="tab-lesen" aria-controls="view" data-v="lesen" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>Lesen</button>
     <button role="tab" id="tab-decks" aria-controls="view" data-v="decks" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2.5"/><path d="M7 4h11.5A2.5 2.5 0 0 1 21 6.5V16"/></svg>Decks</button>
-    <button role="tab" id="tab-neu" aria-controls="view" data-v="neu" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Ajouter</button>
+    <button role="tab" id="tab-neu" aria-controls="view" data-v="neu" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Neu</button>
   </nav>
   <main id="view" role="tabpanel" aria-labelledby="tab-heute"></main>
 </div>
 <div class="backdrop" id="backdrop" hidden></div>
-<aside class="sheet" id="sheet" role="dialog" aria-label="Fiche du mot" hidden></aside>
+<aside class="sheet" id="sheet" role="dialog" aria-label="Wortkarte" hidden></aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script id="decks-data" type="application/json">/*DECKS*/</script>
@@ -400,14 +410,14 @@ const frFirst=c=>(dirOf(c.deck)==="fr")!==!!c.prod;
 const bk=c=>Math.max(1,(c||2)-1); // chapitre du livre = chapitre Gutenberg − 1 (le chapitre 1 de Gutenberg est la page de titre)
 // Journaux en ligne gratuits : ouvre un article du jour, puis colle-le ici (« Coller un texte ») pour le lire avec tes cartes.
 const PRESS=[
-  {n:"tagesschau.de",s:"Actualité, gratuit",u:"https://www.tagesschau.de/"},
-  {n:"DW Top-Thema",s:"Article du jour + vocabulaire",u:"https://www.dw.com/de/deutsch-lernen/top-thema/s-8031"},
-  {n:"ZEIT ONLINE",s:"Politique, économie",u:"https://www.zeit.de/index"},
-  {n:"Handelsblatt",s:"Économie, entreprises",u:"https://www.handelsblatt.com/"},
-  {n:"agrarheute",s:"Agriculture",u:"https://www.agrarheute.com/"},
-  {n:"nachrichtenleicht",s:"Actualité en allemand simple",u:"https://www.nachrichtenleicht.de/"}
+  {n:"tagesschau.de",s:"Nachrichten, kostenlos",u:"https://www.tagesschau.de/"},
+  {n:"DW Top-Thema",s:"Artikel des Tages + Wortschatz",u:"https://www.dw.com/de/deutsch-lernen/top-thema/s-8031"},
+  {n:"ZEIT ONLINE",s:"Politik, Wirtschaft",u:"https://www.zeit.de/index"},
+  {n:"Handelsblatt",s:"Wirtschaft, Unternehmen",u:"https://www.handelsblatt.com/"},
+  {n:"agrarheute",s:"Landwirtschaft",u:"https://www.agrarheute.com/"},
+  {n:"nachrichtenleicht",s:"Nachrichten in einfacher Sprache",u:"https://www.nachrichtenleicht.de/"}
 ];
-const VIDEO={url:"https://www.tagesschau.de/tagesschau_in_100_sekunden",title:"tagesschau in 100 Sekunden",sub:"Dernière édition, moins de 2 min"};
+const VIDEO={url:"https://www.tagesschau.de/tagesschau_in_100_sekunden",title:"tagesschau in 100 Sekunden",sub:"Neueste Ausgabe, unter 2 Minuten"};
 // Politique allemande : la rubrique « Inland » de chaque journal s'ouvre sur les articles du jour (le premier = la une politique).
 const POLITIK=[
   {n:"DER SPIEGEL",s:"Politik · Deutschland",u:"https://www.spiegel.de/politik/deutschland/"},
@@ -418,12 +428,12 @@ const NEWS_LS="wortwerk.news";
 const GEN_DECKS = ["alltag","journal","landwirtschaft"]; // decks renouvelables : Claude y ajoute des mots à la demande
 const META = {
   zweig:{label:"Zweig", sub:"Ungeduld des Herzens"},
-  literatur:{label:"Literatur", sub:"Verbes de parole, regard, émotions"},
-  wirtschaft:{label:"Wirtschaft", sub:"Entreprise, finance, réunions"},
-  landwirtschaft:{label:"Landwirtschaft", sub:"Exploitation, cultures, élevage, politique agricole"},
-  alltag:{label:"Courant", sub:"Allemand de tous les jours"},
-  journal:{label:"Presse", sub:"Langue des journaux"},
-  perso:{label:"Mes mots", sub:"Capturés en lisant ou ajoutés à la main"}
+  literatur:{label:"Literatur", sub:"Verben des Sprechens, Blicke, Gefühle"},
+  wirtschaft:{label:"Wirtschaft", sub:"Unternehmen, Finanzen, Meetings"},
+  landwirtschaft:{label:"Landwirtschaft", sub:"Betrieb, Anbau, Tierhaltung, Agrarpolitik"},
+  alltag:{label:"Alltag", sub:"Deutsch für jeden Tag"},
+  journal:{label:"Presse", sub:"Zeitungssprache"},
+  perso:{label:"Meine Wörter", sub:"Beim Lesen erfasst oder selbst eingetragen"}
 };
 const DAY = 864e5, MIN = 6e4;
 const LEECH = 6; // nombre d'oublis à partir duquel une carte est signalée « difficile »
@@ -460,7 +470,11 @@ function schedule(c, g, now, card){
     x.d=D0(g); x.s=W[g-1]; x.st=1; x.lv=g>=3?1:0; x.due=now+AGAIN;
   } else if(x.st===1||x.st===3){
     x.s=shortS(x.s,g); x.d=nextD(x.d,g);
-    if(last&&g>=3){x.st=2; x.lv=2; x.due=now+(g===4?Math.max(ivlDays(x.s),2):ivlDays(x.s))*DAY;}
+    if(stage===1){ // carte retournée : À revoir → demain, Su → dans 3 jours, Facile → dans 5 jours (puis on l'écrit)
+      const days=g===1?1:g===4?5:3; x.due=tomorrow()+(days-1)*DAY; x.s=Math.max(x.s,days);
+      if(g>=3){ if(last){x.st=2;} x.lv=2; }
+    }
+    else if(last&&g>=3){x.st=2; x.lv=2; x.due=now+(g===4?Math.max(ivlDays(x.s),2):ivlDays(x.s))*DAY;}
     else{
       if(g>=3) x.lv=Math.min(2,(x.lv||0)+1);
       else if(g===1) x.lv=Math.max(0,(x.lv||0)-1);
@@ -478,7 +492,7 @@ function schedule(c, g, now, card){
   }
   x.last=now; return x;
 }
-function fmtIvl(ms){const m=ms/MIN; if(m<60)return Math.max(1,Math.round(m))+" min"; const h=m/60; if(h<24)return Math.round(h)+" h"; const d=h/24; if(d<30)return Math.round(d)+" j"; if(d<365)return (d/30).toFixed(1).replace(".0","")+" mois"; return (d/365).toFixed(1).replace(".0","")+" an";}
+function fmtIvl(ms){const m=ms/MIN; if(m<60)return Math.max(1,Math.round(m))+" Min."; const toNight=dayEnd()-Date.now(); if(ms>toNight){const d=Math.round((ms-toNight)/DAY)+1; if(d<30)return d+(d>1?" Tage":" Tag"); if(d<365)return (d/30).toFixed(1).replace(".0","").replace(".",",")+" Mon."; return (d/365).toFixed(1).replace(".0","").replace(".",",")+" J.";} return Math.round(m/60)+" Std.";}
 
 /* ---------- État ---------- */
 const LS_KEY="wortwerk.v1", LS_DIRTY="wortwerk.dirty", LS_PLAN="wortwerk.plan";
@@ -610,24 +624,24 @@ function flush(){
     saveDirty();
     if(!failed){sync.fails=0; if(!sync.dirty.size) setSync("ok"); return;}
     const code=failed&&failed.code;
-    if(code==="quota_exceeded") return setSync("warn","Stockage plein — exporte une sauvegarde");
-    if(code==="invalid_argument"||code==="transform_error") return setSync("warn","Écriture refusée — exporte une sauvegarde");
-    if(code==="revoked"||code==="not_granted"||code==="capability_disabled"){sync.db=null; return setSync("local","Synchronisation coupée — gardé sur cet appareil");}
-    sync.fails++; setSync("warn","Pas de connexion — gardé sur cet appareil");
+    if(code==="quota_exceeded") return setSync("warn","Speicher voll – exportiere eine Sicherung");
+    if(code==="invalid_argument"||code==="transform_error") return setSync("warn","Schreiben abgelehnt – exportiere eine Sicherung");
+    if(code==="revoked"||code==="not_granted"||code==="capability_disabled"){sync.db=null; return setSync("local","Synchronisierung aus – auf diesem Gerät gespeichert");}
+    sync.fails++; setSync("warn","Keine Verbindung – auf diesem Gerät gespeichert");
     scheduleFlush(Math.min(60000,2000*2**(sync.fails-1)));
   });
   return sync.chain;
 }
-function setSync(kind,msg){const el=document.getElementById("sync");el.className="sync "+(kind==="ok"?"ok":kind==="warn"?"warn":"");el.textContent=msg||(kind==="ok"?"Synchronisé":kind==="warn"?"Hors ligne":"Sur cet appareil");}
+function setSync(kind,msg){const el=document.getElementById("sync");el.className="sync "+(kind==="ok"?"ok":kind==="warn"?"warn":"");el.textContent=msg||(kind==="ok"?"Synchronisiert":kind==="warn"?"Offline":"Auf diesem Gerät");}
 const idle=()=>!document.activeElement||!document.activeElement.matches("input,textarea,select");
 async function connect(){
   const use=window.claude&&window.claude.use;
-  if(!use){setSync("local","Sur cet appareil uniquement");return;}
+  if(!use){setSync("local","Nur auf diesem Gerät");return;}
   let db=null,user=null,uid=null;
   try{[db,user]=await Promise.all([use("db"),use("user")]); uid=user?await user.id():null;}catch(e){}
-  if(!db||!uid){setSync("local","Sur cet appareil uniquement");return;}
-  setSync("local","Synchronisation…");
-  const timeout=setTimeout(()=>setSync("warn","Synchronisation lente…"),10000);
+  if(!db||!uid){setSync("local","Nur auf diesem Gerät");return;}
+  setSync("local","Synchronisierung…");
+  const timeout=setTimeout(()=>setSync("warn","Synchronisierung langsam…"),10000);
   try{
     sync.uid=uid;
     const names=SYNC_NAMES;
@@ -648,7 +662,7 @@ async function connect(){
     if(sync.dirty.size) flush(); else setSync("ok");
     // Ne pas effacer une saisie en cours, ni une fiche ouverte.
     if(idle()&&!sheetCtx) render();
-  }catch(e){clearTimeout(timeout);sync.db=db;setSync("warn","Pas de connexion — gardé sur cet appareil");}
+  }catch(e){clearTimeout(timeout);sync.db=db;setSync("warn","Keine Verbindung – auf diesem Gerät gespeichert");}
 }
 window.addEventListener("online",()=>{sync.fails=0;flush();});
 // Capacités facultatives de claude.ai : Claude (traduction, génération, photo) et voix.
@@ -663,7 +677,7 @@ async function initCaps(){
   AI=s; try{const l=await s.limits();AI_IMG=l&&l.images||null;}catch(e){}
   if(!session&&idle()&&!sheetCtx) render();
 }
-function aiError(e){const c=e&&e.code;return c==="not_granted"?"Accès à Claude refusé pour cette page":c==="rate_limited"?"Trop de demandes — réessaie dans une minute":c==="invalid_json"?"Réponse illisible — réessaie":"Claude est indisponible pour l'instant";}
+function aiError(e){const c=e&&e.code;return c==="not_granted"?"Zugriff auf Claude verweigert":c==="rate_limited"?"Zu viele Anfragen – versuch es in einer Minute":c==="invalid_json"?"Antwort unleserlich – versuch es noch einmal":"Claude ist gerade nicht verfügbar";}
 
 /* ---------- File du jour ---------- */
 function bookEligible(c){return c.deck!=="zweig"||(c.c||0)<=state.settings.chapter+1;}
@@ -755,9 +769,9 @@ const view=$("#view");
 const TABS=["news","heute","lesen","decks","neu"];
 let current="news";
 function esc(s){return String(s??"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));}
-function plural(n,w,ws){return n+" "+(n>1?(ws||w+"s"):w);}
+function plural(n,w,ws){return n+" "+(n===1?w:(ws||w+"s"));}
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2400);}
-function saved(msg){state.settings.updated=Date.now();markDirty("meta");toast(msg||"Réglage enregistré");}
+function saved(msg){state.settings.updated=Date.now();markDirty("meta");toast(msg||"Einstellung gespeichert");}
 function syncTabs(){document.querySelectorAll("#tabs button").forEach(b=>{const on=b.dataset.v===current;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;});view.setAttribute("aria-labelledby","tab-"+current);}
 function setTab(v){
   if(triage){triage=null;document.body.classList.remove("insession");}
@@ -775,13 +789,13 @@ function render(){ if(session)return renderReview(); if(triage)return renderTria
 
 function bestStreak(){const days=Object.keys(state.log).filter(k=>{const l=state.log[k];return l&&((l.r||0)+(l.n||0))>0;}).sort();let best=0,run=0,prev=null;for(const k of days){const t=Date.parse(k+"T12:00:00");run=prev!=null&&Math.round((t-prev)/DAY)===1?run+1:1;best=Math.max(best,run);prev=t;}return Math.max(best,streak());}
 function streak(){let n=0,t=Date.now();const today=state.log[dayKey(t)];if(!today||!((today.r||0)+(today.n||0)))t-=DAY;for(;;){const l=state.log[dayKey(t)];if(l&&((l.r||0)+(l.n||0))>0){n++;t-=DAY;}else break;}return n;}
-const fmtDate=(t,o)=>new Date(t).toLocaleDateString("fr-FR",o);
+const fmtDate=(t,o)=>new Date(t).toLocaleDateString("de-DE",o);
 
 function renderHeute(){
   const per=todayStats();
   let due=0,nw=0; for(const id of ORDER){due+=per[id].due+per[id].learn;nw+=per[id].newLeft;}
   const st=streak(), tl=state.log[dayKey()]||{}, doneToday=(tl.r||0)+(tl.n||0);
-  const rows=ORDER.filter(id=>id!=="perso"||state.custom.length).map(id=>{const p=per[id],on=state.settings.enabled[id];return `<div class="drow" style="--c:var(--${id})"><span class="dot"></span><div style="min-width:0"><div class="name">${META[id].label}${on?"":' <span class="pill">en pause</span>'}</div><div class="sub">${esc(META[id].sub)}</div></div><div class="counts" aria-label="${p.newLeft} nouvelles, ${p.learn} en cours, ${p.due} à revoir"><span class="n">${p.newLeft}</span><span class="l">${p.learn}</span><span class="r">${p.due}</span></div></div>`;}).join("");
+  const rows=ORDER.filter(id=>id!=="perso"||state.custom.length).map(id=>{const p=per[id],on=state.settings.enabled[id];return `<div class="drow" style="--c:var(--${id})"><span class="dot"></span><div style="min-width:0"><div class="name">${META[id].label}${on?"":' <span class="pill">pausiert</span>'}</div><div class="sub">${esc(META[id].sub)}</div></div><div class="counts" aria-label="${p.newLeft} nouvelles, ${p.learn} en cours, ${p.due} à revoir"><span class="n">${p.newLeft}</span><span class="l">${p.learn}</span><span class="r">${p.due}</span></div></div>`;}).join("");
   // carte d'activité : 15 semaines alignées lundi → dimanche, aujourd'hui en bas à droite de la dernière colonne
   const now=Date.now(), wd=(new Date(now-4*3600e3).getDay()+6)%7, back0=14*7+wd;
   const heat=[]; let active=0;
@@ -789,13 +803,13 @@ function renderHeute(){
     const back=back0-(col*7+row);
     if(back<0){heat.push('<i class="future"></i>');continue;}
     const t=now-back*DAY, l=state.log[dayKey(t)], v=l?(l.r||0)+(l.n||0):0; if(v)active++;
-    heat.push(`<i data-l="${v===0?0:v<20?1:v<60?2:3}" title="${fmtDate(t,{weekday:"short",day:"numeric",month:"short"})} : ${plural(v,"carte")}"></i>`);
+    heat.push(`<i data-l="${v===0?0:v<20?1:v<60?2:3}" title="${fmtDate(t,{weekday:"short",day:"numeric",month:"short"})} : ${plural(v,"Karte","Karten")}"></i>`);
   }
   // prévision 7 jours
   const end=dayEnd(), fc=[0,0,0,0,0,0,0];
   for(const c of CARDS){const s=state.cards[c.key];if(!s||s.st<=0||!state.settings.enabled[c.deck])continue;const k=Math.floor((s.due-end)/DAY)+1;if(k>=1&&k<=7)fc[k-1]++;}
   const mx=Math.max(1,...fc);
-  const fcHtml=fc.map((v,i)=>`<div title="${fmtDate(end+i*DAY,{weekday:"long",day:"numeric",month:"long"})} : ${plural(v,"révision")}"><span class="num">${v}</span><b style="height:${Math.round(v/mx*40)+2}px"></b>${i===0?"demain":fmtDate(end+i*DAY+3600e3,{weekday:"short"})}</div>`).join("");
+  const fcHtml=fc.map((v,i)=>`<div title="${fmtDate(end+i*DAY,{weekday:"long",day:"numeric",month:"long"})} : ${plural(v,"Wiederholung","Wiederholungen")}"><span class="num">${v}</span><b style="height:${Math.round(v/mx*40)+2}px"></b>${i===0?"demain":fmtDate(end+i*DAY+3600e3,{weekday:"short"})}</div>`).join("");
   const rr=recallRate(), seen=ORDER.reduce((n,id)=>n+per[id].seen,0), mature=ORDER.reduce((n,id)=>n+per[id].mature,0);
   const total=due+nw;
   // Routine du jour : cartes puis lecture, dans le temps que tu t'es fixé.
@@ -806,7 +820,7 @@ function renderHeute(){
   // Semaines : mots nouveaux appris par semaine (8 dernières, lundi → dimanche)
   const weeks=[]; for(let w=7;w>=0;w--){let n=0,c=0;for(let d=0;d<7;d++){const back=w*7+wd-d; if(back<0)continue; const l=state.log[dayKey(now-back*DAY)]; if(l){n+=l.n||0;c+=l.c||0;}} weeks.push({n,c,t:now-(w*7+wd)*DAY});}
   const wmx=Math.max(1,...weeks.map(w=>w.n));
-  const weeksHtml=weeks.map((w,i)=>`<div title="Semaine du ${fmtDate(w.t,{day:"numeric",month:"long"})} : ${plural(w.n,"mot nouveau","mots nouveaux")}${w.c?`, dont ${w.c} tiré${w.c>1?"s":""} de tes lectures`:""}"><span class="num">${w.n}</span><b style="height:${Math.round(w.n/wmx*40)+2}px"></b>${i===7?"cette sem.":fmtDate(w.t,{day:"numeric",month:"numeric"})}</div>`).join("");
+  const weeksHtml=weeks.map((w,i)=>`<div title="Semaine du ${fmtDate(w.t,{day:"numeric",month:"long"})} : ${plural(w.n,"neues Wort","neue Wörter")}${w.c?`, dont ${w.c} tiré${w.c>1?"s":""} de tes lectures`:""}"><span class="num">${w.n}</span><b style="height:${Math.round(w.n/wmx*40)+2}px"></b>${i===7?"cette sem.":fmtDate(w.t,{day:"numeric",month:"numeric"})}</div>`).join("");
   const captured=state.custom.filter(c=>c.src).length;
   // Réserve des decks renouvelables : prévenir avant qu'ils soient vides.
   const low=GEN_DECKS.filter(id=>state.settings.enabled[id]&&(state.settings.newPerDay[id]||0)>0&&reserve(id)<10);
@@ -816,22 +830,22 @@ function renderHeute(){
   const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
   const mastery=id=>{let k=0,n=0;for(const c of CARDS){if(c.deck!==id||c.prod)continue;n++;const s=state.cards[c.key];if(s&&(s.st===-1||(s.st===2&&s.s>21)))k++;}return n?Math.round(k/n*100):0;};
   const tiles=ORDER.filter(id=>id!=="perso"||state.custom.length).map(id=>{const p=per[id],on=state.settings.enabled[id],today=p.newLeft+p.learn+p.due,m=mastery(id);
-    return `<button class="tile" data-deck="${id}" style="--c:var(--${id})" ${today?"":"aria-disabled=\"true\""} aria-label="${META[id].label} : ${today} cartes aujourd'hui, ${m} % maîtrisé"><span class="name">${META[id].label}${on?"":' <span class="pill">pause</span>'}</span><span class="tnum num">${today}<small> auj.</small></span><span class="meter"><i style="width:${m}%"></i></span><span class="sub">${m} % maîtrisé</span></button>`;}).join("");
+    return `<button class="tile" data-deck="${id}" style="--c:var(--${id})" ${today?"":"aria-disabled=\"true\""} aria-label="${META[id].label} : ${today} Karten heute, ${m} % gelernt"><span class="name">${META[id].label}${on?"":' <span class="pill">Pause</span>'}</span><span class="tnum num">${today}<small> heute</small></span><span class="meter"><i style="width:${m}%"></i></span><span class="sub">${m} % gelernt</span></button>`;}).join("");
   view.innerHTML=`
   <section class="hero">
     <div class="kicker">${fmtDate(now,{weekday:"long",day:"numeric",month:"long"})}${st?` · 🔥 ${st}`:""}</div>
-    <div class="big num">${total}<small>${total>1?"cartes":"carte"}</small></div>
-    <div class="streak">${total?`${nw} nouvelles · ${due} révisions · ~${Math.max(1,est)} min`:(fc[0]?`À jour. Demain : ${fc[0]}.`:"À jour.")}${over?" Pas de mot nouveau aujourd'hui : les révisions remplissent déjà ton temps.":""}</div>
-    <button class="btn go" id="go" ${total?"":"disabled"}>${doneToday&&total?"Continuer":total?"C'est parti":"Rien à réviser"}</button>
+    <div class="big num">${total}<small>${total>1?"Karten":"Karte"}</small></div>
+    <div class="streak">${total?`${nw} neu · ${due} Wiederholungen · ~${Math.max(1,est)} Min.`:(fc[0]?`Alles erledigt. Morgen: ${fc[0]}.`:"Alles erledigt.")}${over?" Heute keine neuen Wörter: Die Wiederholungen füllen deine Zeit.":""}</div>
+    <button class="btn go" id="go" ${total?"":"disabled"}>${doneToday&&total?"Weiter":total?"Los geht’s":"Nichts zu tun"}</button>
   </section>
   ${(AI?low:[]).map(id=>`<div class="notice" style="margin-top:12px"><span>${META[id].label} : plus que ${reserve(id)} mots.</span><button class="btn small" data-refill="${id}">Renouveler</button></div>`).join("")}
-  ${pend?`<div class="tribanner"><span><b>Zweig, chapitre ${bk(pend.ch)}</b>Trie ses ${pend.n} mots : coche ceux que tu connais.</span><button class="btn small" id="tri">Trier</button></div>`:""}
-  <h3>Tes decks</h3>
+  ${pend?`<div class="tribanner"><span><b>Zweig, Kapitel ${bk(pend.ch)}</b>Sortiere seine ${pend.n} Wörter: Tipp an, was du schon kennst.</span><button class="btn small" id="tri">Sortieren</button></div>`:""}
+  <h3>Deine Decks</h3>
   <section class="tiles">${tiles}</section>
-  <section class="streakbox" aria-label="Série">
-    <div class="flame"><span class="num">${st}</span><small>${st>1?"jours de suite":"jour de suite"}</small></div>
+  <section class="streakbox" aria-label="Serie">
+    <div class="flame"><span class="num">${st}</span><small>${st>1?"Tage in Folge":"Tag in Folge"}</small></div>
     <div class="week">${week.map(w=>`<span class="${w.on?"on":""}${w.today?" today":""}" title="${w.label}"><i>${w.on?"✓":""}</i>${w.l}</span>`).join("")}</div>
-    <p class="streaknote">${doneToday?(total?"Série du jour validée. Termine tes cartes !":"Série du jour validée."):st?`Fais au moins une carte aujourd'hui pour garder ta série de ${st}.`:"Une carte aujourd'hui lance ta série."} Record : ${best}.</p>
+    <p class="streaknote">${doneToday?(total?"Serie für heute gesichert. Mach deine Karten fertig!":"Serie für heute gesichert."):st?`Mach heute mindestens eine Karte, um deine Serie von ${st} zu halten.`:"Eine Karte heute startet deine Serie."} Rekord: ${best}.</p>
   </section>`;
   $("#go")?.addEventListener("click",startSession);
   $("#tri")?.addEventListener("click",()=>openTriage(pend.ch));
@@ -848,18 +862,18 @@ function renderNews(){
   newsMark(null);
   const o=newsSeen(), per=todayStats(); let total=0; for(const id of ORDER) total+=per[id].due+per[id].learn+per[id].newLeft;
   const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
-  const done=k=>o.open[k]?'<span class="seen" aria-label="lu">✓</span>':'<span aria-hidden="true">↗</span>';
+  const done=k=>o.open[k]?'<span class="seen" aria-label="gelesen">✓</span>':'<span aria-hidden="true">↗</span>';
   view.innerHTML=`
   <section class="hero news">
     <div class="kicker">${fmtDate(Date.now(),{weekday:"long",day:"numeric",month:"long"})}</div>
     <h2 class="ntitle" lang="de">Nachrichten</h2>
   </section>
-  <a class="video" data-k="video" href="${VIDEO.url}" target="_blank" rel="noopener"><span class="play">${ICON_PLAY}</span><span><b>${esc(VIDEO.title)}</b><span>${esc(VIDEO.sub)}</span></span>${done("video")}</a>
-  <h3>Politique allemande du jour</h3>
+  <a class="ts" data-k="video" href="${VIDEO.url}" target="_blank" rel="noopener" aria-label="tagesschau in 100 Sekunden ansehen"><span class="tslogo">tagesschau</span><span class="tsline"><span class="play">${ICON_PLAY}</span><span><b>in 100 Sekunden</b><span>${esc(VIDEO.sub)}</span></span>${done("video")}</span></a>
+  <h3>Deutsche Politik heute</h3>
   <div class="articles">${POLITIK.map((x,i)=>`<a class="art" data-k="a${i}" href="${x.u}" target="_blank" rel="noopener"><span class="anum num">${i+1}</span><span><b>${x.n}</b><span>${x.s}</span></span>${done("a"+i)}</a>`).join("")}</div>
-  <p class="muted small">Chaque lien ouvre la rubrique du jour : lis le premier article.</p>
-  <button class="btn go" id="tocards" ${total?"":"disabled"}>${total?`Mes ${total} cartes du jour →`:"Cartes à jour"}</button>
-  <details class="more"><summary class="linkbtn">Autres journaux</summary><div class="press">${PRESS.map(x=>`<a href="${x.u}" target="_blank" rel="noopener"><b>${x.n}</b><span>${x.s}</span></a>`).join("")}</div></details>`;
+  <p class="muted small">Jeder Link öffnet das heutige Ressort: Lies den ersten Artikel.</p>
+  <button class="btn go" id="tocards" ${total?"":"disabled"}>${total?`Meine ${total} Karten für heute →`:"Alle Karten erledigt"}</button>
+  <details class="more"><summary class="linkbtn">Weitere Zeitungen</summary><div class="press">${PRESS.map(x=>`<a href="${x.u}" target="_blank" rel="noopener"><b>${x.n}</b><span>${x.s}</span></a>`).join("")}</div></details>`;
   view.querySelectorAll("[data-k]").forEach(a=>a.addEventListener("click",()=>{newsMark(a.dataset.k);setTimeout(()=>{if(current==="news"&&!session)renderNews();},300);}));
   $("#tocards")?.addEventListener("click",()=>setTab("heute"));
 }
@@ -893,28 +907,28 @@ function renderTriage(){
   const T=triage, kept=T.hard.length-T.known.size+T.keep.size;
   const chip=(c,easy)=>{const on=easy?!T.keep.has(c.id):T.known.has(c.id);return `<button class="chip${easy?" easy":""}" data-id="${esc(c.id)}" data-easy="${easy?1:0}" aria-pressed="${on}" lang="de">${esc(c.d.replace(/,\s*(¨?-\p{L}*|-)(?=\s|;|$)/gu,""))}</button>`;};
   view.innerHTML=`<section class="triage">
-    <div class="rbar"><button class="linkbtn" id="tlater">← Plus tard</button><span class="num">Zweig · chap. ${bk(T.ch)}</span></div>
-    <h2>Tu connais déjà lesquels ?</h2>
-    <p class="muted">Touche les mots que tu connais. Le deck garde les autres.</p>
-    <div class="chips">${T.hard.map(c=>chip(c,false)).join("")||'<p class="muted">Aucun mot difficile à trier.</p>'}</div>
-    ${T.easy.length?`<details class="more"><summary class="linkbtn">${plural(T.easy.length,"mot transparent","mots transparents")}, retirés d'office</summary><p class="muted small">Touche un mot pour le garder quand même.</p><div class="chips" style="margin-bottom:110px">${T.easy.map(c=>chip(c,true)).join("")}</div></details>`:""}
-    <div class="tribar"><button class="btn" id="tok">Garder ${plural(kept,"mot")} à apprendre</button></div>
+    <div class="rbar"><button class="linkbtn" id="tlater">← Später</button><span class="num">Zweig · Kap. ${bk(T.ch)}</span></div>
+    <h2>Welche kennst du schon?</h2>
+    <p class="muted">Tipp die Wörter an, die du kennst. Der Rest bleibt im Deck.</p>
+    <div class="chips">${T.hard.map(c=>chip(c,false)).join("")||'<p class="muted">Keine schwierigen Wörter zu sortieren.</p>'}</div>
+    ${T.easy.length?`<details class="more"><summary class="linkbtn">${plural(T.easy.length,"durchsichtiges Wort","durchsichtige Wörter")}, automatisch entfernt</summary><p class="muted small">Tipp ein Wort an, um es trotzdem zu behalten.</p><div class="chips" style="margin-bottom:110px">${T.easy.map(c=>chip(c,true)).join("")}</div></details>`:""}
+    <div class="tribar"><button class="btn" id="tok">${plural(kept,"Wort","Wörter")} zum Lernen behalten</button></div>
   </section>`;
-  view.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const id=b.dataset.id,S=b.dataset.easy==="1"?T.keep:T.known;S.has(id)?S.delete(id):S.add(id);const easy=b.dataset.easy==="1";b.setAttribute("aria-pressed",String(easy?!T.keep.has(id):T.known.has(id)));const k=T.hard.length-T.known.size+T.keep.size;$("#tok").textContent=`Garder ${plural(k,"mot")} à apprendre`;});
+  view.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const id=b.dataset.id,S=b.dataset.easy==="1"?T.keep:T.known;S.has(id)?S.delete(id):S.add(id);const easy=b.dataset.easy==="1";b.setAttribute("aria-pressed",String(easy?!T.keep.has(id):T.known.has(id)));const k=T.hard.length-T.known.size+T.keep.size;$("#tok").textContent=`${plural(k,"Wort","Wörter")} zum Lernen behalten`;});
   $("#tlater").onclick=closeTriage;
   $("#tok").onclick=()=>{
     const now=Date.now(), out=[...T.known,...T.easy.filter(c=>!T.keep.has(c.id)).map(c=>c.id)];
     for(const id of out) if(!state.cards[id]) state.cards[id]={st:-1,last:now,tri:1};
     state.settings.triage={...(state.settings.triage||{}),[T.ch]:dayKey()};
     state.settings.updated=now; markDirty("zweig","meta");
-    toast(`${plural(kept,"mot gardé","mots gardés")}, ${plural(out.length,"retiré")}`);
+    toast(`${plural(kept,"Wort behalten","Wörter behalten")}, ${plural(out.length,"entfernt","entfernt")}`);
     const nxt=pendingTriage(); if(nxt&&nxt.ch!==T.ch) openTriage(nxt.ch); else {current="heute";syncTabs();closeTriage();}
   };
 }
 
 /* ---------- Session de révision ---------- */
 let session=null;
-function startSession(custom){const q=custom&&custom.main?custom:buildQueue();if(!q.main.length&&!q.learn.length){toast("Rien à réviser pour l'instant");return;}session={main:q.main,learn:q.learn,label:q.label||"",done:0,total:q.main.length+q.learn.length,shown:false,cur:null,hist:[],tally:{1:0,2:0,3:0,4:0}};document.body.classList.add("insession");nextCard();window.scrollTo(0,0);}
+function startSession(custom){const q=custom&&custom.main?custom:buildQueue();if(!q.main.length&&!q.learn.length){toast("Gerade nichts zu wiederholen");return;}session={main:q.main,learn:q.learn,label:q.label||"",done:0,total:q.main.length+q.learn.length,shown:false,cur:null,hist:[],tally:{1:0,2:0,3:0,4:0}};document.body.classList.add("insession");nextCard();window.scrollTo(0,0);}
 // Séance d'un seul deck : ses révisions du jour, puis ses mots nouveaux (ceux du jour, sinon 10 de plus).
 function deckQueue(id){
   const end=dayEnd(), per=todayStats()[id], rev=[], learn=[];
@@ -929,7 +943,7 @@ function chapterQueue(ch){
   const cards=CARDS.filter(c=>c.deck==="zweig"&&c.c===ch&&!c.prod&&!(state.cards[c.key]&&state.cards[c.key].st===-1));
   const now=Date.now(), rank=c=>{const s=state.cards[c.key];return !s?2:s.due<=now?0:1;};
   cards.sort((a,b)=>rank(a)-rank(b)||(b.n||0)-(a.n||0));
-  return {main:cards.map(c=>c.key),learn:[],label:`Zweig, chapitre ${bk(ch)}`};
+  return {main:cards.map(c=>c.key),learn:[],label:`Zweig, Kapitel ${bk(ch)}`};
 }
 function nextCard(){
   const now=Date.now();
@@ -969,7 +983,7 @@ function highlight(ex,word){if(!ex)return "";const safe=esc(ex),re=wordRe(word);
 function maskEx(ex,word){const h=highlight(ex,word);return h.includes("<b>")?h.replace(/<b>.*?<\/b>/g,"<b>…</b>").replace(/(<b>…<\/b>)(\s*<b>…<\/b>)+/g,"$1"):"";}
 const ICON_TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 /* Niveaux d'apprentissage, façon Quizlet : 1 découvrir (carte à retourner), 2 reconnaître (QCM), 3 écrire le mot. */
-const LEVELS=["","Choisir","Retourner","Écrire"];
+const LEVELS=["","Wählen","Umdrehen","Schreiben"];
 function stageOf(c,s){return stageIdx(c,s)+1;}
 const shown=x=>String(x).trim();
 function qcmOptions(c){
@@ -997,11 +1011,11 @@ function checkAnswer(input,c){
   for(const a of alts){
     const k=coreOf(a), art=(a.match(ARTS)||[])[1]; if(!k)continue;
     if(u===k){
-      if(art&&uArt&&uArt.toLowerCase()!==art.toLowerCase()) return {v:"mid",note:`Bon mot, mais c'est « ${art} ».`};
-      return {v:"ok",note:art&&!uArt?`N'oublie pas l'article : ${art}.`:""};
+      if(art&&uArt&&uArt.toLowerCase()!==art.toLowerCase()) return {v:"mid",note:`Richtiges Wort, aber es heißt „${art}“.`};
+      return {v:"ok",note:art&&!uArt?`Vergiss den Artikel nicht: ${art}.`:""};
     }
-    if(deUml(u)===deUml(k)) best={v:"mid",note:"Attention aux umlauts."};
-    else if(best.v==="ko"&&lev(u,k)<=Math.max(1,Math.floor(k.length/6))) best={v:"mid",note:"Presque : une faute de frappe."};
+    if(deUml(u)===deUml(k)) best={v:"mid",note:"Achtung, Umlaute."};
+    else if(best.v==="ko"&&lev(u,k)<=Math.max(1,Math.floor(k.length/6))) best={v:"mid",note:"Fast: ein Tippfehler."};
   }
   return best;
 }
@@ -1011,7 +1025,7 @@ function renderReview(){
   const lv=stageOf(c,s);
   if(!session.q) session.q={lv, ...(lv===1?qcmOptions(c):{})};
   const Q=session.q;
-  const src=c.deck==="zweig"?`<span class="src">Zweig, chapitre ${bk(c.c)}</span>`:c.src&&c.src.title?`<span class="src">${esc(c.src.title)}</span>`:"";
+  const src=c.deck==="zweig"?`<span class="src">Zweig, Kapitel ${bk(c.c)}</span>`:c.src&&c.src.title?`<span class="src">${esc(c.src.title)}</span>`:"";
   const fr=frFirst(c), sh=session.shown;
   const masked=fr&&c.e?maskEx(c.e,c.d):"";
   const front=fr
@@ -1025,28 +1039,28 @@ function renderReview(){
   const dots=[1,2,3].map(i=>`<i class="${i<=Q.lv?"on":""}"></i>`).join("");
   let below="";
   if(Q.lv===2){
-    below=sh?`<div class="grades three">${[[1,"À revoir"],[3,"Su"],[4,"Facile"]].map(([g,l])=>`<button class="g${g}" data-g="${g}" aria-label="${l}, prochaine dans ${prev[g-1]}">${l}<small>${prev[g-1]}</small></button>`).join("")}</div>`
-      :`<button class="btn reveal" id="show">Retourner</button>`;
+    below=sh?`<div class="grades three">${[[1,"Nochmal"],[3,"Gewusst"],[4,"Leicht"]].map(([g,l])=>`<button class="g${g}" data-g="${g}" aria-label="${l}, wieder in ${prev[g-1]}">${l}<small>${prev[g-1]}</small></button>`).join("")}</div>`
+      :`<button class="btn reveal" id="show">Umdrehen</button>`;
   }else if(Q.lv===1){
     below=`<div class="opts">${Q.opts.map((o,i)=>`<button class="opt${sh?(i===Q.right?" right":i===Q.pick?" wrong":""):""}" data-o="${i}" ${sh?"disabled":""} lang="${fr?"de":"fr"}"><span class="k">${i+1}</span>${esc(o)}</button>`).join("")}</div>
-      ${sh?`<button class="btn reveal" id="next" data-g="${Q.g}">Continuer</button>`:""}`;
+      ${sh?`<button class="btn reveal" id="next" data-g="${Q.g}">Weiter</button>`:""}`;
   }else{
-    const V={ok:["ok","Juste !"],mid:["mid","Presque"],ko:["ko","Pas tout à fait"]}[Q.res&&Q.res.v||"ko"];
-    below=sh?`<p class="verdict ${V[0]}" role="status">${V[1]}${Q.typed?` · tu as écrit « ${esc(Q.typed)} »`:""}${Q.res&&Q.res.note?`<span>${esc(Q.res.note)}</span>`:""}</p>
-      <div class="twobtn"><button class="btn" id="next" data-g="${Q.g}">Continuer</button>${Q.g<3?`<button class="btn ghost" data-g="3">J'avais juste</button>`:`<button class="btn ghost" data-g="4">Facile</button>`}</div>`
-      :`<form class="write" id="wf"><input id="wi" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Écris le mot allemand" aria-label="Le mot allemand"><div class="twobtn"><button class="btn" type="submit">Vérifier</button><button class="btn ghost" type="button" id="dunno">Je ne sais pas</button></div></form>`;
+    const V={ok:["ok","Richtig!"],mid:["mid","Fast"],ko:["ko","Nicht ganz"]}[Q.res&&Q.res.v||"ko"];
+    below=sh?`<p class="verdict ${V[0]}" role="status">${V[1]}${Q.typed?` · du hast „${esc(Q.typed)}“ geschrieben`:""}${Q.res&&Q.res.note?`<span>${esc(Q.res.note)}</span>`:""}</p>
+      <div class="twobtn"><button class="btn" id="next" data-g="${Q.g}">Weiter</button>${Q.g<3?`<button class="btn ghost" data-g="3">Ich hatte recht</button>`:`<button class="btn ghost" data-g="4">Leicht</button>`}</div>`
+      :`<form class="write" id="wf"><input id="wi" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Schreib das deutsche Wort" aria-label="Das deutsche Wort"><div class="twobtn"><button class="btn" type="submit">Prüfen</button><button class="btn ghost" type="button" id="dunno">Weiß ich nicht</button></div></form>`;
   }
   view.innerHTML=`<section class="review">
-    <div class="rbar"><button class="linkbtn" id="quit">← Terminer</button><span class="num">${session.label?esc(session.label)+" · ":""}${left}</span></div>
-    <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progression de la session"><i style="width:${pct}%"></i></div>
-    <article class="card${sh||Q.lv!==2?" flipped":""}" id="fcard" style="--c:var(--${c.deck})" aria-live="polite" ${!sh&&Q.lv===2?'role="button" tabindex="0" aria-label="Retourner la carte"':""}>
-      <div class="tag">${META[c.deck].label}<span class="level" title="Niveau ${Q.lv} : ${LEVELS[Q.lv]}" aria-label="Niveau ${Q.lv} sur 3, ${LEVELS[Q.lv]}">${dots}</span>${s&&(s.lapses||0)>=LEECH?'<span class="pill warn">difficile</span>':""}</div>
-      <div class="tools">${canSpeak?`<button class="iconbtn" id="speak" aria-label="Écouter en allemand" title="Écouter (S)">${ICON_SPEAK}</button>`:""}<button class="iconbtn" id="known" aria-label="Retirer cette carte : trop facile" title="Trop facile : retirer la carte">${ICON_TRASH}</button></div>
+    <div class="rbar"><button class="linkbtn" id="quit">← Beenden</button><span class="num">${session.label?esc(session.label)+" · ":""}${left}</span></div>
+    <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Fortschritt der Sitzung"><i style="width:${pct}%"></i></div>
+    <article class="card${sh||Q.lv!==2?" flipped":""}" id="fcard" style="--c:var(--${c.deck})" aria-live="polite" ${!sh&&Q.lv===2?'role="button" tabindex="0" aria-label="Karte umdrehen"':""}>
+      <div class="tag">${META[c.deck].label}<span class="level" title="Stufe ${Q.lv}: ${LEVELS[Q.lv]}" aria-label="Stufe ${Q.lv} von 3, ${LEVELS[Q.lv]}">${dots}</span>${s&&(s.lapses||0)>=LEECH?'<span class="pill warn">schwierig</span>':""}</div>
+      <div class="tools">${canSpeak?`<button class="iconbtn" id="speak" aria-label="Auf Deutsch anhören" title="Anhören (S)">${ICON_SPEAK}</button>`:""}<button class="iconbtn" id="known" aria-label="Karte entfernen: zu leicht" title="Zu leicht: Karte entfernen">${ICON_TRASH}</button></div>
       ${front}
       ${sh?`<div class="answer">${back}</div>`:""}
     </article>
     ${below}
-    <div class="subacts"><button class="linkbtn" id="undo" ${session.hist.length?"":"hidden"}>Annuler</button></div>
+    <div class="subacts"><button class="linkbtn" id="undo" ${session.hist.length?"":"hidden"}>Rückgängig</button></div>
   </section>`;
   $("#quit").onclick=finishSession;
   $("#speak")?.addEventListener("click",e=>{e.stopPropagation();speak(c);});
@@ -1076,7 +1090,7 @@ function reveal(){if(session.q&&session.q.lv!==2)return;session.shown=true;rende
 function speak(c){
   if(!c||(frFirst(c)&&!session?.shown))return;
   const text=c.d.replace(/\(.*?\)|;.*$|,\s*-.*$/g,"")+(session&&session.shown&&c.e?". "+c.e:"");
-  const local=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){toast("La synthèse vocale n'est pas disponible ici");}};
+  const local=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){toast("Sprachausgabe hier nicht verfügbar");}};
   // Voix de Claude si la page y a droit, sinon celle de l'appareil.
   if(TTS) TTS.speak(text.slice(0,1900),{language:"de"}).catch(e=>{if(!e||(e.code!=="cancelled"&&e.code!=="busy"))local();}); else local();
 }
@@ -1101,7 +1115,7 @@ function grade(g){
 function markKnown(){
   const key=session.cur; session.hist.push({key,prev:state.cards[key],counted:true,fields:[]});
   state.cards[key]={st:-1,last:Date.now()}; session.done++;
-  markDirty(deckOfKey(key)); toast("Carte retirée. Tu la retrouves dans Decks si besoin."); nextCard();
+  markDirty(deckOfKey(key)); toast("Karte entfernt. Unter Decks kannst du sie zurückholen."); nextCard();
 }
 function undo(){
   const h=session.hist.pop(); if(!h)return;
@@ -1116,10 +1130,10 @@ function undo(){
 function finishSession(){
   const n=session?session.done:0, t=session?session.tally:{1:0,2:0,3:0,4:0}; session=null; document.body.classList.remove("insession");
   const left=buildQueue(); const rest=left.main.length+left.learn.length, graded=t[1]+t[2]+t[3]+t[4], st=streak();
-  view.innerHTML=`<section class="panel done"><div class="big">${rest?"Pause":"Fini pour aujourd'hui"}</div>
-    <p class="muted">${plural(n,"carte terminée","cartes terminées")} cette session${rest?` · encore ${rest} en attente`:""}. Série : ${plural(st,"jour")}.</p>
-    ${graded?`<div class="tally"><span class="g1">Encore ${t[1]}</span><span class="g2">Difficile ${t[2]}</span><span class="g3">Bien ${t[3]}</span><span class="g4">Facile ${t[4]}</span></div>`:""}
-    <div class="row" style="justify-content:center">${rest?`<button class="btn" id="again">Continuer</button>`:""}<button class="btn ghost" id="home">Retour</button></div></section>`;
+  view.innerHTML=`<section class="panel done"><div class="big">${rest?"Pause":"Für heute geschafft"}</div>
+    <p class="muted">${plural(n,"Karte erledigt","Karten erledigt")} in dieser Sitzung${rest?` · noch ${rest} offen`:""}. Serie: ${plural(st,"Tag","Tage")}.</p>
+    ${graded?`<div class="tally"><span class="g1">Nochmal ${t[1]}</span><span class="g2">Schwer ${t[2]}</span><span class="g3">Gut ${t[3]}</span><span class="g4">Leicht ${t[4]}</span></div>`:""}
+    <div class="row" style="justify-content:center">${rest?`<button class="btn" id="again">Weiter</button>`:""}<button class="btn ghost" id="home">Zurück</button></div></section>`;
   $("#again")?.addEventListener("click",startSession); $("#home").onclick=()=>setTab("heute");
   flush();
 }
@@ -1172,7 +1186,7 @@ function wrapWords(s){
   return out+esc(s.slice(last));
 }
 function countWords(s){return (String(s).match(/\p{L}+/gu)||[]).length;}
-const KINDS={livre:"Livre",presse:"Presse",exercice:"Texte d'entraînement",autre:"Autre"};
+const KINDS={livre:"Buch",presse:"Presse",exercice:"Übungstext",autre:"Sonstiges"};
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function addText({title,kind,body}){
   body=String(body).replace(/\r/g,"").trim(); const id=newId("tx");
@@ -1197,50 +1211,50 @@ function renderLibrary(){
   const byC={}; deck.cards.forEach(c=>{(byC[c.c]=byC[c.c]||[]).push(c);});
   const learned=c=>{const s=state.cards[c.id];return s&&(s.st===-1||s.st===2);};
   if(glossChap==null)glossChap=ch;
-  const grid=chs.map(i=>{const l=byC[i]||[];const k=l.filter(learned).length;return `<button class="chap${i===ch?" reading":""}" data-c="${i}" aria-current="${i===glossChap}" aria-label="Chapitre ${bk(i)}, ${plural(l.length,"mot")}, ${k} acquis"><b>${bk(i)}</b>${l.length}<div class="bar"><i style="width:${l.length?Math.round(k/l.length*100):0}%"></i></div></button>`;}).join("");
+  const grid=chs.map(i=>{const l=byC[i]||[];const k=l.filter(learned).length;return `<button class="chap${i===ch?" reading":""}" data-c="${i}" aria-current="${i===glossChap}" aria-label="Kapitel ${bk(i)}, ${plural(l.length,"Wort","Wörter")}, ${k} gelernt"><b>${bk(i)}</b>${l.length}<div class="bar"><i style="width:${l.length?Math.round(k/l.length*100):0}%"></i></div></button>`;}).join("");
   const q=glossQuery.trim().toLowerCase();
   const list=(q?deck.cards.filter(c=>(c.d+" "+c.f).toLowerCase().includes(q)):(byC[glossChap]||[]));
-  const gl=list.map(c=>{const s=state.cards[c.id];const tag=!s?"":s.st===-1?"connu":s.st===2?"appris":"en cours";return `<div><span class="de" lang="de">${esc(c.d)}${tag?`<span class="pill">${tag}</span>`:""}${q?`<span class="pill">ch. ${bk(c.c)}</span>`:""}</span><span>${esc(c.f)}</span></div>`;}).join("")||`<p class="muted" style="padding:8px 0">${q?"Aucun mot trouvé.":"Aucun mot dans ce chapitre."}</p>`;
+  const gl=list.map(c=>{const s=state.cards[c.id];const tag=!s?"":s.st===-1?"bekannt":s.st===2?"gelernt":"im Lernen";return `<div><span class="de" lang="de">${esc(c.d)}${tag?`<span class="pill">${tag}</span>`:""}${q?`<span class="pill">Kap. ${bk(c.c)}</span>`:""}</span><span>${esc(c.f)}</span></div>`;}).join("")||`<p class="muted" style="padding:8px 0">${q?"Kein Wort gefunden.":"Keine Wörter in diesem Kapitel."}</p>`;
   const unseen=deck.cards.filter(c=>c.c<=ch+1&&!state.cards[c.id]);
   const b=state.settings.boost, isBoost=boosted();
   const texts=[...state.texts].sort((a,b)=>b.at-a.at);
   const capOf=id=>state.custom.filter(c=>c.src&&c.src.t===id).length;
-  const trow=t=>`<button class="trow" data-open="${esc(t.id)}"><span class="tt" lang="de">${esc(t.title)}</span><span class="sub">${KINDS[t.kind]||"Autre"} · ${fmtDate(t.at,{day:"numeric",month:"short"})} · ${plural(t.w||0,"mot")}${capOf(t.id)?` · ${plural(capOf(t.id),"capturé")}`:""}${t.read?" · lu":""}</span></button>`;
+  const trow=t=>`<button class="trow" data-open="${esc(t.id)}"><span class="tt" lang="de">${esc(t.title)}</span><span class="sub">${KINDS[t.kind]||"Sonstiges"} · ${fmtDate(t.at,{day:"numeric",month:"short"})} · ${plural(t.w||0,"Wort","Wörter")}${capOf(t.id)?` · ${plural(capOf(t.id),"erfasst","erfasst")}`:""}${t.read?" · gelesen":""}</span></button>`;
   view.innerHTML=`
   <section class="panel book">
     <div class="booktitle">${esc(deck.title)}</div>
-    <div class="row" style="justify-content:space-between"><span class="muted">J'en suis au</span>
-      <div class="stepper"><button id="cm" aria-label="Chapitre précédent" ${ch<=2?"disabled":""}>−</button><output class="num" aria-live="polite">chap. ${bk(ch)}</output><button id="cp" aria-label="Chapitre suivant" ${ch>=maxCh?"disabled":""}>+</button></div></div>
-    ${isBoost?`<div class="notice ok"><span>Aujourd'hui : <b>${b.n}</b> cartes Zweig.</span><button class="linkbtn" id="unboost">Annuler</button></div>`
-      :unseen.length?`<button class="btn ghost small" id="boost">Préparer jusqu'au chap. ${bk(ch+1)} aujourd'hui (${unseen.length})</button>`:""}
+    <div class="row" style="justify-content:space-between"><span class="muted">Ich bin bei</span>
+      <div class="stepper"><button id="cm" aria-label="Vorheriges Kapitel" ${ch<=2?"disabled":""}>−</button><output class="num" aria-live="polite">Kap. ${bk(ch)}</output><button id="cp" aria-label="Nächstes Kapitel" ${ch>=maxCh?"disabled":""}>+</button></div></div>
+    ${isBoost?`<div class="notice ok"><span>Heute: <b>${b.n}</b> Zweig-Karten.</span><button class="linkbtn" id="unboost">Rückgängig</button></div>`
+      :unseen.length?`<button class="btn ghost small" id="boost">Bis Kap. ${bk(ch+1)} heute vorbereiten (${unseen.length})</button>`:""}
   </section>
-  <h3>Chapitres</h3>
+  <h3>Kapitel</h3>
   <div class="chapgrid">${grid}</div>
-  ${q?`<h3>Résultats <span class="aside">${plural(list.length,"mot")}</span></h3>`:`<div class="chapbar"><h3>Chapitre ${bk(glossChap)} <span class="aside">${plural(list.length,"mot")}</span></h3><span class="row">${triageWords(glossChap).hard.length+triageWords(glossChap).easy.length?`<button class="btn ghost small" id="chaptri">Trier</button>`:""}${list.length?`<button class="btn small" id="chapgo" data-ch="${glossChap}">Réviser ce chapitre</button>`:""}</span></div>`}
-  <input class="search" id="gq" type="search" placeholder="Chercher un mot du livre" aria-label="Chercher dans le glossaire" value="${esc(glossQuery)}">
+  ${q?`<h3>Ergebnisse <span class="aside">${plural(list.length,"Wort","Wörter")}</span></h3>`:`<div class="chapbar"><h3>Kapitel ${bk(glossChap)} <span class="aside">${plural(list.length,"Wort","Wörter")}</span></h3><span class="row">${triageWords(glossChap).hard.length+triageWords(glossChap).easy.length?`<button class="btn ghost small" id="chaptri">Sortieren</button>`:""}${list.length?`<button class="btn small" id="chapgo" data-ch="${glossChap}">Kapitel wiederholen</button>`:""}</span></div>`}
+  <input class="search" id="gq" type="search" placeholder="Ein Wort im Buch suchen" aria-label="Im Glossar suchen" value="${esc(glossQuery)}">
   <section class="gloss">${gl}</section>
-  <h3>Un mot inconnu ?</h3>
+  <h3>Ein unbekanntes Wort?</h3>
   <section class="panel">
-    <form id="qf" class="quick"><input id="qw" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" placeholder="z. B. Ungeduld" aria-label="Mot allemand" required>
-      <select id="qs" aria-label="Source"><option value="zweig">Zweig, chap. ${bk(ch)}</option><option value="presse">Journal</option><option value="autre">Autre</option></select>
-      <button class="btn" type="submit">Chercher</button></form>
-    <details class="ctx"><summary class="linkbtn">+ phrase</summary><textarea id="qc" rows="2" lang="de" placeholder="La phrase où il apparaît" aria-label="Phrase de contexte"></textarea></details>
+    <form id="qf" class="quick"><input id="qw" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" placeholder="z. B. Ungeduld" aria-label="Deutsches Wort" required>
+      <select id="qs" aria-label="Quelle"><option value="zweig">Zweig, Kap. ${bk(ch)}</option><option value="presse">Zeitung</option><option value="autre">Sonstiges</option></select>
+      <button class="btn" type="submit">Suchen</button></form>
+    <details class="ctx"><summary class="linkbtn">+ Satz</summary><textarea id="qc" rows="2" lang="de" placeholder="Der Satz, in dem es vorkommt" aria-label="Kontextsatz"></textarea></details>
   </section>
-  <h3>Lire un texte</h3>
+  <h3>Einen Text lesen</h3>
   <div class="row">
-      ${AI_IMG?`<button class="btn ghost small" id="photo" ${busy?"disabled":""}>${busy==="photo"?"Lecture…":"📷 Photo d'une page"}</button><input type="file" id="photoin" accept="${esc((AI_IMG.mediaTypes||["image/*"]).join(","))}" capture="environment" hidden>`:""}
-      <button class="btn ghost small" id="paste" aria-expanded="${pasteOpen}">Coller un texte</button>
-      ${AI?`<button class="btn ghost small" id="exo" ${busy?"disabled":""}>${busy==="exo"?"Rédaction…":"Texte d'entraînement"}</button>`:""}
+      ${AI_IMG?`<button class="btn ghost small" id="photo" ${busy?"disabled":""}>${busy==="photo"?"Lese…":"📷 Foto einer Seite"}</button><input type="file" id="photoin" accept="${esc((AI_IMG.mediaTypes||["image/*"]).join(","))}" capture="environment" hidden>`:""}
+      <button class="btn ghost small" id="paste" aria-expanded="${pasteOpen}">Text einfügen</button>
+      ${AI?`<button class="btn ghost small" id="exo" ${busy?"disabled":""}>${busy==="exo"?"Schreibe…":"Übungstext"}</button>`:""}
   </div>
-  ${pasteOpen?`<form id="pf" class="panel" style="margin-top:12px"><div class="field"><label for="pt">Titre</label><input id="pt" autocomplete="off"></div>
-      <div class="field"><label for="pk">Type</label><select id="pk"><option value="presse">Presse</option><option value="livre">Livre</option><option value="autre">Autre</option></select></div>
-      <div class="field"><label for="pb">Texte allemand</label><textarea id="pb" rows="7" lang="de" required></textarea></div>
-      <button class="btn" type="submit">Lire</button></form>`:""}
+  ${pasteOpen?`<form id="pf" class="panel" style="margin-top:12px"><div class="field"><label for="pt">Titel</label><input id="pt" autocomplete="off"></div>
+      <div class="field"><label for="pk">Art</label><select id="pk"><option value="presse">Presse</option><option value="livre">Buch</option><option value="autre">Sonstiges</option></select></div>
+      <div class="field"><label for="pb">Deutscher Text</label><textarea id="pb" rows="7" lang="de" required></textarea></div>
+      <button class="btn" type="submit">Lesen</button></form>`:""}
   ${texts.length?`<section class="panel tlist" style="margin-top:12px">${texts.map(trow).join("")}</section>`:""}`;
-  const setCh=v=>{const up=v>ch;state.settings.chapter=Math.max(2,Math.min(maxCh,v));glossChap=state.settings.chapter;saved(`Chapitre ${bk(state.settings.chapter)}`);const p=up&&pendingTriage();if(p)openTriage(p.ch);else renderLesen();};
+  const setCh=v=>{const up=v>ch;state.settings.chapter=Math.max(2,Math.min(maxCh,v));glossChap=state.settings.chapter;saved(`Kapitel ${bk(state.settings.chapter)}`);const p=up&&pendingTriage();if(p)openTriage(p.ch);else renderLesen();};
   $("#cm").onclick=()=>setCh(ch-1); $("#cp").onclick=()=>setCh(ch+1);
-  $("#boost")?.addEventListener("click",()=>{const per=todayStats().zweig;state.settings.boost={day:dayKey(),n:per.newToday+unseen.length};saved(`Aujourd'hui : ${unseen.length} nouvelles cartes Zweig`);setTab("heute");});
-  $("#unboost")?.addEventListener("click",()=>{state.settings.boost=null;saved("Rythme habituel rétabli");renderLesen();});
+  $("#boost")?.addEventListener("click",()=>{const per=todayStats().zweig;state.settings.boost={day:dayKey(),n:per.newToday+unseen.length};saved(`Heute: ${unseen.length} neue Zweig-Karten`);setTab("heute");});
+  $("#unboost")?.addEventListener("click",()=>{state.settings.boost=null;saved("Normales Tempo wieder aktiv");renderLesen();});
   view.querySelectorAll(".chap").forEach(b=>b.onclick=()=>{glossChap=+b.dataset.c;glossQuery="";renderLesen();$("#chapgo")?.scrollIntoView({block:"center",behavior:"smooth"});});
   $("#chapgo")?.addEventListener("click",()=>startSession(chapterQueue(+$("#chapgo").dataset.ch)));
   $("#chaptri")?.addEventListener("click",()=>openTriage(glossChap));
@@ -1249,7 +1263,7 @@ function renderLibrary(){
     openSheet({token:w,sentence:$("#qc").value.trim(),src:k==="zweig"?bookSrc():{title:k==="presse"?"Journal":"Lecture"}});};
   view.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openText(b.dataset.open));
   $("#paste").onclick=()=>{pasteOpen=!pasteOpen;renderLesen();$("#pt")?.focus();};
-  $("#pf")?.addEventListener("submit",ev=>{ev.preventDefault();const body=$("#pb").value.trim();if(!body)return;const t=addText({title:$("#pt").value,kind:$("#pk").value,body});pasteOpen=false;toast("Texte enregistré");openText(t.id);});
+  $("#pf")?.addEventListener("submit",ev=>{ev.preventDefault();const body=$("#pb").value.trim();if(!body)return;const t=addText({title:$("#pt").value,kind:$("#pk").value,body});pasteOpen=false;toast("Text gespeichert");openText(t.id);});
   $("#photo")?.addEventListener("click",()=>$("#photoin").click());
   $("#photoin")?.addEventListener("change",photoToText);
   $("#exo")?.addEventListener("click",trainingText);
@@ -1264,26 +1278,26 @@ function renderReader(){
   else if(!body) html=`<p class="muted">Le texte n'est pas disponible sur cet appareil pour l'instant (pas de connexion ?).</p>`;
   else html=body.split(/\n+/).filter(p=>p.trim()).map(p=>`<p>${splitSent(p.trim()).map(s=>`<span class="s">${wrapWords(s)}</span>`).join(" ")}</p>`).join("");
   const ex=extract;
-  view.innerHTML=`<div class="rbar"><button class="linkbtn" id="back">← Tes textes</button><span>${KINDS[t.kind]||"Autre"} · ${fmtDate(t.at,{day:"numeric",month:"long"})}</span></div>
+  view.innerHTML=`<div class="rbar"><button class="linkbtn" id="back">← Deine Texte</button><span>${KINDS[t.kind]||"Sonstiges"} · ${fmtDate(t.at,{day:"numeric",month:"long"})}</span></div>
   <h2 lang="de" style="margin:10px 0 4px">${esc(t.title)}</h2>
-  ${t.kind==="exercice"?`<p class="note">Texte d'entraînement fictif, écrit par Claude. Les faits et les noms ne renvoient à rien de réel.</p>`:""}
-  <p class="note" style="margin:6px 0 14px">Touche un mot pour le traduire ou l'ajouter. <span class="w w-l">Surligné</span> : en cours d'apprentissage. <span class="w w-u">Pointillé</span> : dans tes decks, pas encore appris.</p>
+  ${t.kind==="exercice"?`<p class="note">Erfundener Übungstext, von Claude geschrieben.</p>`:""}
+  <p class="note" style="margin:6px 0 14px">Tipp ein Wort an, um es zu übersetzen oder hinzuzufügen. <span class="w w-l">Markiert</span>: wird gerade gelernt. <span class="w w-u">Gepunktet</span>: in deinen Decks, noch nicht gelernt.</p>
   <article class="panel reader" lang="de" id="reader">${html}</article>
   <div class="row" style="margin-top:14px">
-    ${AI&&body?`<button class="btn" id="ext" ${busy?"disabled":""}>${busy==="ext"?"Analyse…":"Proposer les mots utiles"}</button>`:""}
-    <button class="btn ghost" id="readit" ${t.read?"disabled":""}>${t.read?"Lu":"J'ai lu ce texte"}</button>
-    <button class="linkbtn${armed===t.id?" danger":""}" id="deltext">${armed===t.id?"Confirmer la suppression":"Supprimer le texte"}</button>
+    ${AI&&body?`<button class="btn" id="ext" ${busy?"disabled":""}>${busy==="ext"?"Analyse…":"Nützliche Wörter vorschlagen"}</button>`:""}
+    <button class="btn ghost" id="readit" ${t.read?"disabled":""}>${t.read?"Gelesen":"Ich habe den Text gelesen"}</button>
+    <button class="linkbtn${armed===t.id?" danger":""}" id="deltext">${armed===t.id?"Löschen bestätigen":"Text löschen"}</button>
   </div>
-  ${ex?`<h3>Mots proposés <span class="aside">${plural(ex.length,"mot")}</span></h3><section class="panel"><div class="gloss">${ex.map((c,i)=>`<div class="withacts"><span class="de" lang="de">${esc(c.d)}</span><span>${esc(c.f)}</span><span class="acts">${c.dup?`<span class="pill">déjà dans ${META[c.dup.deck].label}</span>`:c.added?`<span class="pill">ajouté</span>`:`<label class="toggle"><input type="checkbox" data-pick="${i}" ${c.pick?"checked":""}> garder</label>`}</span></div>`).join("")}</div>
-    <div class="row" style="margin-top:12px"><button class="btn" id="addpick" ${ex.some(c=>c.pick&&!c.added&&!c.dup)?"":"disabled"}>Ajouter la sélection</button><span class="note">Garde peu de mots : ceux que tu veux vraiment retenir.</span></div></section>`:""}
-  ${mine.length?`<h3>Capturés dans ce texte <span class="aside">${plural(mine.length,"mot")}</span></h3><section class="gloss">${mine.map(c=>`<div><span class="de" lang="de">${esc(c.d)}</span><span>${esc(c.f)}</span></div>`).join("")}</section>`:""}`;
+  ${ex?`<h3>Vorgeschlagene Wörter <span class="aside">${plural(ex.length,"Wort","Wörter")}</span></h3><section class="panel"><div class="gloss">${ex.map((c,i)=>`<div class="withacts"><span class="de" lang="de">${esc(c.d)}</span><span>${esc(c.f)}</span><span class="acts">${c.dup?`<span class="pill">schon in ${META[c.dup.deck].label}</span>`:c.added?`<span class="pill">hinzugefügt</span>`:`<label class="toggle"><input type="checkbox" data-pick="${i}" ${c.pick?"checked":""}> behalten</label>`}</span></div>`).join("")}</div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="addpick" ${ex.some(c=>c.pick&&!c.added&&!c.dup)?"":"disabled"}>Auswahl hinzufügen</button><span class="note">Behalte nur wenige Wörter: die, die du dir wirklich merken willst.</span></div></section>`:""}
+  ${mine.length?`<h3>In diesem Text erfasst <span class="aside">${plural(mine.length,"Wort","Wörter")}</span></h3><section class="gloss">${mine.map(c=>`<div><span class="de" lang="de">${esc(c.d)}</span><span>${esc(c.f)}</span></div>`).join("")}</section>`:""}`;
   $("#back").onclick=()=>{readerId=null;armed=null;renderLesen();};
   $("#reader").onclick=ev=>{const w=ev.target.closest(".w");if(!w)return;const s=w.closest(".s");openSheet({token:w.textContent,sentence:s?s.textContent.trim():"",src:srcOf(t),key:w.dataset.k||null});};
-  $("#readit").onclick=()=>{t.read=dayKey();t.u=Date.now();logDay(dayKey(),"t");markDirty("texts","meta");toast("Noté : lecture du jour faite");renderLesen();};
-  $("#deltext").onclick=()=>{if(armed!==t.id){armed=t.id;renderLesen();return;}armed=null;deleteText(t.id);readerId=null;toast("Texte supprimé (tes mots capturés restent)");renderLesen();};
+  $("#readit").onclick=()=>{t.read=dayKey();t.u=Date.now();logDay(dayKey(),"t");markDirty("texts","meta");toast("Notiert: Lektüre des Tages erledigt");renderLesen();};
+  $("#deltext").onclick=()=>{if(armed!==t.id){armed=t.id;renderLesen();return;}armed=null;deleteText(t.id);readerId=null;toast("Text gelöscht (deine erfassten Wörter bleiben)");renderLesen();};
   $("#ext")?.addEventListener("click",()=>extractWords(t,body));
   view.querySelectorAll("[data-pick]").forEach(i=>i.onchange=()=>{extract[+i.dataset.pick].pick=i.checked;$("#addpick").disabled=!extract.some(c=>c.pick&&!c.added&&!c.dup);});
-  $("#addpick")?.addEventListener("click",()=>{let n=0;for(const c of extract){if(!c.pick||c.added||c.dup)continue;captureWord(c.d,c.f,c.e,srcOf(t));c.added=true;n++;}toast(plural(n,"mot ajouté","mots ajoutés"));renderLesen();});
+  $("#addpick")?.addEventListener("click",()=>{let n=0;for(const c of extract){if(!c.pick||c.added||c.dup)continue;captureWord(c.d,c.f,c.e,srcOf(t));c.added=true;n++;}toast(plural(n,"Wort hinzugefügt","Wörter hinzugefügt"));renderLesen();});
 }
 
 /* Fiche d'un mot : traduction hors ligne si le mot est déjà dans un deck, sinon Claude ou saisie manuelle. */
@@ -1305,7 +1319,7 @@ async function translateInContext(){
 Réponds uniquement par un JSON {"d":"forme de dictionnaire : nom avec article et pluriel (« die Verhandlung, -en »), verbe à l'infinitif avec sa particule séparable recollée et sa rection utile","f":"traduction française du sens ${x.sentence?"dans cette phrase":"le plus courant"}, concise ; un second sens courant éventuel après « ; »","note":"une remarque brève si elle aide (registre, faux ami, construction), sinon chaîne vide"}`,{modelTier:"quick"});
     if(seq!==sheetSeq||sheetCtx!==x)return;
     if(r&&typeof r.d==="string"&&r.d.trim()) x.ai={d:r.d.trim().slice(0,120),f:String(r.f||"").trim().slice(0,200),note:String(r.note||"").trim().slice(0,200)};
-    else x.err="Réponse illisible — remplis à la main";
+    else x.err="Antwort unleserlich – bitte selbst ausfüllen";
   }catch(e){if(seq!==sheetSeq||sheetCtx!==x)return;x.err=aiError(e);}
   x.loading=false; renderSheet();
 }
@@ -1317,27 +1331,27 @@ function renderSheet(){
   const sent=x.sentence?`<p class="ex" lang="de">${highlight(x.sentence,x.token)}</p>`:"";
   let bodyHtml;
   if(card&&!x.other){
-    const status=!s?(state.prio[card.key]?"prévu en priorité":"pas encore appris"):s.st===-1?"marqué comme connu":s.st===2?"appris":"en cours d'apprentissage";
+    const status=!s?(state.prio[card.key]?"mit Vorrang geplant":"noch nicht gelernt"):s.st===-1?"als bekannt markiert":s.st===2?"gelernt":"im Lernen";
     bodyHtml=`<p class="shword" lang="de">${esc(card.d)}</p><p class="shfr">${esc(card.f)}</p>
-      <p class="note">${META[card.deck].label}${card.deck==="zweig"?`, chapitre ${bk(card.c)}`:""} · ${status}</p>${sent}
-      <div class="row">${!s&&!state.prio[card.key]?`<button class="btn" id="shprio">Apprendre en priorité</button>`:""}<button class="btn ghost" id="shclose2">Fermer</button>${AI?`<button class="linkbtn" id="shother">Autre sens ici ? Demander à Claude</button>`:""}</div>`;
+      <p class="note">${META[card.deck].label}${card.deck==="zweig"?`, Kapitel ${bk(card.c)}`:""} · ${status}</p>${sent}
+      <div class="row">${!s&&!state.prio[card.key]?`<button class="btn" id="shprio">Mit Vorrang lernen</button>`:""}<button class="btn ghost" id="shclose2">Schließen</button>${AI?`<button class="linkbtn" id="shother">Hier eine andere Bedeutung? Claude fragen</button>`:""}</div>`;
   }else{
     const d=x.ai?x.ai.d:x.token, f=x.ai?x.ai.f:"";
     const dup=x.ai?findDuplicate(x.ai.d):null;
-    bodyHtml=`${sent}${x.loading?`<p class="muted" role="status">Traduction en cours…</p>`:""}${x.err?`<p class="note" style="color:var(--again)">${esc(x.err)}</p>`:""}
+    bodyHtml=`${sent}${x.loading?`<p class="muted" role="status">Übersetze…</p>`:""}${x.err?`<p class="note" style="color:var(--again)">${esc(x.err)}</p>`:""}
       ${x.ai&&x.ai.note?`<p class="note">${esc(x.ai.note)}</p>`:""}
-      ${dup?`<p class="note">« ${esc(dup.d)} » existe déjà dans ${META[dup.deck].label} : ${esc(dup.f)}</p>`:""}
-      <form id="shf"><div class="field"><label for="shd">Allemand</label><input id="shd" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(d)}" required></div>
-      <div class="field"><label for="shfr">Français</label><input id="shfr" autocomplete="off" value="${esc(f)}" required ${x.loading?'placeholder="…"':""}></div>
-      <div class="row"><button class="btn" type="submit" ${x.loading?"disabled":""}>${dup?"Ajouter quand même":"Ajouter à mes mots"}</button><button class="btn ghost" type="button" id="shclose2">Fermer</button>${AI&&!x.loading&&(x.err||!x.ai)?`<button class="linkbtn" type="button" id="shretry">Traduire avec Claude</button>`:""}</div></form>`;
+      ${dup?`<p class="note">„${esc(dup.d)}“ gibt es schon in ${META[dup.deck].label}: ${esc(dup.f)}</p>`:""}
+      <form id="shf"><div class="field"><label for="shd">Deutsch</label><input id="shd" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(d)}" required></div>
+      <div class="field"><label for="shfr">Französisch</label><input id="shfr" autocomplete="off" value="${esc(f)}" required ${x.loading?'placeholder="…"':""}></div>
+      <div class="row"><button class="btn" type="submit" ${x.loading?"disabled":""}>${dup?"Trotzdem hinzufügen":"Zu meinen Wörtern"}</button><button class="btn ghost" type="button" id="shclose2">Schließen</button>${AI&&!x.loading&&(x.err||!x.ai)?`<button class="linkbtn" type="button" id="shretry">Mit Claude übersetzen</button>`:""}</div></form>`;
   }
-  el.innerHTML=`<div class="shhead"><span class="shtoken" lang="de">${esc(x.token)}</span><button class="iconbtn" id="shclose" aria-label="Fermer">×</button></div>${bodyHtml}${dictLinks(x.token)}`;
+  el.innerHTML=`<div class="shhead"><span class="shtoken" lang="de">${esc(x.token)}</span><button class="iconbtn" id="shclose" aria-label="Schließen">×</button></div>${bodyHtml}${dictLinks(x.token)}`;
   el.hidden=false; $("#backdrop").hidden=false;
   $("#shclose").onclick=()=>closeSheet(); $("#shclose2")?.addEventListener("click",()=>closeSheet());
-  $("#shprio")?.addEventListener("click",()=>{state.prio[card.key]=Date.now();logDay(dayKey(),"c");markDirty("meta");toast(`« ${card.d} » passera en premier`);closeSheet(true);});
+  $("#shprio")?.addEventListener("click",()=>{state.prio[card.key]=Date.now();logDay(dayKey(),"c");markDirty("meta");toast(`„${card.d}“ kommt zuerst dran`);closeSheet(true);});
   $("#shother")?.addEventListener("click",()=>{x.other=true;translateInContext();});
   $("#shretry")?.addEventListener("click",translateInContext);
-  $("#shf")?.addEventListener("submit",ev=>{ev.preventDefault();const d=$("#shd").value.trim(),f=$("#shfr").value.trim();if(!d||!f)return;captureWord(d,f,x.sentence,x.src);toast(`« ${d} » ajouté à tes mots`);closeSheet(true);});
+  $("#shf")?.addEventListener("submit",ev=>{ev.preventDefault();const d=$("#shd").value.trim(),f=$("#shfr").value.trim();if(!d||!f)return;captureWord(d,f,x.sentence,x.src);toast(`„${d}“ zu deinen Wörtern hinzugefügt`);closeSheet(true);});
   if(!x.loading&&!card) $("#shfr")?.focus({preventScroll:true});
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheetCtx)closeSheet();});
@@ -1354,7 +1368,7 @@ Réponds uniquement par un tableau JSON [{"d":"…","f":"…","e":"…"}].
 Texte :
 ${body.slice(0,9000)}`,{modelTier:"default"});
     extract=cleanEntries(r).map(c=>({...c,dup:findDuplicate(c.d),pick:false}));
-    if(!extract.length){extract=null;toast("Aucun mot proposé");}
+    if(!extract.length){extract=null;toast("Kein Wort vorgeschlagen");}
   }catch(e){toast(aiError(e));}
   busy=""; if(readerId===t.id&&current==="lesen"&&!session)renderLesen();
 }
@@ -1384,9 +1398,9 @@ async function photoToText(ev){
 Transcris fidèlement le texte allemand lisible, dans l'ordre de lecture, sans rien ajouter ni corriger. Recolle les mots coupés en fin de ligne. Ignore numéros de page, en-têtes courants, légendes et publicités.
 Réponds uniquement par un JSON {"title":"titre de l'article s'il est visible, sinon chaîne vide","text":"le texte, paragraphes séparés par une ligne vide"}. Si aucun texte allemand n'est lisible, renvoie {"title":"","text":""}.`,{images:[img],modelTier:"default"});
     const text=r&&typeof r.text==="string"?r.text.trim():"";
-    if(text.length<20){toast("Texte illisible sur cette photo — rapproche-toi et évite les reflets");}
-    else{const t=addText({title:(r.title&&String(r.title).trim())||`Page photographiée, ${fmtDate(Date.now(),{day:"numeric",month:"long"})}`,kind:r.title?"presse":"livre",body:text});busy="";toast("Page transcrite — vérifie le texte, une photo peut contenir des erreurs");return openText(t.id);}
-  }catch(e){toast(e&&e.code==="too_big"?"Photo trop lourde":e&&e.code==="images_unavailable"?"L'envoi de photos n'est pas disponible ici":aiError(e));}
+    if(text.length<20){toast("Text auf dem Foto unleserlich – geh näher ran und vermeide Spiegelungen");}
+    else{const t=addText({title:(r.title&&String(r.title).trim())||`Page photographiée, ${fmtDate(Date.now(),{day:"numeric",month:"long"})}`,kind:r.title?"presse":"livre",body:text});busy="";toast("Seite abgeschrieben – prüf den Text, ein Foto kann Fehler enthalten");return openText(t.id);}
+  }catch(e){toast(e&&e.code==="too_big"?"Foto zu groß":e&&e.code==="images_unavailable"?"Fotos senden ist hier nicht möglich":aiError(e));}
   busy=""; if(current==="lesen"&&!session)renderLesen();
 }
 function learningWords(n){
@@ -1404,7 +1418,7 @@ Le sujet est général et fictif : pas de personne réelle nommée, pas de citat
 ${words.length?`Emploie naturellement autant de ces mots que possible (sans les forcer) : ${words.join(" ; ")}.`:""}
 Réponds uniquement par un JSON {"title":"titre de l'article","text":"l'article, paragraphes séparés par une ligne vide"}.`,{modelTier:"default",cache:false});
     const text=r&&typeof r.text==="string"?r.text.trim():"";
-    if(text.length<100) toast("Réponse illisible — réessaie");
+    if(text.length<100) toast("Antwort unleserlich – versuch es noch einmal");
     else{const t=addText({title:String(r.title||"Texte d'entraînement").trim(),kind:"exercice",body:text});busy="";return openText(t.id);}
   }catch(e){toast(aiError(e));}
   busy=""; if(current==="lesen"&&!session)renderLesen();
@@ -1441,77 +1455,77 @@ function bindSearch(sel,set,rerender){const el=$(sel);if(!el)return;el.oninput=(
 let browseDeck=null, browseQ="", browseLimit=200, editing=null, armed=null, genDeck="journal", genTheme=null;
 function cardStatus(key){
   const s=state.cards[key]; if(!s) return {label:"",cls:""};
-  if(s.st===-1) return {label:"connu",cls:""};
+  if(s.st===-1) return {label:"bekannt",cls:""};
   const leech=(s.lapses||0)>=LEECH;
-  const due=s.due<=Date.now()?"à revoir":"dans "+fmtIvl(s.due-Date.now());
+  const due=s.due<=Date.now()?"fällig":"in "+fmtIvl(s.due-Date.now());
   return {label:due,cls:"",leech};
 }
 function browseRows(list){
   return list.slice(0,browseLimit).map(c=>{
-    if(editing===c.key) return `<div><form data-edit="${esc(c.key)}"><input name="d" value="${esc(c.d)}" aria-label="Allemand" required><input name="f" value="${esc(c.f)}" aria-label="Français" required><input name="e" value="${esc(c.e)}" aria-label="Exemple" placeholder="Phrase d'exemple (facultatif)"><div class="row"><button class="btn small" type="submit">Enregistrer</button><button class="btn ghost small" type="button" data-cancel>Annuler</button></div></form></div>`;
+    if(editing===c.key) return `<div><form data-edit="${esc(c.key)}"><input name="d" value="${esc(c.d)}" aria-label="Deutsch" required><input name="f" value="${esc(c.f)}" aria-label="Französisch" required><input name="e" value="${esc(c.e)}" aria-label="Beispiel" placeholder="Beispielsatz (optional)"><div class="row"><button class="btn small" type="submit">Speichern</button><button class="btn ghost small" type="button" data-cancel>Rückgängig</button></div></form></div>`;
     const st=cardStatus(c.key), s=state.cards[c.key];
     const acts=[];
-    if(c.deck==="perso"){acts.push(`<button class="linkbtn" data-editk="${esc(c.key)}">Modifier</button>`,`<button class="linkbtn${armed===c.key?" danger":""}" data-del="${esc(c.key)}">${armed===c.key?"Confirmer":"Supprimer"}</button>`);}
-    else if(isGen(c.key)) acts.push(`<button class="linkbtn${armed===c.key?" danger":""}" data-del="${esc(c.key)}">${armed===c.key?"Confirmer":"Supprimer"}</button>`);
-    if(s&&s.st===-1) acts.push(`<button class="linkbtn" data-relearn="${esc(c.key)}" title="Remettre cette carte dans les nouvelles">Réapprendre</button>`);
-    return `<div class="${acts.length?"withacts":""}"><span class="de" lang="de">${esc(c.d)}${st.label?`<span class="pill">${st.label}</span>`:""}${st.leech?'<span class="pill warn" title="Oubliée au moins '+LEECH+' fois : reformule-la ou ajoute un exemple">difficile</span>':""}</span><span>${esc(c.f)}</span>${acts.length?`<span class="acts">${acts.join("")}</span>`:""}</div>`;
+    if(c.deck==="perso"){acts.push(`<button class="linkbtn" data-editk="${esc(c.key)}">Bearbeiten</button>`,`<button class="linkbtn${armed===c.key?" danger":""}" data-del="${esc(c.key)}">${armed===c.key?"Bestätigen":"Löschen"}</button>`);}
+    else if(isGen(c.key)) acts.push(`<button class="linkbtn${armed===c.key?" danger":""}" data-del="${esc(c.key)}">${armed===c.key?"Bestätigen":"Löschen"}</button>`);
+    if(s&&s.st===-1) acts.push(`<button class="linkbtn" data-relearn="${esc(c.key)}" title="Diese Karte zurück zu den neuen">Neu lernen</button>`);
+    return `<div class="${acts.length?"withacts":""}"><span class="de" lang="de">${esc(c.d)}${st.label?`<span class="pill">${st.label}</span>`:""}${st.leech?'<span class="pill warn" title="Mindestens '+LEECH+'-mal vergessen: umformulieren oder ein Beispiel ergänzen">schwierig</span>':""}</span><span>${esc(c.f)}</span>${acts.length?`<span class="acts">${acts.join("")}</span>`:""}</div>`;
   }).join("");
 }
 function renderDecks(){
   const per=todayStats();
   const rows=ORDER.map(id=>{const p=per[id];return `<div class="drow" style="--c:var(--${id})"><span class="dot"></span>
-    <div style="min-width:0"><div class="name">${META[id].label}</div><div class="sub">${plural(p.total,"carte")} · ${plural(p.seen,"vue")} · ${plural(p.mature,"solide")} · ${p.known} déjà connue${p.known>1?"s":""}${p.leech?` · <span style="color:var(--again)">${plural(p.leech,"difficile")}</span>`:""}</div>
-    <div class="row" style="margin-top:6px"><label class="toggle"><input type="checkbox" data-en="${id}" ${state.settings.enabled[id]?"checked":""}> actif</label>
-    <span class="dirsw" role="group" aria-label="Sens des cartes, ${META[id].label}"><button data-dir="${id}:fr" aria-pressed="${dirOf(id)==="fr"}">FR → DE</button><button data-dir="${id}:de" aria-pressed="${dirOf(id)==="de"}">DE → FR</button></span>
-    ${id!=="zweig"?`<label class="toggle"><input type="checkbox" data-prod="${id}" ${state.settings.prod[id]?"checked":""}> aussi l'autre sens</label>`:""}
-    <button class="linkbtn" data-browse="${id}" aria-expanded="${browseDeck===id}">${browseDeck===id?"masquer les cartes":"voir les cartes"}</button></div></div>
-    <label class="toggle" hidden title="Nouvelles cartes par jour"><input class="numin num" type="number" inputmode="numeric" min="0" max="100" data-np="${id}" value="${state.settings.newPerDay[id]||0}" aria-label="Nouvelles par jour, ${META[id].label}">/j</label></div>`;}).join("");
+    <div style="min-width:0"><div class="name">${META[id].label}</div><div class="sub">${plural(p.total,"Karte","Karten")} · ${plural(p.seen,"gesehen","gesehen")} · ${plural(p.mature,"sicher","sicher")} · ${p.known} schon bekannt${p.leech?` · <span style="color:var(--again)">${plural(p.leech,"schwierig","schwierig")}</span>`:""}</div>
+    <div class="row" style="margin-top:6px"><label class="toggle"><input type="checkbox" data-en="${id}" ${state.settings.enabled[id]?"checked":""}> aktiv</label>
+    <span class="dirsw" role="group" aria-label="Kartenrichtung, ${META[id].label}"><button data-dir="${id}:fr" aria-pressed="${dirOf(id)==="fr"}">FR → DE</button><button data-dir="${id}:de" aria-pressed="${dirOf(id)==="de"}">DE → FR</button></span>
+    ${id!=="zweig"?`<label class="toggle"><input type="checkbox" data-prod="${id}" ${state.settings.prod[id]?"checked":""}> auch Gegenrichtung</label>`:""}
+    <button class="linkbtn" data-browse="${id}" aria-expanded="${browseDeck===id}">${browseDeck===id?"Karten ausblenden":"Karten ansehen"}</button></div></div>
+    <label class="toggle" hidden title="Neue Karten pro Tag"><input class="numin num" type="number" inputmode="numeric" min="0" max="100" data-np="${id}" value="${state.settings.newPerDay[id]||0}" aria-label="Neue pro Tag, ${META[id].label}">/j</label></div>`;}).join("");
   let browse="";
   if(browseDeck){const q=browseQ.trim().toLowerCase();const list=CARDS.filter(c=>c.deck===browseDeck&&!c.prod&&(!q||(c.d+" "+c.f).toLowerCase().includes(q)));
-    const empty=browseDeck==="perso"&&!state.custom.length?`<p class="muted empty">Aucun mot perso pour l'instant. <button class="linkbtn" id="toadd">Ajouter un mot</button></p>`:list.length?"":`<p class="muted" style="padding:8px 0">Aucune carte ne correspond.</p>`;
-    browse=`<h3 id="browse">${META[browseDeck].label} <span class="aside">${list.length>browseLimit?`${browseLimit} sur ${list.length} cartes`:plural(list.length,"carte")}</span></h3>
-    <input class="search" id="bq" type="search" placeholder="Filtrer (allemand ou français)" aria-label="Filtrer les cartes" value="${esc(browseQ)}">
+    const empty=browseDeck==="perso"&&!state.custom.length?`<p class="muted empty">Noch keine eigenen Wörter. <button class="linkbtn" id="toadd">Ein Wort hinzufügen</button></p>`:list.length?"":`<p class="muted" style="padding:8px 0">Keine passende Karte.</p>`;
+    browse=`<h3 id="browse">${META[browseDeck].label} <span class="aside">${list.length>browseLimit?`${browseLimit} von ${list.length} Karten`:plural(list.length,"Karte","Karten")}</span></h3>
+    <input class="search" id="bq" type="search" placeholder="Filtern (Deutsch oder Französisch)" aria-label="Karten filtern" value="${esc(browseQ)}">
     <section class="gloss">${browseRows(list)}</section>${empty}
-    ${list.length>browseLimit?`<div class="more"><button class="btn ghost small" id="moreb">Afficher ${Math.min(200,list.length-browseLimit)} de plus</button></div>`:""}`;}
+    ${list.length>browseLimit?`<div class="more"><button class="btn ghost small" id="moreb">${Math.min(200,list.length-browseLimit)} weitere anzeigen</button></div>`:""}`;}
   const sec=cardSecs(), capNow=Math.floor(cardBudgetSecs()/(sec*NEW_COST));
   if(!GEN_DECKS.includes(genDeck))genDeck="journal";
   const gth=genTheme&&THEMES[genDeck].includes(genTheme)?genTheme:nextTheme(genDeck);
-  const genBox=`<h3 id="genbox">Renouveler le vocabulaire</h3>
+  const genBox=`<h3 id="genbox">Wortschatz erneuern</h3>
   <section class="panel">${AI?`<p class="note" style="margin-bottom:12px">Claude ajoute 15 mots nouveaux au deck choisi, sur un thème, en écartant ceux que tu as déjà. Réserve actuelle : ${GEN_DECKS.map(id=>`${META[id].label} ${reserve(id)}`).join(", ")}.</p>
     <div class="row" style="margin-bottom:10px">${GEN_DECKS.map(id=>`<button class="chip" data-gd="${id}" aria-pressed="${genDeck===id}">${META[id].label}</button>`).join("")}</div>
     <div class="row" style="margin-bottom:14px">${THEMES[genDeck].map(t=>`<button class="chip" data-gt="${esc(t)}" aria-pressed="${gth===t}">${esc(t)}</button>`).join("")}</div>
     <button class="btn" id="gengo" ${busy?"disabled":""}>${busy==="gen"?"Claude rédige les cartes…":`Ajouter 15 mots : ${esc(gth)}`}</button>`
-    :`<p class="note">Le renouvellement demande Claude, indisponible dans cette vue. Ouvre l'app depuis claude.ai, ou ajoute des mots à la main dans l'onglet Ajouter.</p>`}</section>`;
-  view.innerHTML=`<p class="note" style="margin-bottom:12px;display:none">${state.settings.budget?`Tu disposes de ${state.settings.minutes} min par jour : l'app en déduit le nombre de mots nouveaux (${capNow} au plus un jour sans révisions, moins quand les révisions s'accumulent). Le chiffre de droite est le maximum de chaque deck et sert de clé de répartition.`:"Le chiffre de droite fixe le nombre de mots nouveaux par jour pour chaque deck. Les révisions viennent en plus : compte environ 8 à 10 révisions quotidiennes par nouvelle carte au bout de quelques semaines."}</p>
+    :`<p class="note">Das Erneuern braucht Claude, hier nicht verfügbar.</p>`}</section>`;
+  view.innerHTML=`<p class="note" style="margin-bottom:12px;display:none">${state.settings.budget?`Du hast ${state.settings.minutes} min par jour : l'app en déduit le nombre de mots nouveaux (${capNow} au plus un jour sans révisions, moins quand les révisions s'accumulent). Le chiffre de droite est le maximum de chaque deck et sert de clé de répartition.`:"Le chiffre de droite fixe le nombre de mots nouveaux par jour pour chaque deck. Les révisions viennent en plus : compte environ 8 à 10 révisions quotidiennes par nouvelle carte au bout de quelques semaines."}</p>
   <section class="panel decklist">${rows}</section>
   ${browse}
   ${AI?genBox:""}
-  <h3>Réglages</h3>
-  <section class="panel"><div class="field"><label for="goal">Cartes par jour</label>
+  <h3>Einstellungen</h3>
+  <section class="panel"><div class="field"><label for="goal">Karten pro Tag</label>
     <select id="goal">${[...new Set([30,50,75,100,state.settings.daily||50])].sort((a,b)=>a-b).map(n=>`<option value="${n}" ${(state.settings.daily||0)===n?"selected":""}>${n}</option>`).join("")}</select>
-    <span class="note">Révisions d'abord, puis des mots nouveaux de tous les decks jusqu'à ce nombre.</span></div>
-  <div hidden>  <div class="field"><label for="mins">Temps par jour</label>
-    <select id="mins">${[5,10,15,20,30].map(m=>`<option value="${m}" ${state.settings.minutes===m?"selected":""}>${m} minutes</option>`).join("")}</select>
+    <span class="note">Erst Wiederholungen, dann neue Wörter aus allen Decks bis zu dieser Zahl.</span></div>
+  <div hidden>  <div class="field"><label for="mins">Zeit pro Tag</label>
+    <select id="mins">${[5,10,15,20,30].map(m=>`<option value="${m}" ${state.settings.minutes===m?"selected":""}>${m} Minuten</option>`).join("")}</select>
     <label class="toggle"><input type="checkbox" id="budget" ${state.settings.budget?"checked":""}> régler le nombre de mots nouveaux sur ce temps</label>
     <span class="note">Environ 70 % du temps va aux cartes, le reste à la lecture. Durée moyenne mesurée d'un passage de carte : ${Math.round(sec)} s.</span></div>
-  <div class="field"><label for="ret">Taux de rétention visé</label>
-    <select id="ret">${[0.85,0.88,0.9,0.92,0.95].map(r=>`<option value="${r}" ${state.settings.retention===r?"selected":""}>${Math.round(r*100)} %${r===0.9?" (recommandé)":""}</option>`).join("")}</select>
+  <div class="field"><label for="ret">Ziel-Behaltensquote</label>
+    <select id="ret">${[0.85,0.88,0.9,0.92,0.95].map(r=>`<option value="${r}" ${state.settings.retention===r?"selected":""}>${Math.round(r*100)} %${r===0.9?" (empfohlen)":""}</option>`).join("")}</select>
     <span class="note">Plus haut = tu oublies moins, mais tu révises nettement plus. 90 % est le meilleur rapport effort / mémorisation.</span></div>
-    </div><div class="row"><button class="btn ghost small" id="exp">Exporter une sauvegarde</button><button class="btn ghost small" id="impb">Importer une sauvegarde</button><input type="file" id="imp" accept="application/json,.json" hidden></div>
-    <p class="note" style="margin-top:8px">L'import fusionne : il n'efface rien, il garde pour chaque carte la version la plus récente.</p></section>`;
-  view.querySelectorAll("[data-en]").forEach(i=>i.onchange=()=>{state.settings.enabled[i.dataset.en]=i.checked;saved(`${META[i.dataset.en].label} : ${i.checked?"actif":"en pause"}`);});
-  view.querySelectorAll("[data-prod]").forEach(i=>i.onchange=()=>{state.settings.prod[i.dataset.prod]=i.checked;rebuildIndex();saved(i.checked?"Cartes dans l'autre sens ajoutées (une fois la première acquise)":"Cartes dans l'autre sens retirées");});
-  view.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{const [id,d]=b.dataset.dir.split(":");state.settings.dir={...(state.settings.dir||{}),[id]:d};saved(`${META[id].label} : ${d==="fr"?"français d'abord, réponse en allemand":"allemand d'abord, réponse en français"}`);renderDecks();});
+    </div><div class="row"><button class="btn ghost small" id="exp">Sicherung exportieren</button><button class="btn ghost small" id="impb">Sicherung importieren</button><input type="file" id="imp" accept="application/json,.json" hidden></div>
+    <p class="note" style="margin-top:8px">Der Import führt zusammen: Er löscht nichts und behält für jede Karte die neueste Fassung.</p></section>`;
+  view.querySelectorAll("[data-en]").forEach(i=>i.onchange=()=>{state.settings.enabled[i.dataset.en]=i.checked;saved(`${META[i.dataset.en].label} : ${i.checked?"aktiv":"pausiert"}`);});
+  view.querySelectorAll("[data-prod]").forEach(i=>i.onchange=()=>{state.settings.prod[i.dataset.prod]=i.checked;rebuildIndex();saved(i.checked?"Karten in Gegenrichtung hinzugefügt (sobald die erste sitzt)":"Karten in Gegenrichtung entfernt");});
+  view.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{const [id,d]=b.dataset.dir.split(":");state.settings.dir={...(state.settings.dir||{}),[id]:d};saved(`${META[id].label} : ${d==="fr"?"Französisch zuerst, Antwort auf Deutsch":"Deutsch zuerst, Antwort auf Französisch"}`);renderDecks();});
   $("#goal").onchange=e=>{const n=+e.target.value;state.settings.daily=n;state.settings.budget=false;try{localStorage.removeItem(LS_PLAN);}catch(x){}saved(`${n} cartes par jour, tous decks mélangés`);renderDecks();};
   view.querySelectorAll("[data-np]").forEach(i=>i.onchange=()=>{const v=Math.max(0,Math.min(100,Math.round(+i.value)||0));i.value=v;state.settings.newPerDay[i.dataset.np]=v;saved(`${META[i.dataset.np].label} : ${v} nouvelles par jour`);});
   view.querySelectorAll("[data-browse]").forEach(b=>b.onclick=()=>{browseDeck=browseDeck===b.dataset.browse?null:b.dataset.browse;browseQ="";browseLimit=200;editing=null;renderDecks();if(browseDeck)$("#browse")?.scrollIntoView({behavior:"smooth",block:"start"});});
   const replan=()=>{try{localStorage.removeItem(LS_PLAN);}catch(e){}};
   $("#mins").onchange=e=>{state.settings.minutes=+e.target.value;replan();saved(`${state.settings.minutes} minutes par jour`);renderDecks();};
-  $("#budget").onchange=e=>{state.settings.budget=e.target.checked;replan();saved(e.target.checked?"Mots nouveaux réglés sur ton temps":"Mots nouveaux fixés par deck");renderDecks();};
+  $("#budget").onchange=e=>{state.settings.budget=e.target.checked;replan();saved(e.target.checked?"Neue Wörter nach deiner Zeit":"Neue Wörter pro Deck festgelegt");renderDecks();};
   view.querySelectorAll("[data-gd]").forEach(b=>b.onclick=()=>{genDeck=b.dataset.gd;genTheme=null;renderDecks();});
   view.querySelectorAll("[data-gt]").forEach(b=>b.onclick=()=>{genTheme=b.dataset.gt;renderDecks();});
   $("#gengo")?.addEventListener("click",async()=>{const d=genDeck,t=gth;busy="gen";renderDecks();let msg;
-    try{const n=await generateWords(d,t);msg=n?`${plural(n,"mot ajouté","mots ajoutés")} à ${META[d].label}`:"Aucun mot nouveau — essaie un autre thème";genTheme=null;}catch(e){msg=aiError(e);}
+    try{const n=await generateWords(d,t);msg=n?`${plural(n,"Wort hinzugefügt","Wörter hinzugefügt")} à ${META[d].label}`:"Aucun mot nouveau — essaie un autre thème";genTheme=null;}catch(e){msg=aiError(e);}
     busy="";toast(msg);if(current==="decks"&&!session&&idle())renderDecks();});
   $("#ret").onchange=e=>{state.settings.retention=+e.target.value;saved(`Rétention visée : ${Math.round(state.settings.retention*100)} %`);};
   $("#exp").onclick=exportBackup;
@@ -1522,9 +1536,9 @@ function renderDecks(){
   bindSearch("#bq",v=>{browseQ=v;browseLimit=200;},renderDecks);
   view.querySelectorAll("[data-editk]").forEach(b=>b.onclick=()=>{editing=b.dataset.editk;armed=null;renderDecks();view.querySelector("[data-edit] input")?.focus();});
   view.querySelectorAll("[data-cancel]").forEach(b=>b.onclick=()=>{editing=null;renderDecks();});
-  view.querySelectorAll("[data-edit]").forEach(f=>f.onsubmit=ev=>{ev.preventDefault();const d=f.d.value.trim(),fr=f.f.value.trim();if(!d||!fr)return;updateCustom(f.dataset.edit,{d,f:fr,e:f.e.value.trim()});editing=null;toast("Carte modifiée");renderDecks();});
-  view.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const k=b.dataset.del;if(armed!==k){armed=k;renderDecks();clearTimeout(renderDecks.t);renderDecks.t=setTimeout(()=>{if(armed===k){armed=null;if(current==="decks"&&!session)renderDecks();}},4000);return;}armed=null;const c=BYKEY[k];deleteCustom(k);toast(`« ${c?c.d:"Carte"} » supprimée`);renderDecks();});
-  view.querySelectorAll("[data-relearn]").forEach(b=>b.onclick=()=>{const k=b.dataset.relearn;delete state.cards[k];markDirty(deckOfKey(k));toast("Remise dans les nouvelles cartes");renderDecks();});
+  view.querySelectorAll("[data-edit]").forEach(f=>f.onsubmit=ev=>{ev.preventDefault();const d=f.d.value.trim(),fr=f.f.value.trim();if(!d||!fr)return;updateCustom(f.dataset.edit,{d,f:fr,e:f.e.value.trim()});editing=null;toast("Karte geändert");renderDecks();});
+  view.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const k=b.dataset.del;if(armed!==k){armed=k;renderDecks();clearTimeout(renderDecks.t);renderDecks.t=setTimeout(()=>{if(armed===k){armed=null;if(current==="decks"&&!session)renderDecks();}},4000);return;}armed=null;const c=BYKEY[k];deleteCustom(k);toast(`„${c?c.d:"Karte"}“ gelöscht`);renderDecks();});
+  view.querySelectorAll("[data-relearn]").forEach(b=>b.onclick=()=>{const k=b.dataset.relearn;delete state.cards[k];markDirty(deckOfKey(k));toast("Zurück zu den neuen Karten");renderDecks();});
 }
 function updateCustom(id,patch){const c=state.custom.find(x=>x.id===id);if(!c)return false;Object.assign(c,patch,{u:Date.now()});rebuildIndex();markDirty("meta");return true;}
 const isGen=id=>/^[a-z]+-g[0-9a-z]+$/.test(id);
@@ -1539,9 +1553,9 @@ async function exportBackup(){
   const bodies={}; for(const t of state.texts){const b=txGet(t.id); if(b) bodies[t.id]=b;}
   const data=JSON.stringify({app:"wortwerk",v:3,at:new Date().toISOString(),settings:state.settings,cards:state.cards,log:state.log,custom:state.custom,deleted:state.deleted,gen:state.gen,texts:state.texts,prio:state.prio,bodies});
   const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
-  if(dl){try{await dl.save({filename:`wortwerk-${dayKey()}.json`,data});toast("Sauvegarde prête");return;}catch(e){toast("Téléchargement annulé");return;}}
-  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=`wortwerk-${dayKey()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Sauvegarde téléchargée");}
-  catch(e){try{await navigator.clipboard.writeText(data);toast("Sauvegarde copiée dans le presse-papiers");}catch(e2){toast("Export impossible ici");}}
+  if(dl){try{await dl.save({filename:`wortwerk-${dayKey()}.json`,data});toast("Sicherung bereit");return;}catch(e){toast("Download abgebrochen");return;}}
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=`wortwerk-${dayKey()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Sicherung heruntergeladen");}
+  catch(e){try{await navigator.clipboard.writeText(data);toast("Sicherung in die Zwischenablage kopiert");}catch(e2){toast("Export hier nicht möglich");}}
 }
 // Ne garde d'une sauvegarde que des champs bien formés : un fichier abîmé ne doit pas casser l'état.
 function sanitizeBackup(d){
@@ -1572,10 +1586,10 @@ function importBackup(e){
   const inp=e.target, f=inp.files[0]; if(!f)return;
   const rd=new FileReader();
   rd.onload=()=>{inp.value="";let d;try{d=sanitizeBackup(JSON.parse(rd.result));}catch(err){d=null;}
-    if(!d){toast("Ce fichier n'est pas une sauvegarde Wortwerk");return;}
+    if(!d){toast("Diese Datei ist keine Wortwerk-Sicherung");return;}
     const fresh=[];for(const [id,b] of Object.entries(d.bodies)) if(!txGet(id)){txPut(id,b);fresh.push("tx-"+id);}
-    mergeInto(d);rebuildIndex();markDirty(...SYNC_NAMES,...fresh);toast(`Sauvegarde fusionnée : ${plural(Object.keys(d.cards).length,"carte")}, ${plural(d.custom.length,"mot perso","mots perso")}`);render();};
-  rd.onerror=()=>{inp.value="";toast("Lecture du fichier impossible");};
+    mergeInto(d);rebuildIndex();markDirty(...SYNC_NAMES,...fresh);toast(`Sicherung zusammengeführt: ${plural(Object.keys(d.cards).length,"Karte","Karten")}, ${plural(d.custom.length,"eigenes Wort","eigene Wörter")}`);render();};
+  rd.onerror=()=>{inp.value="";toast("Datei nicht lesbar");};
   rd.readAsText(f);
 }
 
@@ -1588,40 +1602,40 @@ function addCustom(d,f,e,src){const c={id:newId("perso-"),d,f,e,u:Date.now()};if
 let dupOk=null;
 function renderNeu(){
   const recent=state.custom.slice(-8).reverse();
-  view.innerHTML=`<section class="panel"><h2>Ajouter un mot</h2><p class="note" style="margin-bottom:14px">Un mot entendu, vu en cours ou dans un mail. Il rejoint « Mes mots ». Pour un mot croisé dans un livre ou un journal, passe par l'onglet Lire : il garde sa phrase et sa source.</p>
-  <form id="addf"><div class="field"><label for="ad">Allemand</label><input id="ad" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. die Gewinnwarnung"></div>
-  <div class="field"><label for="af">Français</label><input id="af" required autocomplete="off" placeholder="l'avertissement sur résultats"></div>
-  <div class="field"><label for="ae">Phrase d'exemple <span class="muted">(facultatif)</span></label><textarea id="ae" rows="2" placeholder="Der Konzern veröffentlichte eine Gewinnwarnung."></textarea></div>
+  view.innerHTML=`<section class="panel"><h2>Ein Wort hinzufügen</h2><p class="note" style="margin-bottom:14px">Ein Wort aus einem Gespräch, Kurs oder Mail. Es kommt zu „Meine Wörter“. Für ein Wort aus einem Buch oder einer Zeitung nimm den Tab Lesen: Dort bleiben Satz und Quelle erhalten.</p>
+  <form id="addf"><div class="field"><label for="ad">Deutsch</label><input id="ad" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. die Gewinnwarnung"></div>
+  <div class="field"><label for="af">Französisch</label><input id="af" required autocomplete="off" placeholder="l'avertissement sur résultats (frz.)"></div>
+  <div class="field"><label for="ae">Beispielsatz <span class="muted">(optional)</span></label><textarea id="ae" rows="2" placeholder="Der Konzern veröffentlichte eine Gewinnwarnung."></textarea></div>
   <div id="dupmsg"></div>
-  <div class="row"><button class="btn" type="submit" id="addb">Ajouter</button><button class="btn ghost" type="button" id="ai" hidden>Traduire avec Claude</button></div></form></section>
-  <h3>Ajout en série</h3>
-  <section class="panel"><div class="field"><label for="bulk">Une ligne par mot : allemand | français | exemple</label><textarea id="bulk" rows="5" placeholder="der Umbruch | le bouleversement | Die Branche steckt im Umbruch."></textarea><span class="note">Séparateur <code>|</code>, tabulation (copier-coller d'un tableur) ou <code>;</code>. Les doublons et les lignes sans traduction sont ignorés.</span></div>
-  <button class="btn ghost" id="bulkgo">Ajouter ces mots</button><p class="note" id="bulkres" role="status" style="margin-top:10px"></p></section>
-  ${recent.length?`<h3>Derniers ajouts <button class="linkbtn aside" id="manage">Gérer tes mots perso (${state.custom.length}) →</button></h3><section class="gloss">${recent.map(c=>`<div><span class="de" lang="de">${esc(c.d)}</span><span>${esc(c.f)}</span></div>`).join("")}</section>`:""}
-  <h3>Un nouveau livre</h3><p class="note">Quand tu attaques un autre roman, envoie l'EPUB à Claude dans le projet : il en tire le vocabulaire par chapitre avec des traductions en contexte, comme pour Zweig.</p>`;
+  <div class="row"><button class="btn" type="submit" id="addb">Hinzufügen</button><button class="btn ghost" type="button" id="ai" hidden>Mit Claude übersetzen</button></div></form></section>
+  <h3>Mehrere auf einmal</h3>
+  <section class="panel"><div class="field"><label for="bulk">Eine Zeile pro Wort: Deutsch | Französisch | Beispiel</label><textarea id="bulk" rows="5" placeholder="der Umbruch | le bouleversement | Die Branche steckt im Umbruch."></textarea><span class="note">Trennzeichen <code>|</code>, Tabulator (aus einer Tabelle kopiert) oder <code>;</code>. Doppelte Einträge und Zeilen ohne Übersetzung werden übersprungen.</span></div>
+  <button class="btn ghost" id="bulkgo">Diese Wörter hinzufügen</button><p class="note" id="bulkres" role="status" style="margin-top:10px"></p></section>
+  ${recent.length?`<h3>Zuletzt hinzugefügt <button class="linkbtn aside" id="manage">Eigene Wörter verwalten (${state.custom.length}) →</button></h3><section class="gloss">${recent.map(c=>`<div><span class="de" lang="de">${esc(c.d)}</span><span>${esc(c.f)}</span></div>`).join("")}</section>`:""}
+  `;
   const ad=$("#ad");
-  ad.oninput=()=>{dupOk=null;$("#dupmsg").innerHTML="";$("#addb").textContent="Ajouter";};
+  ad.oninput=()=>{dupOk=null;$("#dupmsg").innerHTML="";$("#addb").textContent="Hinzufügen";};
   $("#addf").onsubmit=ev=>{ev.preventDefault();
     const d=ad.value.trim(),f=$("#af").value.trim(),e=$("#ae").value.trim(); if(!d||!f)return;
     const dup=findDuplicate(d);
-    if(dup&&dupOk!==d){dupOk=d;$("#dupmsg").innerHTML=`<div class="notice"><span>« ${esc(dup.d)} » existe déjà dans ${META[dup.deck].label} : ${esc(dup.f)}</span></div>`;$("#addb").textContent="Ajouter quand même";return;}
-    addCustom(d,f,e);dupOk=null;rebuildIndex();markDirty("meta");toast(`« ${d} » ajouté à tes mots`);renderNeu();$("#ad").focus();};
+    if(dup&&dupOk!==d){dupOk=d;$("#dupmsg").innerHTML=`<div class="notice"><span>„${esc(dup.d)}“ gibt es schon in ${META[dup.deck].label}: ${esc(dup.f)}</span></div>`;$("#addb").textContent="Trotzdem hinzufügen";return;}
+    addCustom(d,f,e);dupOk=null;rebuildIndex();markDirty("meta");toast(`„${d}“ zu deinen Wörtern hinzugefügt`);renderNeu();$("#ad").focus();};
   $("#bulkgo").onclick=()=>{
     let n=0;const dups=[],noFr=[];
     $("#bulk").value.split("\n").map(l=>l.trim()).filter(Boolean).forEach(l=>{const {d,f,e}=parseLine(l);if(!d)return;if(!f){noFr.push(d);return;}const dup=findDuplicate(d);if(dup){dups.push(d);return;}addCustom(d,f,e);rebuildIndex();n++;});
-    if(n){markDirty("meta");toast(`${plural(n,"mot ajouté","mots ajoutés")}`);}
-    const msg=[n?`${plural(n,"mot ajouté","mots ajoutés")}.`:"Aucun mot ajouté.",dups.length?`Doublons ignorés : ${dups.join(", ")}.`:"",noFr.length?`Sans traduction : ${noFr.join(", ")}.`:""].filter(Boolean).join(" ");
+    if(n){markDirty("meta");toast(`${plural(n,"Wort hinzugefügt","Wörter hinzugefügt")}`);}
+    const msg=[n?`${plural(n,"Wort hinzugefügt","Wörter hinzugefügt")}.`:"Kein Wort hinzugefügt.",dups.length?`Doppelt, übersprungen: ${dups.join(", ")}.`:"",noFr.length?`Ohne Übersetzung: ${noFr.join(", ")}.`:""].filter(Boolean).join(" ");
     if(n){renderNeu();}
     $("#bulkres").textContent=msg;
   };
   $("#manage")?.addEventListener("click",()=>{browseDeck="perso";browseQ="";browseLimit=200;setTab("decks");$("#browse")?.scrollIntoView({block:"start"});});
   // traduction optionnelle via Claude (si disponible pour ce lecteur)
   (async()=>{const sample=AI||(USE_CLAUDE&&await cap("sample"));const b=$("#ai");if(!sample||!b||!b.isConnected)return;b.hidden=false;
-    b.onclick=async()=>{const w=$("#ad").value.trim();if(!w){toast("Écris d'abord le mot allemand");$("#ad").focus();return;}b.disabled=true;b.textContent="Traduction…";
+    b.onclick=async()=>{const w=$("#ad").value.trim();if(!w){toast("Schreib zuerst das deutsche Wort");$("#ad").focus();return;}b.disabled=true;b.textContent="Übersetze…";
       try{const r=await sample.json(`Tu aides un étudiant francophone de niveau C1 en allemand. Pour l'entrée « ${w} », renvoie un JSON {"d":"forme de dictionnaire avec article et pluriel pour un nom, ou rection pour un verbe","f":"traduction française concise, 1 à 3 sens","e":"une phrase d'exemple allemande naturelle"}. Uniquement le JSON.`,{modelTier:"quick"});
         if(r&&r.d){$("#ad").value=r.d;$("#af").value=r.f||"";if(!$("#ae").value)$("#ae").value=r.e||"";$("#ad").dispatchEvent(new Event("input"));}}
       catch(e){toast(aiError(e));}
-      b.disabled=false;b.textContent="Traduire avec Claude";};})();
+      b.disabled=false;b.textContent="Mit Claude übersetzen";};})();
 }
 
 /* ---------- Démarrage ---------- */
@@ -1629,7 +1643,7 @@ mergeInto(lsLoad()); runMigrations(false); rebuildIndex(); // redaté seulement 
 // Première ouverture du jour : la page Actu ; ensuite, le dernier onglet utilisé.
 try{const t=localStorage.getItem("wortwerk.tab"),seen=(JSON.parse(localStorage.getItem(NEWS_LS)||"{}").day===dayKey());current=seen||window.__noNewsLanding?(t&&TABS.includes(t)?t:"heute"):"news";}catch(e){current="heute";}
 syncTabs();
-setSync("local","Sur cet appareil");
+setSync("local","Auf diesem Gerät");
 render(); connect(); initCaps();
 $("#backdrop").onclick=()=>closeSheet();
 window.addEventListener("pagehide",flush);

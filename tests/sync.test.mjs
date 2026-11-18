@@ -14,7 +14,7 @@ export async function ecritures_en_echec_sont_retentees({ browser, pageUrl }) {
   await page.waitForTimeout(1500);
   const stored = await page.evaluate(`Object.keys(window.__store)`);
   await ctx.close();
-  assert.match(syncTxt, /connexion|hors ligne/i);
+  assert.match(syncTxt, /Verbindung|offline/i);
   assert.ok(stored.some(k => k.endsWith("p-meta")), "meta écrit après retour du réseau : " + stored);
 }
 

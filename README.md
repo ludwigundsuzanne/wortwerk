@@ -62,3 +62,10 @@ Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modif
 - Révision écrite : sans faute → intervalle FSRS ; une faute (`mid` ou `ko`) → demain, puis l'intervalle regrandit. Intervalle plafonné à 45 jours (`MAX_IVL`).
 - Tri d'un chapitre de Zweig (`openTriage`) : je touche les mots connus (retirés, `tri:1`) ; les mots transparents (`guessable`) sont retirés d'office, récupérables.
 - Onglet « Actu » en premier, ouvert d'office à la première visite du jour : tagesschau in 100 Sekunden + rubriques politique intérieure du Spiegel, de la Zeit et de la FAZ.
+
+## v7 (18/11/2026)
+
+- Carte retournée : Nochmal → demain, Gewusst → dans 3 jours, Leicht → dans 5 jours (puis étape « écrire »). Avant, tout revenait 1 min après.
+- Toute l'interface est en allemand.
+- Nachrichten : en-tête dégradé façon une de journal et encart aux couleurs de tagesschau (« in 100 Sekunden »). Pas de photo du jour ni de lecteur vidéo intégré : la page ne peut charger aucun contenu externe sans coût (fetch, CSP).
+- Zweig, chapitres 4 à 10 du livre : environ 90 à 115 mots difficiles chacun, saisis dans `tools/zweig_extra.txt` (chapitre Gutenberg|allemand|français|phrase du livre) et fusionnés par `python3 -I tools/add_zweig_extra.py` (idempotent, ids stables). Attention : relancer `build_book_deck.py` réécrit `data/zweig.json` ; relancer ensuite `add_zweig_extra.py`.

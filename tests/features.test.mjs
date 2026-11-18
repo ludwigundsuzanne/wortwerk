@@ -8,7 +8,7 @@ export async function ajout_simple_et_doublon({ browser, pageUrl }) {
   await page.click('[data-v="neu"]');
   await page.fill("#ad", "der Umsatz"); await page.fill("#af", "le CA"); await page.click("#addb");
   const warn = await page.locator("#dupmsg").innerText();
-  assert.match(warn, /existe déjà dans Wirtschaft/);
+  assert.match(warn, /gibt es schon in Wirtschaft/);
   assert.equal(await page.evaluate(`state.custom.length`), 0, "pas d'ajout au premier clic sur un doublon");
   await page.click("#addb"); // « Ajouter quand même »
   assert.equal(await page.evaluate(`state.custom.length`), 1);
@@ -29,7 +29,7 @@ export async function ajout_en_serie_rapporte_les_rejets({ browser, pageUrl }) {
   assert.equal(custom.length, 2);
   assert.deepEqual(custom[0], ["die Abmahnung", "l'avertissement", "Er bekam eine Abmahnung; danach war er vorsichtig."]);
   assert.deepEqual(custom[1], ["der Zwischenruf", "l'interjection", ""]);
-  assert.match(res, /2 mots ajoutés/); assert.match(res, /Doublons ignorés : der Umsatz/); assert.match(res, /Sans traduction : der Zwischenstand/);
+  assert.match(res, /2 Wörter hinzugefügt/); assert.match(res, /Doppelt, übersprungen: der Umsatz/); assert.match(res, /Ohne Übersetzung: der Zwischenstand/);
 }
 
 export async function modifier_et_supprimer_une_carte_perso({ browser, pageUrl }) {
@@ -70,7 +70,7 @@ export async function import_rejette_les_fichiers_invalides_et_fusionne({ browse
     custom: [{ id: "perso-z", d: "die Probe", f: "l'essai", e: "" }, { id: 5 }], log: { "2026-11-01": { r: 3, n: 2 }, "nope": 1 }, settings: { retention: 0.42, chapter: 4, updated: 9e15 } }));
   await page.setInputFiles("#imp", bad);
   await page.waitForTimeout(200);
-  assert.match(await page.locator("#toast").innerText(), /pas une sauvegarde/);
+  assert.match(await page.locator("#toast").innerText(), /keine Wortwerk-Sicherung/);
   await page.setInputFiles("#imp", good);
   await page.waitForTimeout(200);
   const r = await page.evaluate(`({keys:Object.keys(state.cards).sort(), custom:state.custom.map(c=>c.id), ret:state.settings.retention, ch:state.settings.chapter, log:Object.keys(state.log)})`);
@@ -90,7 +90,7 @@ export async function compatible_avec_les_donnees_existantes({ browser, pageUrl 
     "data/users/u1/p-zweig": JSON.stringify({ cards: { "zweig-0001": { st: 2, d: 5, s: 12, reps: 4, lapses: 0, last: 1, due: 2, firstDay: "2026-10-01" } } }),
   };
   const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ store }) });
-  await page.waitForFunction(`document.getElementById("sync").textContent==="Synchronisé"`, null, { timeout: 5000 });
+  await page.waitForFunction(`document.getElementById("sync").textContent==="Synchronisiert"`, null, { timeout: 5000 });
   const r = await page.evaluate(`({ret:state.settings.retention,ch:state.settings.chapter,np:state.settings.newPerDay.zweig,journal:state.settings.enabled.journal,custom:state.custom.map(c=>c.d),z:state.cards["zweig-0001"].s,log:state.log["2026-11-01"]})`);
   for (const v of ["heute", "lesen", "decks", "neu"]) await page.click(`[data-v="${v}"]`);
   await ctx.close();

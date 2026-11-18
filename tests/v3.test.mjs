@@ -20,7 +20,7 @@ export async function budget_regle_les_mots_nouveaux_sur_le_temps({ browser, pag
   const c = await C.page.evaluate(totals);
   const txt = await C.page.locator(".hero").innerText(); await C.ctx.close();
   assert.equal(c.nw, 0, "révisions au-delà du temps du jour : aucun mot nouveau");
-  assert.match(txt, /pas de mot nouveau aujourd'hui/i);
+  assert.match(txt, /keine neuen Wörter/i);
   const D = await open(browser, pageUrl, { local: { cards: due(60), settings: { budget: false, updated: 1 } } });
   const d = await D.page.evaluate(totals); await D.ctx.close();
   assert.equal(d.nw, 0, "v5 : 60 révisions dépassent déjà l'objectif de 50 cartes, pas de mot nouveau");
@@ -52,7 +52,7 @@ export async function mot_croise_deja_dans_un_deck_passe_en_priorite({ browser, 
   await page.click('[data-v="lesen"]');
   await page.fill("#qw", "Ungeduld"); await page.click("#qf button[type=submit]");
   const sheet = await page.locator("#sheet").innerText();
-  assert.match(sheet, /die Ungeduld/); assert.match(sheet, /l'impatience/); assert.match(sheet, /pas encore appris/);
+  assert.match(sheet, /die Ungeduld/); assert.match(sheet, /l'impatience/); assert.match(sheet, /noch nicht gelernt/);
   await page.click("#shprio");
   const r = await page.evaluate(`(()=>{const k=CARDS.find(c=>c.d==="die Ungeduld").key;const q=buildQueue();return {prio:!!state.prio[k],first:q.main[0]===k,c:(state.log[dayKey()]||{}).c,hidden:document.getElementById("sheet").hidden};})()`);
   // Une forme fléchie retrouve aussi sa carte.
@@ -157,7 +157,7 @@ export async function claude_propose_les_mots_utiles_d_un_texte({ browser, pageU
   await page.waitForSelector("[data-pick]");
   const rows = await page.locator(".gloss .withacts").allInnerTexts();
   assert.equal(rows.length, 3, "entrée mal formée écartée");
-  assert.match(rows[1], /déjà dans Presse/);
+  assert.match(rows[1], /schon in Presse/);
   await page.check('[data-pick="0"]'); await page.click("#addpick");
   const r = await page.evaluate(`state.custom.map(c=>[c.d,c.e,c.src.title])`);
   await ctx.close();
@@ -218,9 +218,9 @@ export async function erreur_de_claude_ne_casse_rien({ browser, pageUrl }) {
   const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }) });
   await page.click('[data-v="decks"]'); await page.waitForSelector("#gengo");
   await page.click("#gengo");
-  await page.waitForFunction(`/Trop de demandes/.test(document.getElementById("toast").textContent)`);
+  await page.waitForFunction(`/Zu viele Anfragen/.test(document.getElementById("toast").textContent)`);
   await page.click('[data-v="lesen"]'); await page.fill("#qw", "Zumutung"); await page.click("#qf button[type=submit]");
-  await page.waitForFunction(`/refusé/.test(document.getElementById("sheet").textContent)`);
+  await page.waitForFunction(`/verweigert/.test(document.getElementById("sheet").textContent)`);
   await page.fill("#shfr", "l'affront"); await page.click("#shf button[type=submit]");
   const n = await page.evaluate(`state.custom.length`);
   await ctx.close();
@@ -338,7 +338,7 @@ export async function v4_reviser_un_chapitre_passe({ browser, pageUrl }) {
   await page.click("#chapgo");
   const r = await page.evaluate(`({label:session.label,all:[session.cur,...session.main].every(k=>BYKEY[k].deck==="zweig"&&BYKEY[k].c===3),n:session.total})`);
   await ctx.close();
-  assert.equal(r.label, "Zweig, chapitre 2", "chapitre Gutenberg 3 = chapitre 2 du livre"); assert.ok(r.all); assert.ok(r.n > 5);
+  assert.equal(r.label, "Zweig, Kapitel 2", "chapitre Gutenberg 3 = chapitre 2 du livre"); assert.ok(r.all); assert.ok(r.n > 5);
 }
 
 export async function v4_fiche_fresh2desk_dans_les_decks({ browser, pageUrl }) {
@@ -363,7 +363,7 @@ export async function v5_niveaux_qcm_puis_ecriture({ browser, pageUrl }) {
   const d = await page.evaluate(`BYKEY[session.cur].d`);
   assert.equal(d, "die Bilanz, -en");
   await page.fill("#wi", "Bilanz"); await page.press("#wi", "Enter");
-  assert.match(await page.locator(".verdict").innerText(), /Juste/);
+  assert.match(await page.locator(".verdict").innerText(), /Richtig/);
   assert.match(await page.locator(".verdict").innerText(), /die/, "rappel de l'article");
   await page.click("#next");
   assert.ok(await page.evaluate(`state.cards["wirtschaft-0002"].due>Date.now()+5*864e5`), "réponse juste = intervalle long");
@@ -423,7 +423,7 @@ export async function v6_reglages_migres_l_emportent_sur_la_copie_synchronisee({
   // Copie serveur v5 avec seul Zweig actif (cas réel) : la v6 réactive tous les decks et le serveur reçoit les nouveaux réglages.
   const store = { "data/users/u1/p-meta": JSON.stringify({ settings: { chapter: 2, budget: true, daily: 50, enabled: { zweig: true, alltag: false, journal: false, landwirtschaft: false, literatur: false, wirtschaft: false, perso: false }, newPerDay: { zweig: 10 }, v3: 1, v4: 1, v5: 1, updated: 1794933260938 } }) };
   const { page, ctx } = await open(browser, pageUrl, { claude: mockClaude({ store }) });
-  await page.waitForFunction(`document.getElementById("sync").textContent==="Synchronisé"`, null, { timeout: 5000 });
+  await page.waitForFunction(`document.getElementById("sync").textContent==="Synchronisiert"`, null, { timeout: 5000 });
   await page.waitForTimeout(300);
   const meta = JSON.parse(await page.evaluate(`window.__store["data/users/u1/p-meta"]`));
   await ctx.close();
@@ -444,4 +444,18 @@ export async function v6_page_actu_avec_trois_articles_du_jour({ browser, pageUr
   assert.ok(links.some(u => u.includes("spiegel.de")) && links.some(u => u.includes("zeit.de")) && links.some(u => u.includes("faz.net")));
   assert.ok(seen, "la visite du jour est notée : la page ne s'ouvre d'office qu'une fois par jour");
   assert.equal(cur, "heute"); assert.deepEqual(errors, []);
+}
+
+export async function v7_carte_retournee_revient_dans_1_3_ou_5_jours({ browser, pageUrl }) {
+  const { page, ctx, errors } = await open(browser, pageUrl);
+  const r = await page.evaluate(`(()=>{const c=CARDS.find(x=>x.deck==="wirtschaft"&&!x.prod), now=Date.now();
+    const flip=schedule(undefined,3,now,c);                       // choisi juste → carte à retourner
+    const d=g=>{const s=schedule(flip,g,now,c); return [Math.round((s.due-tomorrow())/DAY)+1, stageOf(c,s)];};
+    return {stage:stageOf(c,flip), ko:d(1), ok:d(3), easy:d(4), label:fmtIvl(schedule(flip,3,now,c).due-now)};})()`);
+  assert.equal(r.stage, 2);
+  assert.deepEqual(r.ko, [1, 2], "Nochmal : demain, toujours à retourner");
+  assert.deepEqual(r.ok, [3, 3], "Gewusst : dans 3 jours, puis à écrire");
+  assert.deepEqual(r.easy, [5, 3], "Leicht : dans 5 jours, puis à écrire");
+  assert.equal(r.label, "3 Tage");
+  assert.deepEqual(errors, []); await ctx.close();
 }

@@ -85,5 +85,5 @@ export async function compte_a_rebours_en_retard({ browser, pageUrl }) {
   const txt = await page.locator(".gloss").first().innerText();
   await ctx.close();
   assert.ok(!/dans 1 min/.test(txt), "une carte en retard n'est pas « dans 1 min »");
-  assert.match(txt, /à revoir/);
+  assert.match(txt, /fällig/);
 }

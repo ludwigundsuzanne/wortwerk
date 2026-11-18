@@ -1,0 +1,795 @@
+# Chapitres 4 à 10 du livre (Gutenberg 5 à 11) : chapitre Gutenberg|forme|français|phrase du livre
+5|der Fensterladen, ¨-|le volet|die Fensterläden sind alle geschlossen, um den braven Schlaf der Bürger zu hüten
+5|hüten|garder, veiller sur|um den braven Schlaf der Bürger zu hüten
+5|das Exerzierfeld, -er|le terrain de manœuvre|reitet, wie jeden Morgen, unsere Eskadron auf das Exerzierfeld.
+5|das Pflaster|le pavé, la chaussée pavée|In hottelndem Schritt geht es zuerst quer über das unbequeme Pflaster
+5|schlaftrunken|ivre de sommeil, mal réveillé|noch ziemlich schlaftrunken, steif und verdrossen
+5|verdrossen|maussade, de mauvaise humeur|noch ziemlich schlaftrunken, steif und verdrossen, schwanken meine Ulanen in ihren Sätteln.
+5|der Sattel, ¨-|la selle|schwanken meine Ulanen in ihren Sätteln.
+5|der Trab|le trot|gehen wir über in einen leichten Trab
+5|schnauben|s'ébrouer, souffler (cheval)|schnauben die anstürmenden Pferde los.
+5|der Zügel, -|la rêne, la bride|locker kann man die Zügel lassen
+5|der Gaul, ¨-e|le cheval, la rosse (fam.)|legen die Gäule mit aller Kraft los.
+5|die Hüfte, -n|la hanche|Rieselnd spüre ich von den Hüften her das schwingende, schlingernde Blut
+5|rieseln|ruisseler, couler doucement|Rieselnd spüre ich von den Hüften her das schwingende, schlingernde Blut
+5|die Backe, -n|la joue|indes einem sausend die kalte Luft um Stirn und Backen fährt.
+5|sausen|filer, siffler (vent)|indes einem sausend die kalte Luft um Stirn und Backen fährt.
+5|der Tau|la rosée|den Tau der Nacht schmeckt man noch darin
+5|die Nüster, -n|le naseau|der warme, sinnliche Dampf der atmenden Nüstern.
+5|wohlig|agréablement, avec bien-être|der den stockigen, schlaftrunkenen Leib so wohlig durchschüttelt
+5|die Benommenheit|l'hébétude, l'étourdissement|und die Benommenheit wie dumpfen Nebel wegreißt
+5|dumpf|sourd, morne, obtus|und die Benommenheit wie dumpfen Nebel wegreißt
+5|der Säbel, -|le sabre|das Klickern der Säbel, das stoßende Schnauben der Pferde
+5|der Huf, -e|le sabot|der gleiche schlagende Takt der Hufe.
+5|der Schwung|l'élan|von einem einzigen Schwung getragen.
+5|der Ruß|la suie|ist wie Ruß weggewischt von ihren Augen.
+5|straff|tendu, raide, droit|Straffer richten sie sich auf, da sie sich beobachtet fühlen
+5|beseligt|comblé de bonheur|Alle empfinden sie genau so beseligt wie ich das animalische Glück ihres Jungseins
+5|verdutzt|interloqué, ébahi|Etwas verdutzt schielen sie zu mir herüber
+5|schielen|loucher ; lorgner, jeter un coup d'œil|Etwas verdutzt schielen sie zu mir herüber
+5|preschen|foncer, filer à toute allure|preschen wir in einem einzigen scharfen Galopp über die Wiesen
+5|jählings|soudain, brusquement|als hätte jählings eine fremde Hand meinen Zügel angerissen
+5|kränken|blesser, offenser|Jemand, den du mit deiner Tanzlust gekränkt hast
+5|lahm|paralysé, boiteux|Jemand mit lahmen, gefesselten Beinen
+5|neiden|envier|der dir's neiden könnte, dich so vogelhaft leicht hinsausen zu sehen.
+5|ungehörig|inconvenant, déplacé|ich schäme mich dieses allzu körperlichen Glücks als einer ungehörigen Bevorzugung.
+5|vergebens|en vain|Vergebens warten sie, ich spüre es, ohne sie anzusehen, auf ein Kommando
+5|die Hemmung, -en|l'inhibition, le blocage|im gleichen Augenblick, da diese sonderbare Hemmung mich überfällt
+5|die Kasteiung|la mortification|daß solche Kasteiung dumm und zwecklos ist.
+5|zwecklos|inutile, vain|daß solche Kasteiung dumm und zwecklos ist.
+5|einfältig|naïf, niais|während wir lachen und einfältige Scherze reißen
+5|röcheln|râler (agonisant)|irgendwo einer in seinem Bette röchelt und stirbt
+5|sich ducken|se tapir, se blottir|daß hinter tausend Fenstern sich Elend duckt
+5|der Steinbruch, ¨-e|la carrière (de pierre)|daß es Krankenhäuser, Steinbrüche und Kohlenbergwerke gibt
+5|das Zuchthaus, ¨-er|le bagne, la maison de force|in Fabriken, in Ämtern, in Zuchthäusern
+5|der Frondienst, -e|la corvée|Unzählige in Frondienst gespannt sind zu jeder Stunde
+5|würgen|étrangler ; avoir un haut-le-cœur|es würgte einem den Schlaf ab
+5|ersticken|étouffer|und erstickte einem jedes Lachen im Mund.
+5|bestürzen|consterner, bouleverser|das imaginierte Leiden, das einen bestürzt und zernichtet
+5|leibhaftig|en chair et en os, en personne|was die Seele mit mitfühlenden Augen leibhaftig gesehen
+5|verzerrt|déformé, crispé|das blasse, verzerrte Gesicht zu erblicken vermeint
+5|die Krücke, -n|la béquille|wie sie auf ihren Krücken sich durch den Saal schleppte
+5|das Gelenk, -e|l'articulation|der verborgenen Maschinen an den kranken Gelenken
+5|nachträglich|après coup|daß ich mir jetzt nachträglich sage
+5|das Gewissen|la conscience (morale)|die nahe dem Gewissen liegt
+5|sich aufrütteln|se secouer, se ressaisir|rüttle ich mich auf und sage mir: »Unsinn!«
+5|die Vergiftung, -en|l'empoisonnement, l'intoxication|das erste Symptom jener sonderbaren Vergiftung durch Mitgefühl.
+5|achtlos|insouciant, sans y prêter attention|Bisher hatte ich in meinem engumzirkten Lebenskreis achtlos dahingelebt.
+5|der Vorgesetzte, -n|le supérieur (hiérarchique)|was meinen Kameraden, was meinen Vorgesetzten wichtig oder amüsant erschien
+5|die Unbekümmertheit|l'insouciance|und diese Unbekümmertheit hatte mein Herz gedankenlos gemacht.
+5|zornig|furieux, courroucé|dieser eine zornige Blick
+5|der Abgrund, ¨-e|l'abîme|zum erstenmal sah ich einen Abgrund des Gefühls aufgerissen
+5|verlockend|tentant, séduisant|mir auf unerklärliche Weise verlockend schien.
+5|verwegen|téméraire, audacieux|solch verwegener Neugier nachzugeben.
+5|mahnen|avertir, exhorter|Er mahnte: »Genug!«
+5|raunen|murmurer, chuchoter|»Geh nochmals hin!« raunte eine andere Stimme in mir.
+5|der Schauer, -|le frisson ; l'averse|Fühle noch einmal diesen Schauer über den Rücken hinwehen
+5|einer Sache gewachsen sein|être à la hauteur de qqch|diesem Übermaß nicht gewachsen sein
+5|die Albernheit, -en|la sottise, la niaiserie|noch ärgere Albernheiten begehen als das erste Mal.
+5|eingestehen|avouer, reconnaître|Ich schäme mich nicht, einzugestehen
+5|bereuen|regretter (une faute)|ich hatte es nicht zu bereuen, daß ich sofort zusagte.
+5|subaltern|subalterne|ich subalterner Offizier, um den sich beim Regiment niemand recht kümmerte
+5|die Herzlichkeit|la cordialité|einer besonderen, völlig ungewohnten Herzlichkeit
+5|vorsprechen (bei jdm)|passer voir qqn, se présenter|bei ihm vorzusprechen.
+5|glatzköpfig|chauve|ein glatzköpfiger, munterer Mann
+5|munter|vif, gai, alerte|ein glatzköpfiger, munterer Mann
+5|beipflichten|approuver, se ranger à l'avis de|mit einem »gehorsamst« beipflichten mußte
+5|auftischen|servir (à table) ; débiter (des histoires)|Abermals tischten die beiden Diener Dinge auf
+5|das Hörensagen|le ouï-dire|die ich bisher nur vom Hörensagen kannte
+5|prahlen|se vanter, fanfaronner|vom Prahlen begüterter Kameraden
+5|begütert|aisé, fortuné|vom Prahlen begüterter Kameraden
+5|die Eitelkeit|la vanité|mit geradezu kindischer Eitelkeit
+5|tafeln|festoyer, banqueter|derart schlaraffisch zu tafeln.
+5|käsig|blafard, terreux (teint)|der käsige Freiwillige, der uns immer anprotzt
+5|anprotzen|en mettre plein la vue à qqn|der uns immer anprotzt
+5|üppig|copieux, luxueux, opulent|wie üppig sie in Wien beim Sacher diniert haben!
+5|der Neidhammel, -|l'envieux, le jaloux (fam.)|diese Neidhammel, wie ich da munter sitze
+5|bauchig|ventru, renflé|in großen, bauchigen, eisgekühlten Gläsern
+5|plaudern|bavarder|vorzöge, mit den Damen zu plaudern.
+5|schleunigst|au plus vite|erkläre ich schleunigst
+5|behaglich|confortable, à l'aise|mir wäre es doch nicht ganz behaglich
+5|verärgern|fâcher, contrarier|so kann man ihn vielleicht verärgern
+5|die Brieftasche, -n|le portefeuille|höchstens zwanzig Kronen in der Brieftasche.
+5|verklären|transfigurer, embellir|die gute Laune, die mir alles verklärt
+5|kränklich|maladif|so gelblich, so kränklich aus wie das letztemal
+5|die Braue, -n|le sourcil|das eigenwillige Zucken der Brauen.
+5|das Gebrest, -e|l'infirmité (vieilli)|keine Decke verbirgt ihr Gebrest
+5|einen Verdacht hegen|nourrir un soupçon|Bei Ilona hege ich sogar den leisen Verdacht
+5|der Schwips, -e|le pompon, l'ivresse légère|daß sie sich einen leichten Schwips angetrunken hat
+5|abrücken|s'écarter, prendre ses distances|muß ich wirklich abrücken
+5|die Versuchung, -en|la tentation|um der Versuchung zu widerstehen
+5|widerstehen|résister|um der Versuchung zu widerstehen
+5|die Kehle, -n|la gorge|Mit einem Kognak hinter der Kehle
+5|aufgeräumt|de bonne humeur, enjoué|fällt es auch dem Dümmsten nicht schwer, aufgeräumt zu plaudern.
+5|verflucht|maudit, sacré|außer wenn mich meine verfluchte Schüchternheit hemmt.
+5|einschärfen|inculquer, recommander instamment|und ihm einschärfte, der Brief müsse sofort nach Wien
+5|spornstreichs|sur-le-champ, à toute bride|worauf der dumme Kerl spornstreichs in den Stall rennt
+5|die Kinkerlitzchen (pl.)|les bêtises, les broutilles|die beiden amüsieren sich mit meinen Kinkerlitzchen ganz famos.
+5|verlegen|gêné, embarrassé|Sonst eher ängstlich und verlegen
+5|kuscheln|se blottir|Wie übermütige Kinder kuscheln wir drei uns in der Ecke zusammen.
+5|übermütig|exubérant, espiègle|Wie übermütige Kinder kuscheln wir drei uns in der Ecke zusammen.
+5|vertraulich|confidentiel, familier|nickt er mir vertraulich zu.
+5|verläßlich (verlässlich)|fiable|einem lieben, verläßlichen Kameraden
+5|streifen|effleurer, frôler|wie plötzlich die Hand des alten Mannes mir über den Ärmel streift
+5|liebkosen|caresser, cajoler|so wie man ein Kind liebkost oder eine Frau.
+5|unermeßlich (unermesslich)|immense, incommensurable|Eine unermeßliche Zärtlichkeit
+5|die Zärtlichkeit, -en|la tendresse|Eine unermeßliche Zärtlichkeit
+6|winzig|minuscule|So winzig der Anlaß sich auch, von außen gesehen, darstellen mochte
+6|der Anlaß, ¨-e (Anlass)|l'occasion, le motif|So winzig der Anlaß sich auch, von außen gesehen, darstellen mochte
+6|streicheln|caresser|daß ein alter Mann mir zärtlich den Ärmel gestreichelt hatte
+6|verhalten|retenu, contenu|diese eine verhaltene Geste inbrünstigen Danks
+6|inbrünstig|fervent, ardent|diese eine verhaltene Geste inbrünstigen Danks
+6|keusch|chaste|eine Zärtlichkeit von so keuscher und doch leidenschaftlicher Innigkeit
+6|die Innigkeit|l'intimité, la ferveur (du sentiment)|von so keuscher und doch leidenschaftlicher Innigkeit
+6|die Gewißheit (Gewissheit)|la certitude|Zum erstenmal in meinem Leben war mir jungem Menschen Gewißheit geworden
+6|maßlos|démesuré, sans bornes|und maßlos war mein Staunen
+6|mittelmäßig|médiocre|daß ich kleiner, mittelmäßiger, unsicherer Offizier wirklich Macht haben sollte
+6|berauschend|enivrant|um das Berauschende, das für mich in dieser jähen Entdeckung lag, zu erklären
+6|lasten (auf)|peser (sur)|daß nichts seit meiner Kindheit mir dermaßen auf der Seele gelastet hatte
+6|dermaßen|à tel point|daß nichts seit meiner Kindheit mir dermaßen auf der Seele gelastet hatte
+6|überflüssig|superflu, de trop|ich sei ein völlig überflüssiger Mensch
+6|unauffällig|discret, qui passe inaperçu|zu den mittleren, völlig unauffälligen Schülern gehört
+6|das Genick, -e|la nuque|vom Pferd fallen und mir das Genick brechen
+6|die Näherin, -nen|la couturière|in Wiener Neustadt mit einer kleinen Näherin
+6|das Halsband, ¨-er|le collier|ihr zum Geburtstag ein kleines Halsband aus Korallen geschenkt
+6|abkommandieren|détacher, muter (milit.)|Doch als ich dann abkommandiert wurde
+6|die Aufwallung, -en|l'élan, le bouillonnement (d'émotion)|daß sie in zärtlicher Aufwallung nun dem andern Ferdl sagte statt Toni.
+6|aufschrecken|sursauter ; effrayer|staunend blickte ich mit aufgeschreckter Neugier mich selber an.
+6|verdüstert|assombri|und ein ganzes verdüstertes Haus ward licht durch meine Gegenwart?
+6|enthüllen|dévoiler, révéler|drängt und enthüllt sich unvermutet eine neue, eine zweite
+6|rasend|fou, à toute vitesse ; extrêmement|so rasend leicht, diese fremden Menschen zu Freunden zu gewinnen.
+6|leisten|accomplir, fournir|Was hatte ich denn viel geleistet?
+6|verdösen|passer (son temps) à somnoler|seine ganze freie Zeit tagtäglich im Kaffee zu verdösen
+6|stumpfsinnig|abrutissant, hébété|mit langweiligen Kameraden stumpfsinnig Karten zu spielen
+6|der Leerlauf|le temps mort, la marche à vide|diesen ludrigen Leerlauf!
+6|hastig|précipité, hâtif|während ich immer hastiger hinschreite durch die weiche Nacht
+6|verdummen|abrutir|die niemandem nützen und mich selber verdummen.
+6|der Vorsatz, ¨-e|la résolution, le propos|schon dieser bloße Vorsatz, zu helfen
+6|die Sendung|la mission ; l'émission ; l'envoi|fühlt man Sinn und Sendung der eigenen Existenz.
+6|die Verwöhnung|le fait d'être gâté|eine nicht ungefährliche Verwöhnung dazu.
+6|unverhofft|inespéré, inattendu|unverhofft ein Zuhause zu finden
+6|der Klopfer, -|le heurtoir|schlug meine Hand noch nicht recht auf den Klopfer
+6|das Guckloch, ¨-er|le judas|als hätte er durch ein magisches Guckloch mein Kommen beobachtet.
+6|jdm Vorschub leisten|favoriser, faciliter qqch à qqn|jeder meiner kleinen Schwächen und Vorlieben war vertraulicher Vorschub geleistet.
+6|vorsorglich|par précaution, prévoyant|neu und doch schon vorsorglich aufgeschnitten auf dem kleinen Taburett
+6|unumstößlich|irrévocable, indiscutable|galt unumstößlich als »mein« Platz
+6|die Nichtigkeit, -en|la futilité, la bagatelle|Kleinigkeiten, Nichtigkeiten dies alles
+6|wohltuend|bienfaisant, agréable|die einen fremden Raum wohltuend mit Heimischkeit durchwärmen
+6|unmerklich|imperceptiblement|und den Sinn unmerklich erheitern und erleichtern.
+6|erheitern|égayer|und den Sinn unmerklich erheitern und erleichtern.
+6|zutage treten|apparaître, se manifester|erst in seiner Unbefangenheit zutage tritt.
+6|die Unbefangenheit|le naturel, l'aisance, l'ingénuité|erst in seiner Unbefangenheit zutage tritt.
+6|unausgesetzt|sans interruption|lebte ich unausgesetzt in männlicher, in männischer Umgebung.
+6|der Dunst, ¨-e|la vapeur, l'atmosphère lourde|atmete ich im Luftraum nur Dunst des Männlichen um mich
+6|die Gebärde, -n|le geste|schon gewöhnt an ihre energischen Gebärden
+6|prickelnd|pétillant, excitant|nicht genug spannende, prickelnde, elektrisierende Kräfte.
+6|prächtig|splendide, magnifique|wie unsere prächtige Militärkapelle
+6|entbehren|être privé de, manquer de|so entbehrten sogar die famosesten Stunden unserer Kameraderie
+6|die Geselligkeit|la vie sociale, la convivialité|jeder Geselligkeit beimischt.
+6|kleidsam|seyant|in unseren verschnürten kleidsamen Kadettenmonturen
+6|nachlässig|négligent, nonchalant|mit Mädchen flirtend oder nachlässig plaudernd
+6|gewalttätig|violent, brutal|etwas unserer Jugend gewalttätig entzogen wurde
+6|entziehen|retirer, soustraire|etwas unserer Jugend gewalttätig entzogen wurde
+6|nachstarren|suivre des yeux, fixer|diesen kurzröckigen Elfen wie zauberischen Wesen nachstarrten
+6|die Entbehrung, -en|la privation|Solche Entbehrung vergißt sich nicht.
+6|gefällig|complaisant ; obligeant|Abenteuer mit allerhand gefälligen Weibspersonen
+6|der Ersatz|le substitut, le remplacement|bot keinerlei Ersatz für diese sentimentalen Knabenträume
+6|stottern|bégayer|in der Gesellschaft herumstotterte
+6|verdorben|gâté, corrompu|für allezeit versagt und verdorben war.
+6|ungehobelt|rustre, mal dégrossi|mit bärtigen, männischen, ungehobelten Kameraden
+6|Hahn im Korbe sein|être le coq de la basse-cour (seul homme parmi des femmes)|Jeden Nachmittag saß ich, Hahn im Korbe, zwischen den beiden Mädchen
+6|unaufhaltsam|irrésistible, inexorable|der sich sonst unaufhaltsam bei jedem längeren Zuzweitsein ergibt
+6|ausdauernd|endurant, persévérant|unseren ausdauernden Plauderstunden
+6|füllig|potelé, aux formes pleines|die fülligen Arme Ilonas
+6|anvertrauen|confier|vertraute mir Ilona gleich in den Anfangstagen unserer Bekanntschaft an
+6|verlobt|fiancé|seit zwei Jahren einem Notariatskandidaten in Becskeret verlobt
+6|die Mitgift, -en|la dot|daß Kekesfalva der armen Verwandten eine Mitgift zugesagt hatte
+6|ausharren|tenir bon, persévérer|falls sie bishin ausharre.
+6|die Roheit (Rohheit)|la grossièreté, la brutalité|welcher Roheit, welcher Perfidie hätten wir uns schuldig gemacht
+6|ohnmächtig|impuissant ; évanoui|ohnmächtig an den Rollstuhl gefesselten Gefährtin
+6|die Handgreiflichkeit, -en|la privauté, le geste déplacé ; la voie de fait|kleine Küßlichkeiten oder Handgreiflichkeiten
+6|versickern|s'infiltrer, se tarir|Sehr rasch also versickerte der anfängliche sinnlich flirrende Reiz
+6|die Zuneigung|l'affection|was ich an Zuneigung zu empfinden imstande war
+6|zurückgesetzt|négligé, défavorisé|der Hilflosen, der Zurückgesetzten zu
+6|gelähmt|paralysé|Neben der Gelähmten zu sitzen
+6|beschwichtigen|apaiser, calmer|ihren schmalen unruhigen Mund durch ein Lächeln beschwichtigt zu sehen
+6|die Nachgiebigkeit|la docilité, l'indulgence|beschämte Nachgiebigkeit zu erzielen
+6|wehrlos|sans défense|bei dieser Wehrlosen, dieser Kraftlosen
+6|schonend|ménageant, avec précaution|Denn vergeblich die schonendste Bemühung
+6|in der Schwebe|en suspens|auf die Dauer völlig in reiner Schwebe zu bleiben.
+6|verletzbar|vulnérable|Unglück macht verletzbar
+6|unablässig|incessant|und unablässiges Leiden ungerecht.
+6|der Gläubiger, -|le créancier|zwischen Gläubiger und Schuldner
+6|der Schuldner, -|le débiteur|zwischen Gläubiger und Schuldner
+6|unausrottbar|indéracinable|unausrottbar ein Peinliches beharrt
+6|die Gereiztheit|l'irritation|eine heimliche Gereiztheit gegen jede sichtbare Besorgtheit
+6|auf der Hut sein|être sur ses gardes|Unablässig mußte man auf der Hut sein
+6|verhätscheln|dorloter, choyer à l'excès|und verhätschelte wie ein Kind
+6|erbittern|exaspérer, aigrir|konnte diese Rücksicht sie erbittern
+6|anherrschen|rabrouer, apostropher|so herrschte sie einen blitzenden Auges an
+6|umschmeicheln|cajoler, flatter|gegen den sonst so umschmeichelten Wärter
+6|boshaft|méchant, malicieux|kam ab und zu eine boshafte Lust über die Gelähmte
+6|zerfleischen|déchiqueter|mit einem plötzlichen Prankenschlag zu zerfleischen
+6|der Krüppel, -|l'estropié, l'infirme|von sich selbst als »einem elenden Krüppel« sprach.
+6|der Unmut|le mécontentement, la mauvaise humeur|gegen ihren aggressiven Unmut
+6|widersinnig|absurde, paradoxal|auch die fremdartigsten und scheinbar widersinnigen.
+6|beirren|déconcerter, troubler|So ließ ich mich nicht beirren durch Ediths gelegentliche Revolten
+6|der Ausbruch, ¨-e|l'éclat, l'accès (de colère)|je ungerechter und schmerzlicher ihre Ausbrüche waren
+6|sich austoben|se défouler, se calmer après un accès|bis diese kurzen Nervengewitter sich ausgetobt.
+6|unbeherrscht|sans maîtrise de soi|wenn sie unbeherrscht auffuhr
+6|erröten|rougir|Sie errötete
+6|flehend|implorant|mit einer gewissen flehenden Art
+6|geschwind|rapide|wärmer, röter, geschwinder, pulsender
+6|die Stumpfheit|l'apathie, l'hébétude|Mit einem Schlage verstand ich die Stumpfheit nicht mehr
+6|die Dämmerung|le crépuscule, la pénombre|wie in einer grauen gleichgültigen Dämmerung.
+6|gewahren|apercevoir|Überall gewahre ich ... Einzelheiten, die mich beschäftigen
+6|ertappen|surprendre, prendre sur le fait|Ich ertappe mich zum Beispiel beim Remontenreiten
+6|die Wucht|la violence, la force (d'un coup)|mit voller Wucht einen Hieb über die Kruppe schlagen kann
+6|der Hieb, -e|le coup (de fouet, de sabre)|einen Hieb über die Kruppe schlagen
+6|die Strieme, -n|la zébrure, la marque de coup|und die Strieme brennt mir auf der eigenen Haut.
+6|sich zusammenkrampfen|se crisper|unwillkürlich krampfen sich mir die Finger zusammen
+6|stramm stehen|se mettre au garde-à-vous|und der Bursche steht stramm, die Hand an der Hosennaht.
+6|die Wimper, -n|le cil|wie unter den beschämt gesenkten Augenlidern die Wimpern sich feuchten.
+6|unbeholfen|maladroit, gauche|die Witze über ungeschickte oder unbeholfene Kameraden
+6|träufeln|verser goutte à goutte|diesen einen heißen Tropfen Mitleid ins Auge geträufelt
+6|den Star bekommen|avoir la cataracte|der Verdacht, daß sie den Star bekommen könne.
+6|jdn schneiden|ignorer qqn, battre froid à qqn|daß die Freiwilligen den kleinen rothaarigen K. so sichtlich schneiden
+6|betrügerisch|frauduleux|wegen betrügerischer Malversationen eingesperrt
+6|unbarmherzig|impitoyable|dem der Oberst sonst unbarmherzig vier Stunden Spangen aufgebrummt hätte
+6|aufbrummen|infliger (une punition) (fam.)|vier Stunden Spangen aufgebrummt hätte
+6|träge|paresseux, indolent|Nie mehr träge, nie mehr gleichgültig sein!
+7|sich empfehlen|prendre congé|blicke ich erschrocken auf die Uhr und empfehle mich hastig.
+7|die Hummel, -n|le bourdon|ein Summen und Brummen wie von hunderttausend Hummeln.
+7|der Wolkenbruch, ¨-e|l'averse diluvienne|Ein veritabler Wolkenbruch trommelt auf das Vordach.
+7|das Vordach, ¨-er|l'auvent, la marquise|Ein veritabler Wolkenbruch trommelt auf das Vordach.
+7|peinlich|gênant, embarrassant|der Gedanke ist mir wirklich peinlich
+7|um meinetwillen|à cause de moi, pour moi|der Chauffeur solle einzig um meinetwillen jetzt um halb zwölf sich noch einmal anziehen
+7|gefedert|suspendu (à ressorts)|in einem weichen, gut gefederten Coupé
+7|triefnaß (triefnass)|trempé, dégoulinant|statt eine halbe Stunde lang triefnaß mit dünnen Lackstiefeletten
+7|stapfen|marcher d'un pas lourd, patauger|durch die aufgeschlammte Chaussee zu stapfen
+7|nachgeben|céder|so gebe ich nach.
+7|ankurbeln|démarrer à la manivelle ; relancer|Der Chauffeur kurbelt an
+7|das Unwetter, -|la tempête, l'orage violent|in einem Schwung sause ich durch das trommelnde Unwetter nach Hause.
+7|ersuchen|prier, requérir|und ersuche den Chauffeur, er möge schon auf dem Rathausplatz anhalten.
+7|die Protzerei, -en|l'esbroufe, l'étalage de richesse|Derlei Protzereien sehen bei uns die goldenen Kragen nicht gern
+7|vermengen|mélanger|meine beiden Welten möglichst wenig zu vermengen
+7|ein armer Schlucker|un pauvre diable|ein armer Schlucker, den es mächtig entlastet
+7|entlasten|soulager, décharger|den es mächtig entlastet, wenn der Monat nur dreißig Tage hat
+7|wunschgemäß|comme souhaité|Der Chauffeur hält wunschgemäß am Rathausplatz
+7|das Haustor, -e|la porte cochère|Besser darum unter einem Haustor ein paar Minuten warten
+7|die Gießkanne, -n|l'arrosoir|bis der liebe Himmel seine dicksten Gießkannen verschüttet hat.
+7|schummrig|faiblement éclairé, tamisé|hinter den schwimmenden Scheiben glänzt schummrig das Gaslicht.
+7|hocken|être accroupi ; traîner assis|Am Ende hocken die Kameraden noch am Stammtisch
+7|der Stammtisch, -e|la table des habitués|Am Ende hocken die Kameraden noch am Stammtisch
+7|die Formen wahren|sauver les apparences, respecter les formes|soll man wenigstens die Formen wahren.
+7|aufklinken|ouvrir (en abaissant la poignée)|Ich klinke auf.
+7|die Sparsamkeit|l'économie, l'épargne|die Lampen aus Sparsamkeitsgründen bereits abgelöscht
+7|die Losung, -en|la recette (du jour) ; le mot d'ordre|der Markeur Eugen zählt die Losung zusammen.
+7|der Schimmer|la lueur, le reflet|einen Schimmer von blanken Uniformknöpfen
+7|der Kumpan, -e|le compagnon, le comparse|die ewigen Tarockkumpane
+7|dösen|somnoler|daß mein Erscheinen ihr langweiliges Dösen unterbricht.
+7|spotten|se moquer, railler|wie wir zu spotten pflegen
+7|blinzeln|cligner des yeux|Sechs schläfrige Augen blinzeln und lachen mir entgegen.
+7|jdm etw. übelnehmen|en vouloir à qqn de qqch|Haben's mir gar nicht übelgenommen
+7|schlurfen|traîner les pieds|bei dem schläfrig heranschlurfenden Kellner
+7|unausweichlich|inévitable|mit dem unausweichlichen »No, was gibt's denn Neues?«
+7|teigig|pâteux|langsam, teigig geht ihm der Mund auf.
+7|schmunzeln|sourire (d'un air amusé)|schmunzelt er behäbig
+7|behäbig|placide, pépère|schmunzelt er behäbig
+7|loslegen|se lancer, attaquer|jetzt rasch selber loslegen
+7|zwinkern|cligner de l'œil|hat schon der Ferencz merkwürdig gezwinkert
+7|anstoßen|donner un coup de coude ; trinquer|und den Jozsi angestoßen.
+7|piekfein|chic, ultra-chic (fam.)|echten Bols und piekfeine Zigarren
+7|der Fraß|la mauvaise bouffe (péj.)|anders als unser Saufraß im ›Roten Löwen‹!
+7|es faustdick hinter den Ohren haben|être un malin, ne pas être né de la dernière pluie|der hat's faustdick hinter den Ohren.
+7|fesch|chic, pimpant (autr.)|ein paar fesche Kameraden
+7|die Gurgel, -n|le gosier, la gorge|und sich die Gurgel mit ihrem öden Rindsgulasch auspaprizieren!
+7|öde|morne, fade|mit ihrem öden Rindsgulasch
+7|schmatzen|manger bruyamment, faire claquer la langue|Sie lachen und schmatzen alle drei.
+7|zustecken|glisser (discrètement) qqch à qqn|eine seiner feinen Zigarren zugesteckt hat
+7|die Verlegenheit, -en|l'embarras|In meiner Verlegenheit zwinge ich mich zu einem Lachen
+7|einfalten|plier, envelopper|spürte ich etwas Schweres darin eingefaltet
+7|der Klüngel, -|la clique, le petit cercle|in unserem engen Klüngel
+7|betasten|tâter, palper|betastet, beschaut und wiegt sie schließlich auf der Handfläche.
+7|die Handfläche, -n|la paume|wiegt sie schließlich auf der Handfläche.
+7|der Zwicker, -|le pince-nez|stülpt den Zwicker auf die etwas dickliche Nase
+7|stülpen|enfoncer, coiffer (d'un objet)|stülpt den Zwicker auf die etwas dickliche Nase
+7|der Knöchel, -|la phalange, l'articulation du doigt ; la cheville|klopft sie geschult mit dem Knöchel ab.
+7|plombieren|plomber (dent)|Damit könnt man dem ganzen Regiment die Zähne plombieren.
+7|vergoldet|doré, plaqué or|ich hatte sie wirklich nur für vergoldet gehalten
+7|ehrfürchtig|respectueux, révérencieux|der sie schon viel ehrfürchtiger anfaßt
+7|stutzen|s'arrêter net, tiquer|klappt sie schließlich am Rubin auf und stutzt
+7|die Hochachtung|l'estime, le respect profond|Alle Hochachtung!
+7|der Krampf, ¨-e|la crampe, le spasme|Ein Krampf sitzt mir in der Kehle.
+7|auswendig|par cœur|und kennt die Inschrift auswendig.
+7|protzen|frimer, faire étalage|um mit mir zu protzen
+7|abschätzen|évaluer, jauger|Alle werden sie in der Hand wiegen, abschätzen
+7|unvermeidlich|inévitable|und dann kommt unvermeidlich das Gefrage und Gewitzel
+7|anstupfen (anstupsen)|pousser du coude|stupft ihn der Jozsi an
+7|schal|éventé, plat, fade|an dem schalen Witz herum.
+7|nachlassen|diminuer, faiblir|der Regen hat nachgelassen
+7|kreuzbrav|brave comme tout|Sind doch einer wie der andere kreuzbrave, anständige Kerle
+7|der Neid|l'envie, la jalousie|ohne eine Spur von Neid und Unfreundlichkeit.
+7|tölpisch (tölpelhaft)|lourdaud, balourd|mit ihrem tölpischen Staunen und Raunen
+7|unwiederbringlich|irrémédiablement, à jamais|haben sie etwas unwiederbringlich in mir zerstört
+7|die Unkenntnis|l'ignorance|in Unkenntnis all der geheimen Zusammenhänge
+7|einer Sache verfallen sein|être tombé sous l'emprise de qqch|wie einer dunklen Leidenschaft verfallen war
+7|sich einnisten|s'incruster, s'installer|daß ich mich einzig deshalb einnistete in dieses üppige, gastliche Haus
+7|gastlich|hospitalier|in dieses üppige, gastliche Haus
+7|sich bei jdm anbiedern|s'insinuer dans les bonnes grâces de qqn|um mich reichen Leuten anzubiedern
+7|jdm etw. gönnen|ne pas envier qqch à qqn, accorder volontiers|sie gönnen mir, die guten Jungen, die warme Ecke
+7|unehrenhaft|déshonorant|nicht das geringste Unehrenhafte oder Unsaubere darin
+7|der Pfeffersack, ¨-e|le richard, le marchand enrichi (péj.)|so einem Pfeffersack doch nur eine Ehre antut
+7|die Mißbilligung (Missbilligung)|la désapprobation|nicht die geringste Mißbilligung hatte dabei mitgespielt
+7|einflößen|inspirer (un sentiment) ; faire boire|es hatte ihnen sogar einen gewissen Respekt eingeflößt
+7|verdrießen|contrarier, chagriner|Aber was mich jetzt so sehr verdrießt
+7|an sich irre werden|douter de soi|daß ich selber an mir irre zu werden beginne.
+7|der Schmarotzer, -|le parasite, le pique-assiette|Führe ich mich denn nicht wirklich wie ein Schmarotzer auf?
+7|jdn freihalten|régaler qqn, payer pour qqn|mich Abend für Abend freihalten und hofieren lassen?
+7|jdm etw. ausreden|dissuader qqn de qqch|das muß ich morgen gleich Kekesfalva ausreden
+7|der Wallach, -e|le hongre|mein brauner Wallach
+7|auf Raten|à crédit, par mensualités|den ich natürlich auf Raten abzahle
+7|das Gestüt, -e|le haras|aus seinem Gestüt einen Dreijährigen leihen will
+7|Ehre einlegen|se faire honneur|mit dem ich Ehre einlegen könne
+7|durchhalten|tenir le coup|nur damit sie bei dem armen Kind als Pflegerin durchhält
+7|auf etw. hereinfallen|se laisser prendre à qqch|wäre beinahe darauf hereingefallen
+7|sich herabwürdigen|s'avilir, s'abaisser|daß ich mich damit zum Schmarotzer herabwürdige!
+7|der Irrsinn|la folie, la démence|Unsinn, Irrsinn, wiederhole ich mir immer wieder
+7|argwöhnisch|soupçonneux|frage ich mich argwöhnisch?
+7|unterlassen|s'abstenir de, omettre|den üblichen Nachmittagsbesuch bei den Kekesfalvas zu unterlassen.
+8|bummeln|flâner, traîner|bummle ich mit Ferencz und Jozsi hinüber ins Café
+8|unvermeidlich|inévitable|beginnen dann den unvermeidlichen Tarock
+8|getäfelt|lambrissé|in der getäfelten Wand eine runde Uhr eingelassen
+8|die Verpflichtung|l'obligation|daß sie damit wie mit einer Verpflichtung rechnen
+8|versäumen|manquer, rater|habe ich keinen Nachmittag versäumt
+8|sich gehören|être convenable|Ob sich's nicht doch gehören würde
+8|absagen|annuler, se décommander|um abzusagen?
+8|die Zerstreutheit|la distraction|Meine Zerstreutheit hat ihn ein Rekontra gekostet.
+8|sich zusammenraffen|se ressaisir|Ich raffe mich zusammen.
+8|der Lärm|le bruit, le vacarme|der Lärm in der Bude hier macht mich so nervios.
+8|unerbittlich|inexorable, implacable|ihr unerbittliches Vorrücken Minute um Minute
+8|kribbelig|fébrile, agité|Ein kribbeliges Gefühl sitzt mir in den Nerven
+8|bedrücken|accabler, oppresser|immer wieder bedrückt's mich
+8|ahnen|pressentir, se douter|Zum erstenmal beginne ich zu ahnen
+8|die Teilnahme|la compassion, la participation|daß wirkliche Teilnahme sich nicht einschalten und abschalten läßt
+8|unbeteiligt|non concerné, étranger à l'affaire|seinen Ärger unbewußt gegen ganz Unbeteiligte weitergibt
+8|die Verstimmung|la mauvaise humeur|wendet sich meine Verstimmung statt gegen Jozsi und Ferencz
+8|die Liebenswürdigkeit|l'amabilité|daß ich mit Geschenken und Liebenswürdigkeiten nicht zu kaufen bin
+8|die Gewohnheit|l'habitude|Gewohnheit verpflichtet
+8|der Trotz|l'entêtement, le défi|So versitze ich in meinem dummen Trotz
+8|einreden|faire croire, persuader|einzig um mir einzureden und zu beweisen
+8|gleichgültig|indifférent|der Kekesfalvas total gleichgültig sind
+8|bebändert|enrubanné|den breiten bebänderten Panamahut
+8|wiegend|chaloupé, balancé|an dem weichen, wiegenden Hüftgang
+8|hitzig|fougueux, précipité|Aber wohin eilt sie denn so hitzig?
+8|verblüfft|stupéfait, ébahi|von meinen verblüfften Kameraden
+8|unbändig|immensément, sans retenue|ich freue mich unbändig über den Zufall
+8|erwischen|attraper, surprendre|in meiner Garnisonswelt zu erwischen
+8|verlegen|gêné, embarrassé|murmelt sie etwas verlegen
+8|ertappen|prendre sur le fait|mich mit ihr, der Bildhübschen, ertappen
+8|hastig|précipitamment|sagt sie hastig
+8|fahrig|nerveux, agité|murmelte sie merkwürdig fahrig
+8|die Absicht|l'intention|frage ich mit Absicht langsam
+8|zögern|hésiter|Sie zögerte und will etwas erwidern.
+8|erwidern|répliquer|Sie zögerte und will etwas erwidern.
+8|zerren|tirer, tirailler|Aber warum zerrt sie am Handschuh
+8|durchhalten|tenir bon|Durchhalten, sage ich mir innerlich rasch.
+8|nachgeben|céder|Nicht nachgeben!
+8|bedauernd|à regret|So seufze ich bedauernd.
+8|gesellig|convivial, mondain|wir haben abends eine gesellige Veranstaltung
+8|die Falte|le pli, la ride|dieselbe ungeduldige Falte zwischen ihren Brauen
+8|die Braue|le sourcil|dieselbe ungeduldige Falte zwischen ihren Brauen
+8|die Unhöflichkeit|l'impolitesse|ob aus bewußter Unhöflichkeit oder Geniertheit
+8|die Scheibe|la vitre|fragt durch die Scheibe
+8|standhalten|tenir bon, résister|Ich habe standgehalten.
+8|sich aufdrängen|s'imposer|daß ich mich ihnen aufdrängen will
+8|vorsichtigerweise|par prudence|melde ich vorsichtigerweise meinen Besuch noch vorher telephonisch an
+8|unerwünscht|indésirable|daß ich niemandem unerwünscht ins Haus falle
+8|bezweifeln|mettre en doute|Das allerdings brauche ich diesmal nicht zu bezweifeln
+8|die Beflissenheit|l'empressement, le zèle|mit dringlicher Beflissenheit
+8|staunen|s'étonner, être émerveillé|Herr Leutnant werden staunen
+8|wacker|brave, vaillant|der wackere alte Josef
+8|wuchtig|massif, imposant|dieser wuchtige vierkantige Turm
+8|der Speicher|le grenier, l'entrepôt|als Speicher gedient
+8|das Gerümpel|le bric-à-brac|zwischen altem Gerümpel
+8|die Fledermaus|la chauve-souris|wo zwischen altem Gerümpel Fledermäuse schlaftrunken schwirrten
+8|der Balken|la poutre|über die alten vermorschten Balken
+8|der Moder|la moisissure|Staub und Moder in dicker Wolke aufquoll
+8|das Versteck|la cachette|als eigenste Spielwelt und Versteck gewählt
+8|erklimmen|gravir, escalader|jene hochgelegenen romantischen Rumpelkammern zu erklimmen
+8|beraubt|dépouillé, privé|fühlte sie sich wie beraubt
+8|beauftragen|charger (qqn d'une tâche)|um einen Wiener Architekten zu beauftragen
+8|unvermutet|inopinément|die Welt ihrer Kindheit war ihr damit unvermutet zurückgewonnen
+8|schroff|abrupt, escarpé|dem schroffen, vierkantigen Turm
+8|behaglich|confortable, douillet|zu den behaglichen schnörkeligen Barockformen
+8|unverhofft|inespéré|in unverhoffter Weise
+8|die Einförmigkeit|la monotonie|von der Enge und Einförmigkeit ihrer Krankenstube
+8|erlösen|délivrer, libérer|die sie in unverhoffter Weise von der Enge und Einförmigkeit ihrer Krankenstube erlöste
+8|die Mahd|la fauche, la fenaison|Saat und Mahd, Geschäft und Geselligkeit
+8|die Abgeschiedenheit|l'isolement|Nach endloser Abgeschiedenheit
+8|müßig|oisif|kein Wagen auf der Chaussee entging ihrer müßigen Neugier
+8|die Eifersucht|la jalousie|Aus einer merkwürdigen Eifersucht heraus
+8|unzugänglich|inaccessible|diese sonst unzugängliche Warte zu betreten
+8|kostspielig|coûteux|daß dieses kostspielige Vehikel ihm zu alleiniger Führung anvertraut war
+8|die Wendeltreppe|l'escalier en colimaçon|erhellte Wendeltreppe zur Dachterrasse emporführe
+8|das Gespinst|la toile, le tissu fin|wie ein goldenes Gespinst
+8|der Schornstein|la cheminée|über den Schornsteinen der verstreuten Häuser und Höfe
+8|der Giebel|le pignon|Storchennest auf dem Giebel
+8|die Scheune|la grange|die Ententeiche vor den Scheunen
+8|jäten|désherber|jätende und waschende Frauen
+8|das Gespann|l'attelage|ochsengezogene schwere Gespanne
+8|dunstig|brumeux|bis an den leicht dunstigen Horizont
+8|die Anmut|la grâce, le charme|die anspruchslose Anmut dieser abseitigen Welt
+8|gewahren|apercevoir|gewahrte ich ihre Gegenwart
+8|behutsam|avec précaution|Aber da ich behutsam nach vorne schleiche
+8|schleichen|se faufiler, marcher à pas de loup|Aber da ich behutsam nach vorne schleiche
+8|unwillkürlich|involontairement|Unwillkürlich bleibe ich stehen
+8|das Antlitz|le visage (littéraire)|das ein wenig eckige und gleichsam noch unfertige Antlitz
+8|karg|maigre, pauvre|ihre kindlich karge Brust
+8|die Schläfe|la tempe|die blauen Adern an den Schläfen
+8|der Nasenflügel|l'aile du nez|der rosige Durchschein der Nasenflügel
+8|übermannen|submerger, envahir|der mich jedesmal übermannt
+8|das Gebrest|l'infirmité (vieilli)|wenn sie so restlos ihr Gebrest vergessen
+8|verstümmelt|mutilé|die Verkrüppelten, die Verstümmelten
+8|der Schlummer|le sommeil léger|dieser einen, dunkel umrandeten Welt des Schlummers
+8|der Fluch|la malédiction|dem Fluch zu entfliehen vermag
+8|zerbrechlich|fragile|mit zerbrechlich schmalen Gelenken
+8|bändigen|dompter|das unbotmäßigste Pferd bändigen können
+8|zottig|hirsute, poilu|die zottig und schwer
+8|gelähmt|paralysé|ob zerschmettert, gelähmt oder bloß geschwächt
+8|unablässig|sans cesse|unablässig hat sie dies Widrige klirrend und knirschend mit sich zu schleppen
+8|blinzeln|cligner des yeux|Dann blinzeln versucherisch die Lider
+8|herausfordernd|provocant|Herausfordernd sieht sie mich an.
+8|inquisitorisch|inquisiteur|Aber schon wiederholt sie inquisitorisch
+8|die Ausrede|l'excuse, le prétexte|an der altbackenen Ausrede herum
+8|umständlich|compliqué, alambiqué|Je umständlicher ich schwätze
+8|sich verrennen|s'enferrer|daß ich mich gefährlich verrannt habe
+8|auftischen|servir, raconter (des sornettes)|mir solchen Unsinn aufzutischen?
+8|schleudern|lancer, projeter|Dann schleudert sie ihn entschlossen im Bogen weg.
+8|zustoßen|arriver (un malheur)|es sei Ihnen was zugestoßen
+8|brüskieren|froisser, brusquer|warum Sie uns derart brüskieren
+8|schäbig|minable, mesquin|wie schäbig das ist
+8|ungestüm|impétueux|Aber ungestüm befiehlt sie
+8|ersticken|étouffer|daß ich daran ersticke
+8|barmherzig|miséricordieux|den barmherzigen Samariter zu spielen
+8|widerlich|répugnant|Nur eins ist mir widerlich
+8|die Aufrichtigkeit|la sincérité|einen guten Brocken Aufrichtigkeit vertragen
+8|das Unbehagen|le malaise|das gleiche Grausen und Unbehagen
+8|ekelhaft|dégoûtant|diesem ganzen ekelhaften Geschleim
+8|verzichten|renoncer|ich verzichte auf Mitleid!
+8|unbeherrscht|sans retenue, emporté|Ganz unbeherrscht hat sie die letzten Worte herausgestoßen
+8|der Krampf|la crampe, le spasme|Dann löst sich mit einemmal der Krampf.
+8|leidlich|passablement|Ich bin doch sonst leidlich beherrscht
+8|bestürzt|consterné|so bestürzt gemacht
+8|das Streichholz|l'allumette|und zünde ein Streichholz an
+8|verlöschen|s'éteindre|die Flamme im Leeren zuckt und verlischt
+8|unverkennbar|indéniable, reconnaissable|Sie aber muß unverkennbar an der augenfälligen Ungeschicklichkeit
+8|betroffen|touché, troublé|sie murmelt ganz betroffen
+8|schuldbewußt|qui se sent coupable|mit jener schuldbewußten, scheuen Art
+9|schleunigst|au plus vite|Ich stehe schleunigst auf
+9|befangen|intimidé, gêné|Er nickt befangen
+9|die Stirn|le front|um ihr die Stirn zu küssen
+9|die Spannung|la tension|daß eben eine gefährliche Spannung zwischen uns beiden schwingt
+9|gesenkt|baissé|so steht er mit gesenkten Augen beunruhigt herum
+9|beschämend|humiliant, honteux|daß ich etwas beschämend Banales ausspreche
+9|stocken|s'interrompre, rester court|und stocke schon wieder
+9|die Befangenheit|la gêne, l'embarras|Um die Befangenheit zu lösen
+9|ablenkend|qui distrait|ein paar ablenkende nichtige Beschäftigungen zu finden
+9|nichtig|futile, vain|ein paar ablenkende nichtige Beschäftigungen
+9|schellen|sonner|mit der Glocke zu schellen
+9|der Schacht|le puits, la cage (d'ascenseur)|hin bis zum Schacht
+9|sich zurechtmachen|se préparer, s'apprêter|vielleicht machst du dich zum Abendessen zurecht
+9|unterdes|pendant ce temps|Ich kann unterdes mit dem Herrn Leutnant noch ein bißchen im Garten Spazierengehen.
+9|die Gruft|le caveau|wie in eine Gruft sinkt der Rollstuhl
+9|zaghaft|timide, hésitant|daß er sich mir ganz zaghaft nähert
+9|das Verwaltungsgebäude|le bâtiment administratif|in mein Büro drüben im Verwaltungsgebäude
+9|lästig|importun, gênant|falls es Ihnen nicht lästig ist
+9|schreiten|marcher, avancer (à grands pas)|schreiten quer über den Hof zum Verwaltungsgebäude
+9|gekalkt|blanchi à la chaux|nicht sehr sauber gekalkten Verwaltungsgebäudes
+9|das Kontor|le bureau, le comptoir|sie führt in sein Kontor
+9|morsch|vermoulu, pourri|ein billiger Schreibtisch, morsch und verbraucht
+9|verfleckt|taché|alte verfleckte Strohsessel
+9|zerschlissen|usé, élimé|über der zerschlissenen Tapete
+9|muffig|qui sent le renfermé|Auch der muffige Geruch
+9|mißlich|fâcheux, désagréable|erinnert mich mißlich an unsere eigenen ärarischen Büros
+9|knickrig|radin, pingre|und für sich selber spart wie ein knickriger Bauer
+9|abgestoßen|usé, râpé (vêtement)|wie abgestoßen sein schwarzer Rock an den Ellbogen glänzt
+9|der Ellbogen|le coude|an den Ellbogen glänzt
+9|eindringlich|insistant, pressant|mit einem gewissen zärtlich eindringlichen Ton
+9|fragwürdig|douteux|einen der fragwürdigen Strohsessel
+9|begreiflich|compréhensible|mit einer begreiflichen Ungeduld
+9|armselig|misérable, pauvre|mich armseligen Leutnant
+9|hartnäckig|obstinément|Aber hartnäckig hält er den Kopf gesenkt
+9|angelegentlich|attentivement, avec insistance|als betrachtete er angelegentlich seine Schuhe
+9|gepreßt|oppressé, étranglé|Er geht gepreßt und schwer.
+9|kurzsichtig|myope|wie oft bei Kurzsichtigen
+9|stumpf|terne, émoussé|viel stumpfer und müder
+9|entzündet|enflammé, irrité|an den leicht entzündeten Lidrändern
+9|sorgenvoll|soucieux|einem alten sorgenvollen Mann
+9|sich räuspern|se racler la gorge|Aber jetzt setzt er räuspernd an
+9|eingerostet|rouillé|die eingerostete Stimme gehorcht ihm noch immer nicht
+9|der Gefallen|le service, la faveur|um einen großen Gefallen bitten
+9|bemühen|déranger, solliciter|ich habe kein Recht, Sie zu bemühen
+9|ablehnen|refuser|Sie können auch ablehnen
+9|die Anmaßung|la présomption, l'arrogance|Vielleicht ist es eine Anmaßung von mir
+9|die Zudringlichkeit|l'indiscrétion, l'importunité|eine Zudringlichkeit
+9|abwehrend|de refus, défensif|ich mußte eine abwehrende Bewegung gemacht haben
+9|der Kreisel|la toupie|saust wie ein Kreisel herum
+9|die Ehrfurcht|le respect profond, la vénération|mit einer Ehrfurcht vor den Ärzten
+9|vernähen|recoudre|Herzen können sie vernähen
+9|unschuldig|innocent|ein unschuldiges Kind
+9|wehrlos|sans défense|man selber steht wehrlos dabei
+9|sich regen|bouger, remuer|sich nicht mehr regen
+9|der Handrücken|le dos de la main|mit dem Handrücken den Schweiß
+9|der Schweiß|la sueur|den Schweiß von dem angenäßten, verwirrten Haar
+9|dozieren|pérorer, faire la leçon|und sie haben doziert und lateinisch geredet
+9|bedeutend|nettement, considérablement|eigentlich schon bedeutend besser
+9|die Krücke|la béquille|sie kann allein an ihren Krücken gehn
+9|ungerecht|injuste|ich darf nicht ungerecht sein
+9|die Achseln zucken|hausser les épaules|Alle haben die Achseln gezuckt
+9|verneinen|répondre par la négative|Ich mußte verneinen.
+9|der Bader|le barbier-chirurgien (vieilli)|was jeder Bader behandeln kann
+9|ungebildet|inculte|ich ungebildeter Mensch
+9|der Ehrgeiz|l'ambition|bloß den Ehrgeiz, sein Geld zu kriegen
+9|im Stich lassen|laisser tomber, abandonner|der läßt niemanden im Stich
+9|erblinden|devenir aveugle|einer Frau, die erblindete
+9|lasten|peser|die jetzt auf ihm lastet
+9|das Testament|le testament|Ich hab ihn auch eingesetzt in meinem Testament
+9|das Gebet|la prière|wie im Gebet
+9|der Ruck|la secousse, le sursaut|Dann rückte er mit einem Ruck näher heran.
+9|anteilnehmend|compatissant|was für ein anteilnehmender Mensch
+9|vertrösten|faire patienter (par des promesses)|Immer verspricht und vertröstet er
+9|ausweichen|esquiver, éluder|dann weicht er aus
+9|die Gewißheit|la certitude|man muß doch eine Gewißheit haben
+9|heilen|guérir|ob es sicher ist, daß sie geheilt wird
+9|überwältigt|submergé, vaincu|überwältigt von seiner Erregung
+9|knüllen|chiffonner, froisser|knüllte ein Tuch heraus
+9|vergeblich|en vain|und vergeblich, daß er dann so tat
+9|stöhnen|gémir|es stöhnte und stöhnte
+9|der Abstoß|l'élan, la poussée (au départ)|wie ein Schwimmer vor dem Abstoß
+9|untersuchen|examiner, ausculter|nachmittags Edith untersuchen
+9|der Schnellzug|le train express|fährt nachts mit dem Schnellzug zurück
+9|die Lähmung|la paralysie|was das eigentlich auf sich hat mit der Lähmung
+9|zerreißen|déchirer|wie es mir das Herz zerreißt
+9|sich weigern|refuser|Wie sollte ich mich weigern?
+9|die Posaune|la trompette, le trombone|wie auf die Posaune des Jüngsten Gerichts
+9|das Jüngste Gericht|le Jugement dernier|wie auf die Posaune des Jüngsten Gerichts
+9|ungeheuer|énorme, immense|was für einen ungeheuren Dienst Sie mir erwiesen haben
+9|sich ducken|se baisser, se faire petit|er duckte sich ein wenig
+9|mißverstehen|mal comprendre|Nein, mißverstehen Sie mich nicht
+9|die Verbindung|la relation, le contact|ich habe gute Verbindungen
+9|die Verlegenheit|l'embarras|Die scheue Verlegenheit
+9|nesteln|tripoter, ajuster|nestelte sie mit zitternden Fingern an
+9|erraten|deviner|alles errät sie
+9|Verdacht schöpfen|commencer à soupçonner|ehe sie Verdacht schöpft
+9|die Andeutung|l'allusion|da wir keinerlei Andeutung machten
+9|einsilbig|laconique|blieb sie den ganzen Abend auffällig einsilbig
+9|in sich gekehrt|replié sur soi|und in sich gekehrt
+10|unbefangen|naturellement, sans gêne|möglichst unbefangen über die Genesungsmöglichkeiten der Gelähmten auszukundschaften
+10|die Genesung|la guérison, le rétablissement|über die Genesungsmöglichkeiten der Gelähmten
+10|auskundschaften|sonder, se renseigner discrètement|möglichst bald auszukundschaften
+10|unbeträchtlich|insignifiant|nur eine unbeträchtliche Bemühung auferlegt
+10|auferlegen|imposer|nur eine unbeträchtliche Bemühung auferlegt
+10|schildern|décrire, dépeindre|Aber ich vermag schwer zu schildern
+10|der Auftrag|la mission, la commande|wieviel dieser unvermutete Auftrag mir persönlich bedeutete
+10|das Selbstbewußtsein|la confiance en soi|dermaßen das Selbstbewußtsein
+10|bewältigen|venir à bout de, maîtriser|aus eigener Initiative und eigener Kraft zu bewältigen hat
+10|die Verantwortung|la responsabilité|war mir schon früher Verantwortung zugefallen
+10|der Vorgesetzte|le supérieur hiérarchique|auf Befehl meiner Vorgesetzten
+10|schlichten|régler, arbitrer (un conflit)|Streitigkeiten der Mannschaft zu schlichten
+10|sich entledigen|s'acquitter de, se débarrasser de|um mich meines Mandats verläßlich zu entledigen
+10|verläßlich|fiable, de manière sûre|um mich meines Mandats verläßlich zu entledigen
+10|das Lob|l'éloge|als jedes bisher erhaltene dienstliche oder kameradschaftliche Lob
+10|offenbaren|révéler|denn sie offenbarte mir neuerdings
+10|lässig|nonchalant, négligent|wie stumpf und lässig bisher meine Anteilnahme gewesen
+10|verkehren|fréquenter|in diesem Haus verkehren können
+10|die Schande|la honte|Unerträgliche Schande
+10|quälen|tourmenter|die den Vater seit Jahren quälte
+10|betrügen|tromper, duper|wenn dies von Gott betrogene Geschöpf
+10|beseligt|comblé de bonheur|beglückt und beseligt
+10|der Rausch|l'ivresse|Wie ein Rausch überfiel mich diese Möglichkeit
+10|sprengen|galoper à bride abattue|zu Pferd über die Felder sprengen würden
+10|gründlich|à fond, minutieusement|besonders gründlich zu untersuchen
+10|vorliebnehmen|se contenter de|ich müßte diesmal mit ihr allein vorliebnehmen
+10|eitel|vaniteux|es macht immer eitel, ein Geheimnis nur zu zweit zu wissen
+10|die Vereinbarung|l'accord, l'arrangement|in unsere Vereinbarung eingeweiht hatte
+10|einweihen|mettre dans la confidence|in unsere Vereinbarung eingeweiht hatte
+10|die Betroffenheit|le trouble, la consternation|eine gewisse Betroffenheit zu unterdrücken
+10|unterdrücken|réprimer|eine gewisse Betroffenheit zu unterdrücken
+10|die Enttäuschung|la déception|der einer großen Enttäuschung
+10|verschwenderisch|prodigue, généreusement|verwendet dazu verschwenderisch ihr kostbarstes
+10|das Merkmal|le trait distinctif|an jene schematischen Merkmale gehalten
+10|durchdringend|perçant, pénétrant|scharf und durchdringend das Auge
+10|überlegen|supérieur, assuré|überlegen die Haltung
+10|der Wahn|l'illusion, le délire|rettungslos fallen wir ja immer wieder dem Wahn anheim
+10|unversehens|à l'improviste|als ich mich unversehens vor einem untersetzten, dicklichen Herrn
+10|untersetzt|trapu|vor einem untersetzten, dicklichen Herrn
+10|glatzköpfig|chauve|kurzsichtig und glatzköpfig
+10|bestäubt|saupoudré, couvert de poussière|den zerdrückten grauen Anzug mit Asche bestäubt
+10|sich verbeugen|s'incliner|zu verbeugen hatte
+10|der Kneifer|le pince-nez|hinter einem billigen Stahlkneifer
+10|schläfrig|somnolent|ein ganz lässiger und eher schläfriger
+10|sich recken|s'étirer|Faul reckte er die Glieder.
+10|gestehen|avouer|daß ich's Ihnen gleich gestehe
+10|der Speisewagen|le wagon-restaurant|keinen Speisewagen hat
+10|die Hetzerei|la course, la précipitation|durch die verdammte Hetzerei
+10|stapfen|marcher lourdement|Zugleich stapfte er kurzerhand hinüber
+10|kurzerhand|sans façon, sans hésiter|stapfte er kurzerhand hinüber
+10|schlürfen|siroter, laper bruyamment|die Suppe zu schlürfen
+10|einschenken|verser (à boire)|noch nicht einschenken
+10|kauen|mâcher|langsam und behaglich zu kauen
+10|schmausen|festoyer|den Schmausenden von der Seite her zu beobachten
+10|rühmen|vanter, louer|an diesem so begeistert gerühmten Manne
+10|behäbig|placide, bonhomme|das bürgerlichste, behäbigste Gesicht
+10|das Grübchen|la fossette|von kleinen Grübchen und Pusteln durchkratert
+10|verschwommen|flou|verschwommen das Kinn
+10|das Kinn|le menton|verschwommen das Kinn
+10|die Backe|la joue|rötlich und von starker Bartspur beschattet die Backen
+10|der Genießer|le bon vivant|einen gutmütig, brummligen Genießer
+10|beharrlich|persévérant, obstiné|allmählich bekam die beharrliche Behäbigkeit
+10|aufreizend|agaçant, provocant|etwas Aufreizendes für mich
+10|zuvorkommend|prévenant|wie zuvorkommend höflich
+10|das Bedenken|le doute, le scrupule|ein gewisses Bedenken empfand
+10|vertraulich|confidentiel|eine derart vertrauliche Anfrage
+10|entlocken|soutirer|würde entlocken können
+10|die Ernte|la récolte|Wird's was mit der Ernte?
+10|vernehmen|entendre dire, apprendre|von der typischen Medizinergrobheit vernommen hatte
+10|der Grobian|le rustre, le malotru|gegen diesen gutmütigen Grobian
+10|die Verdrossenheit|la mauvaise humeur, le dépit|ich sprach aus Verdrossenheit kein einziges Wort
+10|ächzen|geindre, soupirer|warf er sich behaglich ächzend
+10|verstellbar|réglable|verstellbaren Lehnen
+10|boshaft|méchant, malicieux|nicht nur boshaft, sondern auch scharfsichtig macht
+10|die Genugtuung|la satisfaction|mit einer gewissen Genugtuung
+10|der Bauch|le ventre|wie schwabblig sein Bauch
+10|bereitwillig|de bon gré, volontiers|wie bereitwillig der tiefe Fauteuil sich auch seinem Körper anpaßte
+10|wohlig|avec bien-être|atmete er wohlig, wie ein gesättigtes Tier
+10|gönnen|accorder volontiers, ne pas envier|Sie gönnen mir wahrscheinlich meine gute Zigarre nicht
+10|Rapport erstatten|faire son rapport|daß ich endlich Rapport erstatte
+10|maßlos|démesurément|Trotz der Warnung erschrak Kekesfalva maßlos.
+10|kraulen|gratter doucement|Doktor Condor kraulte sich den Kopf.
+10|die Abwesenheit|l'absence|während meiner Abwesenheit
+10|beschuldigen|accuser|als hätte man ihn einer Ungeheuerlichkeit beschuldigt
+10|stammeln|balbutier|stammelte der alte Mann mit ganz trockenen Lippen
+10|überflüssig|superflu|Jede Sorge ist überflüssig
+10|das Handgelenk|le poignet|aus dem Handgelenk zu explizieren
+10|vermuten|supposer|wenn ich zuerst vermutet hatte
+10|das Mißtrauen|la méfiance|Vertrauen sonderbar mit Mißtrauen gemischt
+10|sich ausborgen|emprunter|wenn's zwei Tage ein anderer sich ausgeborgt hat
+10|erbittern|exaspérer, aigrir|und das erbittert mich
+10|keuchen|haleter|keuchte Kekesfalva
+10|der Befund|le résultat (d'examen)|ungeduldigst auf meinen Befund
+10|aufmucken|se rebiffer|dies Aufmucken gegen mich
+10|sich gebärden|se comporter, se démener|das Töchterlein gebärdet sich irritabler
+10|fügsam|docile|die fügsamen Patienten
+10|zumuten|exiger (de qqn), imposer|könnte man ihr jede Anstrengung zumuten
+10|sich anklammern|se cramponner|wie er sich an dieses Wort »neu« anklammerte
+10|sich bezwingen|se maîtriser|wie er sich nur mühsam bezwang
+10|das Geflunker|les fanfaronnades, les bobards|alles Weitere wäre Faselei und Geflunker
+10|verstört|bouleversé, troublé|nicht immer so verstört
+10|übernächtig|qui a mal dormi, les traits tirés|Sie sehen ziemlich übernächtig aus
+10|wühlen|fouiller, remuer|mit Ihrem Bohren und Wühlen
+10|verordnen|prescrire|dem habe ich einen ausgiebigen Spaziergang verordnet
+10|ausgiebig|copieux, prolongé|einen ausgiebigen Spaziergang
+10|die Nachgiebigkeit|la complaisance, la docilité|mit unvermuteter Nachgiebigkeit
+10|verstohlen|furtivement|verstohlen dabei mir hinter Condors Rücken zublinkend
+10|die Mahnung|l'avertissement, le rappel|Die Mahnung war unnötig
+11|die Verwandlung|la métamorphose|nun überraschte uns eine vollkommene Verwandlung
+11|blendend|éblouissant|dank jener blendenden Strahlung
+11|schimmern|luire, miroiter|Wie frisch gefallener Schnee schimmerte der Kies
+11|der Kies|le gravier|Wie frisch gefallener Schnee schimmerte der Kies
+11|das Spalier|la haie, l'espalier|zwischen dem gradgeschnittenen Spalier
+11|die Erstarrung|la pétrification, l'engourdissement|standen die Bäume in atemloser Erstarrung
+11|gespenstisch|fantomatique|das Mondlicht dermaßen gespenstisch empfunden zu haben
+11|täuschend|trompeur|derart täuschend war die Bezauberung
+11|glitschig|glissant|als wäre sie glitschiges Glas
+11|der Gefährte|le compagnon|die beiden beharrlichen schwarzen Gefährten
+11|der Schattenriß|la silhouette|die als wandernder Schattenriß jede unserer Bewegungen vorauszeichneten
+11|die Überlegenheit|la supériorité|Ich fühlte mich durch diese Überlegenheit
+11|die Einfältigkeit|la naïveté, la sottise|eine derartige Einfältigkeit sich selbst einzugestehen
+11|mindern|diminuer, amoindrir|stärken oder mindern oft unseren Mut
+11|überschwenglich|exubérant, débordant|blendete das überschwengliche Mondlicht
+11|die Türklinke|la poignée de porte|Erst der harte Zuschlag der Türklinke brach die Stille entzwei
+11|entzwei|en deux, en morceaux|brach die Stille entzwei
+11|ermutigt|encouragé|gleichsam ermutigt durch dies irdische Geräusch
+11|sich Vorwürfe machen|se faire des reproches|Ich mach mir schon die ganze Zeit über Vorwürfe
+11|das Geflecht|l'entrelacs|mit schattendem Geflecht
+11|durchsickern|filtrer, s'infiltrer|gegen das durchsickernde Mondlicht
+11|grell|criard, cru (lumière)|Um so greller leuchtete inmitten der Chaussee der eisweiße Kies
+11|gerüstet|préparé, armé|wir sind darauf eingestellt und gerüstet
+11|schmerzstillend|analgésique|seine Schlafmittel und schmerzstillenden Tropfen
+11|die Anverwandten|les proches parents|wie die Anverwandten, die Zugehörigen
+11|unberufenerweise|sans y être invité|die sich unberufenerweise zwischen den Arzt und den Patienten schieben
+11|übelnehmen|prendre mal, en vouloir|Ich nehme Kekesfalva sein Gefrage wirklich nicht übel
+11|verhängnisvoll|funeste, fatal|wie verhängnisvoll diese Aufregung auf ihn wirkt
+11|erschleichen|obtenir par ruse|die ich von ihm erschleichen sollte
+11|verfallen|décliner, dépérir|wie er von Woche zu Woche mehr verfällt
+11|beurteilen|juger, évaluer|Ich kann das natürlich nicht beurteilen
+11|knöchrig|osseux|wie durchsichtig und knöchrig die sind
+11|die Rührseligkeit|la sensiblerie|seine rasche Rührseligkeit gefällt mir nicht
+11|bedenklich|inquiétant, préoccupant|wirkt ein solches Sich-Nachgeben bedenklich
+11|gütig|bon, bienveillant|daß sie plötzlich gütig werden
+11|rasend|effréné, furieux|mit dieser rasenden Ungeduld
+11|niedergeschmettert|anéanti, abattu|Ich war ganz niedergeschmettert.
+11|erfassen|saisir, comprendre|So konnte ich den Gedanken gar nicht gleich erfassen
+11|das Leichenlaken|le linceul|starr liegen in seinem Leichenlaken
+11|entgegnen|répliquer|wollte ich nur irgend etwas entgegnen
+11|entsetzlich|épouvantable|das wäre ja ganz entsetzlich
+11|benommen|étourdi, hébété|sagte ich, ganz benommen
+11|großzügig|généreux|Ein so vornehmer, ein so großzügiger, ein so gütiger Mensch
+11|der Edelmann|le gentilhomme|der erste echte ungarische Edelmann
+11|jäh|brusque, soudain|blieb mit so jähem Ruck stehen
+11|töricht|sot, insensé|etwas Törichtes gesagt zu haben
+11|hochfahrend|hautain|als besonders hochfahrend geschildert
+11|verstummen|se taire|Ich verstummte
+11|zappeln|gigoter, frétiller|wie ein zappelndes Insekt
+11|gackern|caqueter|in einer Hühnersteige und einer gewaltig gackernden dazu
+11|abfällig|désobligeant, péjoratif|ich will nicht sagen abfällige
+11|zutragen|rapporter (des ragots)|Irgend etwas muß man Ihnen doch zugetragen haben.
+11|übertreiben|exagérer|er habe in seiner Beschreibung Ihrer Person übertrieben
+11|das Mißgeschick|la mésaventure, la maladresse|wegen des Mißgeschicks bei der Tanzerei
+11|ausbeuten|exploiter|wie der alte Mann ausgebeutet wird
+11|absichtsvoll|calculateur, intéressé|ein sehr absichtsvoller Bursche
+11|bezeugen|témoigner|so viel Freundschaft bezeugt haben
+11|irremachen|déconcerter, faire douter|darf Sie nicht irremachen
+11|bäurisch|rustre, paysan|der bäurische Kutscher
+11|der Kutscher|le cocher|der bäurische Kutscher starrte neugierig
+11|die Halbheit|la demi-mesure|alles Böse in dieser Welt kommt von der Halbheit
+11|die Gesinnung|l'état d'esprit, les convictions|in Ihrer guten Gesinnung irritiert werden
+11|wahrheitsgetreu|fidèle à la vérité|daß man Sie nicht sehr wahrheitsgetreu informieren wird
+11|zur Verfügung stehen|être à disposition|so stehe ich Ihnen gern zur Verfügung
+11|beschleunigen|accélérer|beschleunigte neuerdings seinen Schritt
+11|die Verstrickung|l'enchevêtrement, l'imbroglio|Seit ich in jene sonderbare Verstrickung geraten
+11|verlocken|attirer, tenter|in immer neue und geheimnisvollere Tiefen verlockte
+11|die Anrüchigkeit|la mauvaise réputation|mit einem leisen Stich von Anrüchigkeit
+11|krumm|tortueux, tordu|in einer altertümlich krummen Gasse
+11|nachsichtig|indulgent|wegen der nachsichtigen Vergeßlichkeit des Portiers
+11|geflissentlich|délibérément|der geflissentlich unterließ
+11|behelligen|importuner|mit dem polizeilich vorgeschriebenen Meldezettel zu behelligen
+11|die Schäferstunde|le rendez-vous galant|für kurze oder längere Schäferstunden
+11|untadelig|irréprochable|Untadelig waren dagegen in diesem dubiosen Lokal
+11|bieder|brave, honnête (un peu borné)|der den biederen Trinkern zugehörte
+11|dumpf|sourd, morne|ihr dumpfes Beisammensein
+11|schalldicht|insonorisé|durch ziemlich dicke und schalldichte
+11|die Zucht|la discipline|der sonst scharf auf Zucht hielt
+11|billigen|approuver|diese weise Maßnahme ausdrücklich gebilligt
+11|verwehren|refuser, interdire|allzuviel Einblick in die heiteren Stunden seiner jungen Leute verwehrte
+11|walten|régner, prévaloir|Diskretion waltete auch in den internen Gebräuchen
+11|die Würde|la dignité|So blieb die Würde der Armee
+11|vortrefflich|excellent|auf das vortrefflichste geschützt
+11|verheißen|promettre|bei den verheißenen Aufklärungen
+11|die Spöttelei|la moquerie|was wird das morgen für eine Spöttelei geben
+11|die Öde|le vide, la désolation|daß im Lokal jene Öde herrschte
+11|zwangsläufig|inévitablement|wie sie das Monatsende in einer kleinen Garnison zwangsläufig verschuldet
+11|unverzüglich|sans délai|bestellte Condor unverzüglich einen Doppelliter hellen Weins
+11|das Trinkgeld|le pourboire|ein so kräftiges Trinkgeld
+11|verschweigen|taire, passer sous silence|was er mir verschweigen
+11|weichen|disparaître, céder|völlig gewichen
+11|jämmerlich|misérable, lamentable|in einem jämmerlichen Dorf
+11|engbrüstig|à la poitrine étroite|einen engbrüstigen, scharfäugigen, kleinen Judenjungen
+11|gefaßt sein auf|s'attendre à|denn auf alles war ich gefaßt gewesen
+11|der Dreikäsehoch|le petit bout d'homme|seit dieser Dreikäsehoch
+11|verschmitzt|malicieux, futé|dieser scharfäugige, verschmitzte Judenbub
+11|der Pächter|le fermier, le locataire|jüdischer Pächter einer Branntweinschenke
+11|der Holzfäller|le bûcheron|Die Holzfäller und Kutscher hielten dort morgens und abends an
+11|die Keilerei|la bagarre|begannen eine Keilerei
+11|kärglich|maigre, chiche|um seine kärgliche Einrichtung zu schützen
+11|die Hebamme|la sage-femme|als Wäscherin und Hebamme
+11|hausieren|colporter|Nebenbei hausierte sie noch
+11|unentbehrlich|indispensable|wie man sich nützlich und unentbehrlich macht
+11|der Krämer|l'épicier, le petit commerçant|den kleinen Krämern
+11|die Verschwendung|le gaspillage|bedeutete für den jämmerlichen Haushalt Verschwendung
+11|die Versicherungsgesellschaft|la compagnie d'assurance|Agent einer angesehenen Versicherungsgesellschaft
+11|die Unermüdlichkeit|l'infatigabilité|gemäß seiner Unermüdlichkeit
+11|vermitteln|servir d'intermédiaire|alles vermittelt
+11|Angebot und Nachfrage|l'offre et la demande|zwischen Angebot und Nachfrage die Brücke spannt
+11|dulden|tolérer|Erst duldete man ihn.
+11|auswandern|émigrer|der nach Amerika auswandern wollte
+11|die Bürgschaft|la caution, la garantie|wenn ein Offizier Bürgschaft benötigte
+11|die Zähigkeit|la ténacité|Mit solcher Unermüdlichkeit und Zähigkeit
+11|das Vermögen|la fortune|richtige Vermögen entstehen
+11|die Anschaffung|l'achat, l'acquisition|Die einzige wesentliche Anschaffung
+11|wohlhabend|aisé, riche|als er schon längst wohlhabend war
+11|der Unternehmer|l'entrepreneur|längst schon Geldgeber und Unternehmer war
+11|sparsam|économe|fleißig, klug und sparsam
+11|das Handelsrecht|le droit commercial|Handelsrecht wie Gewerberecht
+11|die Heereslieferung|la fourniture à l'armée|gewisse Heereslieferungen zugeteilt
