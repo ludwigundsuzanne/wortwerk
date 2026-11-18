@@ -304,7 +304,7 @@ export async function v8_ecrire_en_allemand_dans_une_phrase_a_trou({ browser, pa
   const now = Date.now();
   const { page, ctx, errors } = await open(browser, pageUrl, { local: { settings: { enabled: { zweig: false, literatur: false, alltag: false, journal: false, landwirtschaft: false, perso: false }, updated: 1 } } });
   const key = await page.evaluate(`CARDS.find(c=>c.deck==="wirtschaft"&&hasCloze(c)&&/^die /.test(c.d)).key`);
-  await page.evaluate(`(()=>{state.cards[${JSON.stringify(key)}]={st:2,d:5,s:12,reps:4,lv:2,last:${now}-13*DAY,due:${now}-1000};startSession({main:[${JSON.stringify(key)}],learn:[]});})()`);
+  await page.evaluate(`(()=>{state.cards[${JSON.stringify(key)}]={st:2,d:5,s:12,reps:4,lv:2,lvDay:dayKey(),last:${now}-13*DAY,due:${now}-1000};startSession({main:[${JSON.stringify(key)}],learn:[]});})()`);
   const c = await page.evaluate(`BYKEY[session.cur]`);
   const front = await page.locator(".card").innerText();
   const word = c.d.split(",")[0].replace(/^(der|die|das) /, "");
@@ -317,7 +317,7 @@ export async function v8_ecrire_en_allemand_dans_une_phrase_a_trou({ browser, pa
   assert.match(v, /Richtig/); assert.match(v, /die/, "rappel de l'article");
   assert.ok((await page.locator(".card").innerText()).includes(c.f), "après réponse : le sens français");
   // Retourner : français au recto, allemand au verso.
-  await page.evaluate(`(()=>{const k=CARDS.find(c=>c.deck==="wirtschaft"&&c.key!==${JSON.stringify(key)}).key;state.cards[k]={st:1,d:5,s:1,reps:1,lv:1,last:Date.now(),due:Date.now()-1};session.cur=k;session.q=null;session.shown=false;renderReview();})()`);
+  await page.evaluate(`(()=>{const k=CARDS.find(c=>c.deck==="wirtschaft"&&c.key!==${JSON.stringify(key)}).key;state.cards[k]={st:1,d:5,s:1,reps:1,lv:1,lvDay:dayKey(),last:Date.now(),due:Date.now()-1};session.cur=k;session.q=null;session.shown=false;renderReview();})()`);
   const c2 = await page.evaluate(`BYKEY[session.cur]`);
   const f2 = await page.locator(".card").innerText();
   assert.ok(f2.includes(c2.f) && !f2.includes(c2.d.split(",")[0].replace(/^(der|die|das) /, "")), "carte à retourner : français d'abord, allemand masqué");
@@ -360,6 +360,7 @@ export async function v5_niveaux_qcm_puis_ecriture({ browser, pageUrl }) {
   // wirtschaft-0000 « der Umsatz » en apprentissage → QCM ; wirtschaft-0002 en révision → écrire.
   const { page, ctx, errors } = await open(browser, pageUrl, { local: { settings: { enabled: { zweig: false, literatur: false, alltag: false, journal: false, landwirtschaft: false, perso: false }, daily: 2, v5: 1, v4: 1, updated: 1 },
     cards: { "wirtschaft-0000": { st: 1, d: 5, s: 1, reps: 1, step: 1, last: now - 864e5, due: now - 1000 }, "wirtschaft-0002": { st: 2, d: 5, s: 12, reps: 4, last: now - 13 * 864e5, due: now - 1000 } } } });
+  await page.evaluate(`Object.assign(state.cards["wirtschaft-0002"],{lv:2,lvDay:dayKey()})`); // déjà passée par Wählen et Umdrehen aujourd'hui
   await page.evaluate(`startSession({main:["wirtschaft-0000","wirtschaft-0002"],learn:[]})`);
   assert.equal(await page.locator(".opt").count(), 4, "QCM à 4 choix");
   const right = await page.evaluate(`session.q.right`);
@@ -382,33 +383,6 @@ export async function v5_correction_des_reponses_ecrites({ browser, pageUrl }) {
   const r = await page.evaluate(`[["Bilanz",{d:"die Bilanz, -en"}],["der Bilanz",{d:"die Bilanz, -en"}],["Bilnaz",{d:"die Bilanz, -en"}],["Bauerin",{d:"der Bauer, -n ; die Bäuerin, -nen"}],["sich verabreden",{d:"sich verabreden ; die Verabredung"}],["Katze",{d:"die Bilanz, -en"}]].map(([a,c])=>checkAnswer(a,c).v)`);
   await ctx.close();
   assert.deepEqual(r, ["ok", "mid", "mid", "mid", "ok", "ko"]);
-}
-
-export async function v6_choisir_puis_retourner_puis_ecrire({ browser, pageUrl }) {
-  const { page, ctx, errors } = await open(browser, pageUrl, { local: { settings: { enabled: { zweig: false, literatur: false, alltag: false, journal: false, landwirtschaft: false, perso: false }, updated: 1 } } });
-  const r = await page.evaluate(`(()=>{const c=CARDS.find(x=>x.deck==="wirtschaft"&&!x.prod), now=Date.now(), out=[];
-    let s=schedule(undefined,3,now,c); out.push(stageOf(c,s));          // choisi juste → retourner
-    s=schedule(s,3,now,c); out.push(stageOf(c,s), s.st);               // retourné, su → écrire, encore en apprentissage
-    s=schedule(s,1,now,c); out.push(stageOf(c,s));                     // écrit faux → on revient à retourner
-    s=schedule(s,3,now,c); s=schedule(s,3,now,c); out.push(s.st, Math.round((s.due-now)/DAY)>=1); // écrit juste → révision
-    out.push(stageOf(c,s));                                             // les révisions se font par écrit
-    return out;})()`);
-  assert.deepEqual(r, [2, 3, 1, 2, 2, true, 3]);
-  assert.deepEqual(errors, []); await ctx.close();
-}
-
-export async function v6_fautes_d_ecriture_demain_sinon_loin_et_plafond({ browser, pageUrl }) {
-  const { page, ctx } = await open(browser, pageUrl);
-  const r = await page.evaluate(`(()=>{const c=CARDS.find(x=>x.deck==="wirtschaft"&&!x.prod), now=Date.now();
-    const rev={st:2,d:4,s:200,reps:8,lapses:0,last:now-40*DAY,due:now,lv:2};
-    const ko=schedule(rev,1,now,c), mid=schedule(rev,2,now,c), ok=schedule(rev,3,now,c), easy=schedule(rev,4,now,c);
-    const after=schedule(ko,3,tomorrow()+1,c);
-    return {ko:ko.due===tomorrow(), mid:mid.due===tomorrow(), okDays:Math.round((ok.due-now)/DAY), easyDays:Math.round((easy.due-now)/DAY), lapses:ko.lapses, afterDays:Math.round((after.due-tomorrow())/DAY)};})()`);
-  await ctx.close();
-  assert.ok(r.ko && r.mid, "une faute → demain");
-  assert.ok(r.okDays <= 45 && r.easyDays <= 45 && r.okDays >= 20, "sans faute : loin, mais au plus 45 jours : " + JSON.stringify(r));
-  assert.equal(r.lapses, 1);
-  assert.ok(r.afterDays >= 1 && r.afterDays < r.okDays, "puis l'intervalle regrandit progressivement : " + r.afterDays);
 }
 
 export async function v6_tri_d_un_chapitre_de_zweig({ browser, pageUrl }) {
@@ -453,16 +427,24 @@ export async function v6_page_actu_avec_trois_articles_du_jour({ browser, pageUr
   assert.equal(cur, "heute"); assert.deepEqual(errors, []);
 }
 
-export async function v7_carte_retournee_revient_dans_1_3_ou_5_jours({ browser, pageUrl }) {
+
+export async function v9_trois_etapes_chaque_jour_et_echelle_2_5_10_30({ browser, pageUrl }) {
   const { page, ctx, errors } = await open(browser, pageUrl);
-  const r = await page.evaluate(`(()=>{const c=CARDS.find(x=>x.deck==="wirtschaft"&&!x.prod), now=Date.now();
-    const flip=schedule(undefined,3,now,c);                       // choisi juste → carte à retourner
-    const d=g=>{const s=schedule(flip,g,now,c); return [Math.round((s.due-tomorrow())/DAY)+1, stageOf(c,s)];};
-    return {stage:stageOf(c,flip), ko:d(1), ok:d(3), easy:d(4), label:fmtIvl(schedule(flip,3,now,c).due-now)};})()`);
-  assert.equal(r.stage, 2);
-  assert.deepEqual(r.ko, [1, 2], "Nochmal : demain, toujours à retourner");
-  assert.deepEqual(r.ok, [3, 3], "Gewusst : dans 3 jours, puis à écrire");
-  assert.deepEqual(r.easy, [5, 3], "Leicht : dans 5 jours, puis à écrire");
-  assert.equal(r.label, "3 Tage");
+  const r = await page.evaluate(`(()=>{const c=CARDS.find(x=>x.deck==="wirtschaft"&&hasCloze(x)), out={}, real=Date.now;
+    const d0=new Date(); d0.setHours(12,0,0,0); let T=d0.getTime(); Date.now=()=>T;   // horloge simulée, à midi
+    const run=(s,wGrade)=>{const st=[]; s=schedule(s,1,T,c); st.push(stageIdx(c,s,T)); s=schedule(s,3,T,c); s=schedule(s,1,T,c); st.push(stageIdx(c,s,T));
+      s=schedule(s,3,T,c); st.push(stageIdx(c,s,T)); s=schedule(s,wGrade,T,c); return [s,st];}; // Wählen faux puis juste, Umdrehen Nochmal puis Gewusst, Schreiben
+    const gap=s=>Math.round((s.due-T)/DAY), go=s=>{T+=gap(s)*DAY;};
+    let s, st; [s,st]=run(undefined,3); out.stages=st; out.seq=[gap(s)];
+    for(let i=0;i<4;i++){ go(s); out.start=out.start??stageIdx(c,s,T); [s]=run(s,3); out.seq.push(gap(s)); }
+    go(s); [s]=run(s,2); out.fault=gap(s); out.st=s.st; go(s); [s]=run(s,3); out.after=gap(s);
+    out.flipNoDate=schedule({st:2,step:2,s:10,lv:1,lvDay:dayKey(T),due:T},4,T,c).due<dayEnd();
+    Date.now=real; return out;})()`);
+  assert.deepEqual(r.stages, [0, 1, 2], "Wählen → Umdrehen → Schreiben");
+  assert.equal(r.start, 0, "le jour suivant on recommence par Wählen");
+  assert.deepEqual(r.seq, [2, 5, 10, 30, 30], "sans faute : J+2, J+5, J+10, J+30, puis tous les 30 jours");
+  assert.equal(r.fault, 1, "faute à l'écrit : le lendemain"); assert.equal(r.st, 3);
+  assert.equal(r.after, 2, "puis l'échelle reprend à J+2");
+  assert.ok(r.flipNoDate, "Umdrehen ne fixe pas de date");
   assert.deepEqual(errors, []); await ctx.close();
 }

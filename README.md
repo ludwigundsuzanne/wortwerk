@@ -74,3 +74,9 @@ Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modif
 
 - Choisir (QCM) : mot français + phrase allemande à trou, 4 propositions en allemand. Retourner : mot français + phrase allemande à trou, verso allemand. Aucune étape ne demande de traduire de l’allemand vers le français. Le réglage FR → DE et les cartes inverses sont supprimés.
 - Étape « écrire » en allemand sans indice français : phrase allemande à trou, première lettre et nombre de lettres ; on tape la forme de base (avec article pour un nom). Un mot sans phrase où le mot est repéré (~3 %) s'arrête à l'étape « retourner ». Pas de dictée (refusée).
+
+## v9 (18/11/2026)
+
+- Chaque carte du jour, nouvelle ou en révision, passe par Wählen → Umdrehen → Schreiben dans la même séance (`x.lv` + `x.lvDay`).
+- Seul Schreiben fixe la date : faute (y compris faute de frappe ou d'article) → demain et retour au début ; sans faute → J+2, J+5, J+10, J+30, puis tous les 30 jours (`LADDER`, `x.step`). Wählen faux → reposé dans la séance ; Umdrehen « Nochmal » → la carte revient dans la séance, sinon → Schreiben. FSRS n'est plus utilisé pour les dates.
+- Cartes migrées : le palier de départ est déduit de l'ancien intervalle (`legacyStep`).

@@ -2,23 +2,6 @@
 import assert from "node:assert/strict";
 import { open } from "./harness.mjs";
 
-export async function fsrs_intervalles_coherents({ browser, pageUrl }) {
-  const { page, ctx } = await open(browser, pageUrl);
-  const r = await page.evaluate(`(()=>{const now=Date.now();
-    const g=[1,2,3,4].map(x=>schedule(undefined,x,now));
-    const rev={st:2,d:5,s:10,reps:3,lapses:0,last:now-10*DAY,due:now};
-    const rv=[1,2,3,4].map(x=>schedule(rev,x,now));
-    return {newSt:g.map(c=>c.st),newDue:g.map(c=>Math.round((c.due-now)/MIN)),revSt:rv.map(c=>c.st),revDays:rv.map(c=>Math.round((c.due-now)/DAY)),lapses:rv[0].lapses};})()`);
-  await ctx.close();
-  // v6 : un mot nouveau reste en apprentissage (choisir → retourner → écrire) et revient dans la séance.
-  assert.deepEqual(r.newSt, [1, 1, 1, 1]);
-  assert.deepEqual(r.newDue.slice(0, 3), [1, 1, 1]);
-  // v6 : une faute en révision → demain, sans réapprentissage dans la séance.
-  assert.deepEqual(r.revSt, [2, 2, 2, 2]);
-  assert.ok(r.revDays[1] < r.revDays[2] && r.revDays[2] < r.revDays[3], "difficile < bien < facile : " + r.revDays);
-  assert.equal(r.lapses, 1);
-}
-
 export async function compteur_du_jour_egal_a_la_file({ browser, pageUrl }) {
   // FR → DE activé sur Wirtschaft sans aucune carte vue : les cartes inverses ne sont pas servables.
   const { page, ctx } = await open(browser, pageUrl, { local: { settings: { prod: { wirtschaft: true }, newPerDay: { wirtschaft: 200 }, updated: 1 } } });

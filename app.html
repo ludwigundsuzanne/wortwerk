@@ -458,43 +458,28 @@ const AGAIN=1*MIN; // retour dans la séance entre deux étapes d'un mot
 const tomorrow=()=>dayEnd()+1; // demain, à la première séance
 
 /* st : 0 nouveau, 1 apprentissage, 2 révision, 3 réapprentissage, -1 déjà connu */
-/* Étapes d'un mot (x.lv) : 0 choisir (QCM), 1 retourner la carte, 2 écrire. Il n'entre en révision qu'une fois écrit sans faute.
-   En révision : sans faute → intervalle FSRS (plafonné à MAX_IVL) ; avec une faute → demain, puis des intervalles qui regrandissent. */
+/* Chaque jour où une carte revient (nouvelle ou en révision) : Wählen → Umdrehen → Schreiben, dans la même séance.
+   Seul le résultat de Schreiben fixe la date suivante : faute → demain et retour au début de l'échelle ;
+   sans faute → J+2, puis J+5, J+10, J+30, puis tous les 30 jours. x.lv = étape du jour, x.lvDay = jour de cette étape. */
 const STAGES=["choose","flip","write"];
+const LADDER=[2,5,10,30];
 // L'étape « écrire » se fait dans une phrase allemande à trou : un mot sans phrase où on le repère s'arrête à « retourner ».
 const hasCloze=c=>{if(!c)return true; if(c._cz===undefined) c._cz=!!(c.e&&maskEx(c.e,c.d)); return c._cz;};
 const lastStage=c=>state.settings.write!==false&&hasCloze(c)?2:1;
-function stageIdx(c,s){if(!s||!(s.st>0))return 0; const L=lastStage(c); return s.st===2?L:Math.min(L,s.lv||0);}
+function stageIdx(c,s,now=Date.now()){if(!s||!(s.st>0)||s.lvDay!==dayKey(now))return 0; return Math.min(lastStage(c),s.lv||0);}
+const legacyStep=x=>x.st===2?((x.s||0)>=20?3:(x.s||0)>=8?2:(x.s||0)>=4?1:0):0;
 function schedule(c, g, now, card){
-  const stage=stageIdx(card,c);
-  const x = c&&c.st>0 ? {...c} : {st:0,reps:0,lapses:0};
-  x.reps=(x.reps||0)+1;
-  const last=stage===lastStage(card); // dernière étape pour ce mot
-  if(!x.st){ // nouveau : première rencontre (QCM)
-    x.d=D0(g); x.s=W[g-1]; x.st=1; x.lv=g>=3?1:0; x.due=now+AGAIN;
-  } else if(x.st===1||x.st===3){
-    x.s=shortS(x.s,g); x.d=nextD(x.d,g);
-    if(stage===1){ // carte retournée : À revoir → demain, Su → dans 3 jours, Facile → dans 5 jours (puis on l'écrit)
-      const days=g===1?1:g===4?5:3; x.due=tomorrow()+(days-1)*DAY; x.s=Math.max(x.s,days);
-      if(g>=3){ if(last){x.st=2;} x.lv=2; }
-    }
-    else if(last&&g>=3){x.st=2; x.lv=2; x.due=now+(g===4?Math.max(ivlDays(x.s),2):ivlDays(x.s))*DAY;}
-    else{
-      if(g>=3) x.lv=Math.min(2,(x.lv||0)+1);
-      else if(g===1) x.lv=Math.max(0,(x.lv||0)-1);
-      x.due=now+AGAIN;
-    }
-  } else { // révision
-    const t=Math.max(0,(now-(x.last||now))/DAY), r=R(t,x.s);
-    if(g===1){x.lapses=(x.lapses||0)+1; x.s=forgetS(x.d,x.s,r); x.d=nextD(x.d,1); x.due=Math.max(now+AGAIN,tomorrow());}
-    else{
-      const sOf=gg=>t<1?shortS(x.s,gg):recallS(x.d,x.s,r,gg);
-      const ig=ivlDays(sOf(3)), ie=Math.min(MAX_IVL,Math.max(ivlDays(sOf(4)),ig+1));
-      if(g===2){x.s=Math.min(x.s,sOf(2)); x.d=nextD(x.d,2); x.due=Math.max(now+AGAIN,tomorrow());} // presque : demain aussi
-      else{x.s=sOf(g); x.d=nextD(x.d,g); x.due=now+(g===3?ig:ie)*DAY;}
-    }
+  const stage=stageIdx(card,c,now), L=lastStage(card), today=dayKey(now);
+  const x = c&&c.st>0 ? {...c} : {st:0,reps:0,lapses:0,step:0};
+  if(x.step===undefined) x.step=legacyStep(x);
+  x.reps=(x.reps||0)+1; x.last=now; if(!x.st) x.st=1; x.lvDay=today;
+  if(stage<L){ // Wählen (juste → Umdrehen) ; Umdrehen (Nochmal → la revoir, sinon → Schreiben) : on reste dans la séance
+    x.lv=(stage===0?g>=3:g>=2)?stage+1:stage; x.due=now+AGAIN; return x;
   }
-  x.last=now; return x;
+  x.lv=0;
+  if(g<=2){ if(x.st===2)x.lapses=(x.lapses||0)+1; if(x.st===2)x.st=3; x.step=0; x.s=1; x.due=tomorrow(); }
+  else{ const k=Math.min(x.step,LADDER.length-1), days=LADDER[k]; x.st=2; x.step=Math.min(k+1,LADDER.length-1); x.s=days; x.due=tomorrow()+(days-1)*DAY; }
+  return x;
 }
 function fmtIvl(ms){const m=ms/MIN; if(m<60)return Math.max(1,Math.round(m))+" Min."; const toNight=dayEnd()-Date.now(); if(ms>toNight){const d=Math.round((ms-toNight)/DAY)+1; if(d<30)return d+(d>1?" Tage":" Tag"); if(d<365)return (d/30).toFixed(1).replace(".0","").replace(".",",")+" Mon."; return (d/365).toFixed(1).replace(".0","").replace(".",",")+" J.";} return Math.round(m/60)+" Std.";}
 
@@ -1053,14 +1038,15 @@ function renderReview(){
   const dots=[1,2,3].map(i=>`<i class="${i<=Q.lv?"on":""}"></i>`).join("");
   let below="";
   if(Q.lv===2){
-    below=sh?`<div class="grades three">${[[1,"Nochmal"],[3,"Gewusst"],[4,"Leicht"]].map(([g,l])=>`<button class="g${g}" data-g="${g}" aria-label="${l}, wieder in ${prev[g-1]}">${l}<small>${prev[g-1]}</small></button>`).join("")}</div>`
+    const sub=g=>lastStage(c)>1?(g===1?"noch einmal":"→ Schreiben"):prev[g-1];
+    below=sh?`<div class="grades three">${[[1,"Nochmal"],[3,"Gewusst"],[4,"Leicht"]].map(([g,l])=>`<button class="g${g}" data-g="${g}" aria-label="${l}, ${sub(g)}">${l}<small>${sub(g)}</small></button>`).join("")}</div>`
       :`<button class="btn reveal" id="show">Umdrehen</button>`;
   }else if(Q.lv===1){
     below=`<div class="opts">${Q.opts.map((o,i)=>`<button class="opt${sh?(i===Q.right?" right":i===Q.pick?" wrong":""):""}" data-o="${i}" ${sh?"disabled":""} lang="${fr?"de":"fr"}"><span class="k">${i+1}</span>${esc(o)}</button>`).join("")}</div>
       ${sh?`<button class="btn reveal" id="next" data-g="${Q.g}">Weiter</button>`:""}`;
   }else{
     const V={ok:["ok","Richtig!"],mid:["mid","Fast"],ko:["ko","Nicht ganz"]}[Q.res&&Q.res.v||"ko"];
-    below=sh?`<p class="verdict ${V[0]}" role="status">${V[1]}${Q.typed?` · du hast „${esc(Q.typed)}“ geschrieben`:""}${Q.res&&Q.res.note?`<span>${esc(Q.res.note)}</span>`:""}</p>
+    below=sh?`<p class="verdict ${V[0]}" role="status">${V[1]}${Q.typed?` · du hast „${esc(Q.typed)}“ geschrieben`:""}${Q.res&&Q.res.note?`<span>${esc(Q.res.note)}</span>`:""}<span>Wieder in ${prev[Q.g-1]}</span></p>
       <div class="twobtn"><button class="btn" id="next" data-g="${Q.g}">Weiter</button>${Q.g<3?`<button class="btn ghost" data-g="3">Ich hatte recht</button>`:`<button class="btn ghost" data-g="4">Leicht</button>`}</div>`
       :`<form class="write" id="wf"><input id="wi" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${writeHint(c).noun?"Mit Artikel schreiben":"Das deutsche Wort"}" aria-label="Das deutsche Wort"><div class="twobtn"><button class="btn" type="submit">Prüfen</button><button class="btn ghost" type="button" id="dunno">Weiß ich nicht</button></div></form>`;
   }
@@ -1111,17 +1097,18 @@ function speak(c){
 function logDay(k,field,delta=1){state.log[k]=state.log[k]||{r:0,n:0};state.log[k][field]=Math.max(0,(state.log[k][field]||0)+delta);}
 function grade(g){
   const key=session.cur, prev=state.cards[key], now=Date.now(), day=dayKey(now);
-  const next=schedule(prev,g,now,BYKEY[key]), fields=[];
+  const card=BYKEY[key], wrote=stageIdx(card,prev,now)===lastStage(card);
+  const next=schedule(prev,g,now,card), fields=[];
   if(!prev||!(prev.st>0)){next.firstDay=day;fields.push("n");}
-  else{fields.push("r"); if(prev.st===2){fields.push("v"); if(g===1)fields.push("a");}}
+  else{fields.push("r"); if(prev.st===2&&wrote){fields.push("v"); if(g<=2)fields.push("a");}}
   fields.forEach(f=>logDay(day,f));
   const ms=Math.min(60000,Math.max(0,now-(session.t0||now))); logDay(day,"ms",ms); // temps réel passé, plafonné à 1 min par carte
   if(state.prio[key]) delete state.prio[key];
   state.cards[key]=next;
-  const learning=next.st===1||next.st===3;
+  const learning=next.due<=dayEnd(); // encore une étape aujourd'hui
   session.hist.push({key,prev,counted:!learning,day,fields,g,ms});
   session.tally[g]++;
-  if(learning){ if(next.due<=dayEnd()) session.learn.push(key); }
+  if(learning) session.learn.push(key);
   else session.done++;
   markDirty(deckOfKey(key),"meta");
   nextCard();
