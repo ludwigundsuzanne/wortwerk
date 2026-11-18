@@ -8,20 +8,22 @@ const totals = `(()=>{const per=todayStats();let nw=0,due=0;for(const id of ORDE
 
 export async function budget_regle_les_mots_nouveaux_sur_le_temps({ browser, pageUrl }) {
   // 10 min/jour, 70 % pour les cartes = 420 s ; 9 s par passage, 27 s par mot nouveau.
-  const A = await open(browser, pageUrl);
+  // v4 : le plafond par le temps devient facultatif ; on le réactive pour ce test (10 min).
+  const B10 = { settings: { budget: true, minutes: 10, v4: 1, updated: 1 } };
+  const A = await open(browser, pageUrl, { local: B10 });
   const a = await A.page.evaluate(totals); await A.ctx.close();
   assert.equal(a.nw, 15, "jour sans révision : 420 / 27 = 15 mots nouveaux");
-  const B = await open(browser, pageUrl, { local: { cards: due(30) } });
+  const B = await open(browser, pageUrl, { local: { ...B10, cards: due(30) } });
   const b = await B.page.evaluate(totals); await B.ctx.close();
   assert.equal(b.due, 30); assert.equal(b.nw, 5, "30 révisions = 270 s, il reste 150 s = 5 mots nouveaux");
-  const C = await open(browser, pageUrl, { local: { cards: due(60) } });
+  const C = await open(browser, pageUrl, { local: { ...B10, cards: due(60) } });
   const c = await C.page.evaluate(totals);
   const txt = await C.page.locator(".steps").innerText(); await C.ctx.close();
   assert.equal(c.nw, 0, "révisions au-delà du temps du jour : aucun mot nouveau");
   assert.match(txt, /pas de mot nouveau aujourd'hui/);
   const D = await open(browser, pageUrl, { local: { cards: due(60), settings: { budget: false, updated: 1 } } });
   const d = await D.page.evaluate(totals); await D.ctx.close();
-  assert.ok(d.nw > 15, "budget désactivé : limites par deck, comme en v2");
+  assert.equal(d.nw, 15, "v4, budget désactivé : 15 mots nouveaux par jour, même avec 60 révisions");
 }
 
 export async function plafond_du_jour_stable_pendant_la_seance({ browser, pageUrl }) {
@@ -39,7 +41,7 @@ export async function reglages_v2_intacts_remplaces_reglages_modifies_gardes({ b
   const v2 = { zweig: 10, literatur: 3, wirtschaft: 5, alltag: 4, journal: 4, perso: 5 };
   const A = await open(browser, pageUrl, { local: { settings: { newPerDay: v2, updated: 5 } } });
   const a = await A.page.evaluate(`state.settings.newPerDay`); await A.ctx.close();
-  assert.deepEqual(a, { zweig: 10, literatur: 2, wirtschaft: 2, alltag: 3, journal: 4, landwirtschaft: 3, perso: 5 });
+  assert.deepEqual(a, { zweig: 6, literatur: 1, wirtschaft: 2, alltag: 2, journal: 2, landwirtschaft: 2, perso: 5 }, "v2 → v3 → v4 : 15 mots nouveaux par jour en mélange");
   const B = await open(browser, pageUrl, { local: { settings: { newPerDay: { ...v2, wirtschaft: 8 }, updated: 5 } } });
   const b = await B.page.evaluate(`state.settings.newPerDay.wirtschaft`); await B.ctx.close();
   assert.equal(b, 8, "un réglage modifié par l'utilisateur n'est pas touché");
@@ -248,7 +250,7 @@ export async function sauvegarde_v3_aller_retour({ browser, pageUrl }) {
     return { texts: s.texts.map(x => x.title), bodies: Object.values(s.bodies), gen: Object.keys(s.gen), g: s.gen.journal.map(c => c.id), src: s.custom[0].src.title, prio: Object.keys(s.prio).length, c: s.log[dayKey()].c, min: s.settings.minutes };
   }, ARTICLE);
   await ctx.close();
-  assert.deepEqual(r, { texts: ["T"], bodies: [ARTICLE], gen: ["alltag", "journal", "landwirtschaft"], g: ["journal-gabc0"], src: "T", prio: 1, c: 1, min: 10 });
+  assert.deepEqual(r, { texts: ["T"], bodies: [ARTICLE], gen: ["alltag", "journal", "landwirtschaft"], g: ["journal-gabc0"], src: "T", prio: 1, c: 1, min: 15 });
 }
 
 export async function lecteur_et_fiche_sans_debordement_mobile({ browser, pageUrl }) {
@@ -269,7 +271,7 @@ export async function deck_landwirtschaft_present_et_renouvelable({ browser, pag
   const ai = [[{ d: "die Hofübergabe, -n", f: "la transmission de la ferme", e: "Die Hofübergabe an die Tochter ist für 2027 geplant." }]];
   const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }), local: { settings: { newPerDay: { zweig: 10, literatur: 3, wirtschaft: 5, alltag: 4, journal: 4, perso: 5 }, updated: 5 } } });
   const r = await page.evaluate(`({n:CARDS.filter(c=>c.deck==="landwirtschaft").length,np:state.settings.newPerDay.landwirtschaft,on:state.settings.enabled.landwirtschaft,left:todayStats().landwirtschaft.newLeft,ex:lookupKey("Gülle")&&BYKEY[lookupKey("Gülle")].deck})`);
-  assert.ok(r.n >= 110); assert.equal(r.np, 3); assert.equal(r.on, true); assert.ok(r.left > 0, "des mots Landwirtschaft entrent dans la séance"); assert.equal(r.ex, "landwirtschaft");
+  assert.ok(r.n >= 110); assert.equal(r.np, 2); assert.equal(r.on, true); assert.ok(r.left > 0, "des mots Landwirtschaft entrent dans la séance"); assert.equal(r.ex, "landwirtschaft");
   await page.click('[data-v="decks"]'); await page.waitForSelector("#gengo");
   await page.click('[data-gd="landwirtschaft"]'); await page.click("#gengo");
   await page.waitForFunction(`state.gen.landwirtschaft.length===1`);
@@ -277,4 +279,60 @@ export async function deck_landwirtschaft_present_et_renouvelable({ browser, pag
   await ctx.close();
   assert.deepEqual(p, { deck: "landwirtschaft", prompt: true });
   assert.deepEqual(errors, []);
+}
+
+// ---------- v4 ----------
+export async function v4_mix_quotidien_de_quinze_mots_tous_decks({ browser, pageUrl }) {
+  const { page, ctx } = await open(browser, pageUrl);
+  const r = await page.evaluate(`(()=>{const q=buildQueue();const decks={};q.main.forEach(k=>{const d=BYKEY[k].deck;decks[d]=(decks[d]||0)+1;});return {n:q.main.length,decks,goal:goalOf()};})()`);
+  await ctx.close();
+  assert.equal(r.n, 15); assert.equal(r.goal, 15);
+  assert.equal(r.decks.zweig, 6, "Zweig en tête");
+  for (const d of ["wirtschaft", "alltag", "journal", "landwirtschaft", "literatur"]) assert.ok(r.decks[d] >= 1, "chaque deck représenté : " + d);
+}
+
+export async function v4_carte_francais_d_abord_mot_allemand_masque({ browser, pageUrl }) {
+  const { page, ctx, errors } = await open(browser, pageUrl, { local: { settings: { enabled: { zweig: false, literatur: false, alltag: false, journal: false, landwirtschaft: false, perso: false }, updated: 1 } } });
+  await page.click("#go");
+  const c = await page.evaluate(`BYKEY[session.cur]`);
+  const front = await page.locator(".card").innerText();
+  assert.ok(front.includes(c.f), "le recto montre le français");
+  assert.ok(!front.includes(c.d.split(",")[0].replace(/^(der|die|das) /, "")), "le mot allemand n'apparaît pas au recto : " + front);
+  assert.match(front, /…/, "la phrase allemande est là, mot masqué");
+  await page.click(".card");
+  const back = await page.locator(".card").innerText();
+  assert.ok(back.includes(c.d), "la réponse est l'allemand");
+  const before = await page.evaluate(`session.main.length`);
+  await page.click('[data-g="3"]');
+  assert.equal(await page.evaluate(`session.main.length`), before - 1);
+  assert.deepEqual(errors, []); await ctx.close();
+}
+
+export async function v4_retirer_une_carte_trop_facile_et_annuler({ browser, pageUrl }) {
+  const now = Date.now();
+  const { page, ctx } = await open(browser, pageUrl, { local: { cards: { "alltag-0000": { st: 2, d: 5, s: 3, reps: 3, last: now - 5 * 864e5, due: now - 864e5 } } } });
+  await page.click("#go");
+  await page.evaluate(`(()=>{session.main=session.main.filter(k=>k!=="alltag-0000");session.main.unshift(session.cur);session.cur="alltag-0000";renderReview();})()`);
+  await page.click("#known");
+  assert.equal(await page.evaluate(`state.cards["alltag-0000"].st`), -1, "carte en révision retirée");
+  await page.click("#undo");
+  assert.equal(await page.evaluate(`state.cards["alltag-0000"].st`), 2, "annulation rétablit la carte");
+  await ctx.close();
+}
+
+export async function v4_reviser_un_chapitre_passe({ browser, pageUrl }) {
+  const { page, ctx } = await open(browser, pageUrl, { local: { settings: { chapter: 8, updated: 1 } } });
+  await page.click('[data-v="lesen"]');
+  await page.click('.chap[data-c="3"]');
+  await page.click("#chapgo");
+  const r = await page.evaluate(`({label:session.label,all:[session.cur,...session.main].every(k=>BYKEY[k].deck==="zweig"&&BYKEY[k].c===3),n:session.total})`);
+  await ctx.close();
+  assert.equal(r.label, "Zweig, chapitre 3"); assert.ok(r.all); assert.ok(r.n > 5);
+}
+
+export async function v4_fiche_fresh2desk_dans_les_decks({ browser, pageUrl }) {
+  const { page, ctx } = await open(browser, pageUrl);
+  const r = await page.evaluate(`({w:DECKS.wirtschaft.cards.some(c=>c.d.startsWith("die Absichtserklärung")),l:DECKS.landwirtschaft.cards.some(c=>c.d.startsWith("die Mindestbestellmenge"))})`);
+  await ctx.close();
+  assert.ok(r.w && r.l);
 }

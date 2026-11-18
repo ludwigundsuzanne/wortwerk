@@ -21,14 +21,14 @@ export async function ajout_simple_et_doublon({ browser, pageUrl }) {
 export async function ajout_en_serie_rapporte_les_rejets({ browser, pageUrl }) {
   const { page, ctx } = await open(browser, pageUrl);
   await page.click('[data-v="neu"]');
-  await page.fill("#bulk", "die Abmahnung | l'avertissement | Er bekam eine Abmahnung; danach war er vorsichtig.\nder Umsatz | le CA\nder Zwischenstand\nder Einwand\tl'objection");
+  await page.fill("#bulk", "die Abmahnung | l'avertissement | Er bekam eine Abmahnung; danach war er vorsichtig.\nder Umsatz | le CA\nder Zwischenstand\nder Zwischenruf\tl'interjection");
   await page.click("#bulkgo");
   const res = await page.locator("#bulkres").innerText();
   const custom = await page.evaluate(`state.custom.map(c=>[c.d,c.f,c.e])`);
   await ctx.close();
   assert.equal(custom.length, 2);
   assert.deepEqual(custom[0], ["die Abmahnung", "l'avertissement", "Er bekam eine Abmahnung; danach war er vorsichtig."]);
-  assert.deepEqual(custom[1], ["der Einwand", "l'objection", ""]);
+  assert.deepEqual(custom[1], ["der Zwischenruf", "l'interjection", ""]);
   assert.match(res, /2 mots ajoutés/); assert.match(res, /Doublons ignorés : der Umsatz/); assert.match(res, /Sans traduction : der Zwischenstand/);
 }
 

@@ -1,6 +1,16 @@
 # Wortwerk — vocabulaire allemand en répétition espacée
 
-Version 3. L'application est une page HTML unique, publiée comme Artifact claude.ai.
+Version 4. L'application est une page HTML unique, publiée comme Artifact claude.ai.
+
+## Ce que la v4 ajoute (18/11/2026)
+
+- **Français d'abord** : chaque carte montre le sens français et la phrase allemande où le mot est masqué ; la réponse est le mot allemand (`frFirst`, `maskEx`, réglage `settings.dir` par deck, `"fr"` par défaut). Les ids et l'historique des cartes ne changent pas.
+- **Mix quotidien** : 15 mots nouveaux par jour répartis sur tous les decks, Zweig en tête (`SHARE`, `splitGoal`) ; le plafond par le temps devient facultatif (`migrateV4`).
+- **Revenir à un chapitre** de Zweig : bouton « Réviser ce chapitre » dans le glossaire (`chapterQueue`).
+- **Retirer une carte trop facile** à tout moment (corbeille sur la carte, annulable ; « Réapprendre » dans Decks).
+- **Refonte** : palette crème/corail/bleu, Work Sans, barre d'onglets en bas sur téléphone, fiche à retourner d'un toucher, glisser à droite = Su, à gauche = À revoir, trois boutons.
+- **Actu du jour** : lien vers la dernière édition de « tagesschau in 100 Sekunden ».
+- **Fiche Fresh2Desk** : 60 mots ajoutés à Wirtschaft, 27 à Landwirtschaft (fin de `tools/wirtschaft.txt` et `tools/landwirtschaft.txt`).
 
 ## Ce que la v3 ajoute
 

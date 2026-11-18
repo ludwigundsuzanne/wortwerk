@@ -110,3 +110,64 @@ die Börsennotierung ; börsennotiert|la cotation ; coté en bourse|Börsennotie
 der Börsengang, ¨-e|l'introduction en bourse (IPO)|Der Börsengang wurde wegen der Marktlage verschoben.
 der Leerverkauf, ¨-e|la vente à découvert|Hedgefonds setzen mit Leerverkäufen auf fallende Kurse.
 die Kursschwankung, -en|la fluctuation des cours|Kursschwankungen gehören zum Aktienmarkt.
+# Fiche Fresh2Desk (pitch, business model, prospection) — ajoutée le 18/11/2026
+die Absichtserklärung, -en (LOI)|la lettre d'intention|Bis zum Pitch wollen wir mindestens eine unterschriebene Absichtserklärung vorweisen.
+etw. vorweisen|présenter, pouvoir justifier de qqch|Was können wir am Pitch-Tag idealerweise vorweisen?
+der Pilotversuch, -e ; das Pilotprojekt|l'essai pilote ; le projet pilote|Wir suchen ein bis zwei Unternehmen für einen vierwöchigen Pilotversuch.
+unverbindlich|sans engagement|Der Pilot soll zunächst unverbindlich sein.
+die Zahlungsbereitschaft|la disposition à payer|Wie hoch ist die Zahlungsbereitschaft der Personalabteilung?
+die Standortpauschale, -n|le forfait par site|Wir prüfen eine Standortpauschale von etwa 1,50 Euro pro Mitarbeitendem und Monat.
+die Pauschale, -n ; pauschal|le forfait ; forfaitaire|Die Lieferpauschale ist im Preis enthalten.
+die Provision, -en|la commission|Wäre eine kleine Provision für die Bestellabwicklung grundsätzlich denkbar?
+die Marge, -n ; die Bruttomarge|la marge ; la marge brute|Welche Marge bleibt nach Lieferung, Zahlungsgebühren und Verpackung?
+die Einnahmequelle, -n|la source de revenus|Das Büroobst wäre eine zusätzliche Einnahmequelle.
+der Warenkorb, ¨-e ; der Bestellwert|le panier ; la valeur de commande|Der durchschnittliche Bestellwert soll bei mindestens 25 Euro liegen.
+die Wiederbestellquote, -n ; der Wiederkauf|le taux de réachat ; le réachat|Die Wiederbestellquote ist aussagekräftiger als ein freundliches „interessant“.
+der Erstkäufer, -|le primo-acheteur|Mindestens 40 Prozent der Erstkäufer sollen erneut bestellen.
+die Wirtschaftlichkeit ; wirtschaftlich tragfähig|la rentabilité ; viable économiquement|Erst die Wirtschaftlichkeit beweisen, dann skalieren.
+die Deckungsbeitragsrechnung|le calcul de la marge sur coûts variables|Wir müssen eine vollständige Deckungsbeitragsrechnung erstellen.
+die Annahme, -n ; die Hypothese, -n|l'hypothèse|Alle Werte sind Annahmen und müssen im Pilot überprüft werden.
+etw. widerlegen|réfuter, infirmer|Welche Hypothese wurde bestätigt, und welche widerlegt?
+das Finanzmodell, -e ; das Szenario, Szenarien|le modèle financier ; le scénario|Das Finanzmodell rechnet mit drei Szenarien über 36 Monate.
+der Finanzierungsbedarf|le besoin de financement|Der Finanzierungsbedarf wird aus dem nächsten Meilenstein abgeleitet.
+die Mittelverwendung|l'utilisation des fonds|Die letzte Folie zeigt unsere Bitte und die Mittelverwendung.
+der Liquiditätsbedarf|le besoin de trésorerie|Wie hoch ist der Liquiditätsbedarf bis zum nächsten Meilenstein?
+Kapital aufnehmen ; Anteile abgeben|lever des fonds ; céder des parts|Wir prüfen Fördermittel, bevor wir Anteile abgeben.
+nicht verwässernd ; die Verwässerung|non dilutif ; la dilution|Nicht verwässernde Förderung prüfen wir zuerst.
+das Wandeldarlehen, -|le prêt convertible (BSA AIR)|Ein Wandeldarlehen wäre eine Alternative zur Kapitalerhöhung.
+der Zuschuss, ¨-e|la subvention, l'aide non remboursable|Ein Zuschuss muss nicht zurückgezahlt werden.
+die Fördermittel (Pl.) ; die Förderfähigkeit|les aides publiques ; l'éligibilité aux aides|Vor der GmbH-Gründung klären wir die Förderfähigkeit.
+das Gründungsstipendium, -stipendien|la bourse de création d'entreprise|Das EXIST-Gründungsstipendium wäre der nächste Schritt.
+die Rechtsform, -en|la forme juridique|Welche Rechtsform ist für uns sinnvoll?
+die Gründervereinbarung, -en|le pacte d'associés (entre fondateurs)|Rollen, Zeitaufwand und Vesting stehen in der Gründervereinbarung.
+der Mitgründer, - ; die Mitgründerin, -nen|le cofondateur ; la cofondatrice|Ich rufe gemeinsam mit meinem Mitgründer an.
+die Traktion|la traction (preuve d'usage)|Auf der Folie „Pilot und Traktion“ stehen nur echte Zahlen.
+die Nische, -n ; die Positionierung|la niche ; le positionnement|Wie verteidigen wir unsere Nische gegen einen regionalen Lieferdienst?
+der Türöffner, -|la porte d'entrée, l'argument d'appel|Ist Büroobst ein guter Türöffner für den Hofladen?
+der Mitarbeiter-Benefit, -s|l'avantage salarié|Welche Mitarbeiter-Benefits werden bei Ihnen besonders häufig genutzt?
+der Sachbezug, ¨-e ; die Sachbezugskarte|l'avantage en nature ; la carte avantage en nature|Der steuerfreie 50-Euro-Sachbezug ist rechtlich noch ungeprüft.
+steuerfrei ; die steuerliche Einschätzung|exonéré d'impôt ; l'avis fiscal|Wir holen eine schriftliche steuerliche Einschätzung ein.
+der Budgetverantwortliche, -n|le détenteur du budget|Pro Unternehmen den tatsächlichen Budgetverantwortlichen identifizieren.
+der Entscheider, -|le décideur|Eine Einführung zum Entscheider ist mehr wert als ein Lob.
+die Akquise ; akquirieren|la prospection commerciale ; prospecter|Suzanne übernimmt die Unternehmensakquise.
+der Erstkontakt, -e ; die Erstansprache|le premier contact ; la prise de contact|Beim Erstkontakt zuerst Fragen stellen und zuhören.
+das Bedarfsgespräch, -e|l'entretien de découverte des besoins|Ziel des Anrufs ist ein kurzes Bedarfsgespräch.
+der Gesprächsleitfaden, ¨|le guide d'entretien|Der Gesprächsleitfaden hilft beim ersten Anruf.
+der Folgetermin, -e|le rendez-vous de suivi|Ein Folgetermin ist ein besserer Beweis als ein freundliches Interesse.
+die Zusage, -n ; die Absage, -n|l'accord, l'engagement ; le refus|Eine konkrete, dokumentierte Absage mit Gründen hilft uns auch.
+der Einwand, ¨-e|l'objection|Notiert Zitate, Einwände und verworfene Hypothesen.
+nachfragen ; die Rückfrage, -n|relancer, se renseigner ; la question de suivi|Ich wollte kurz nachfragen, ob meine Nachricht angekommen ist.
+die Rückmeldung, -en|le retour, le feedback|Wenn das Angebot nicht passt, hilft uns auch eine offene Rückmeldung.
+zuständig sein (für)|être responsable (de), compétent|Falls Sie nicht zuständig sind, freue ich mich über einen Hinweis.
+jdn verbinden|passer qqn (au téléphone)|Können Sie mich bitte mit der Personalabteilung verbinden?
+an etw. vorbeiplanen|planifier à côté de qqch|Damit wir nicht an Ihrem Bedarf vorbeiplanen: Was ist Ihr Budget?
+die Größenordnung, -en|l'ordre de grandeur|Wäre das grundsätzlich in einer Größenordnung, die Sie prüfen würden?
+die Folie, -n|la diapositive|Das Pitch Deck umfasst etwa zwölf Folien.
+die Probe, -n|la répétition|Wir planen fünf zeitgemessene Proben, zwei davon vor externen Personen.
+der Gewerbepark, -s ; das Gewerbegebiet, -e|le parc d'activités ; la zone d'activités|Zuerst hohe Dichte in einem Gewerbegebiet aufbauen.
+der Jahresvertrag, ¨-e ; die Vorauszahlung|le contrat annuel ; le paiement anticipé|Eine Vorauszahlung mit Rabatt wäre beim Jahresvertrag denkbar.
+die Zahlungsgebühr, -en|les frais de paiement|In der Rechnung fehlen noch Zahlungsgebühren und Verpackung.
+etw. abwickeln ; die Abwicklung|traiter, gérer ; le traitement (d'une commande)|Zahlung und Kundenservice wickeln wir im Pilot manuell ab.
+etw. bündeln|regrouper, mutualiser|Fresh2Desk bündelt die Bestellungen eines Unternehmens.
+etw. ableiten (aus)|déduire (de)|Den Betrag leiten wir aus dem nächsten messbaren Meilenstein ab.
+belastbar|solide, fiable (données)|Erste belastbare Nutzungsdaten liegen vor.

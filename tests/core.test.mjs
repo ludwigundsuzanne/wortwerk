@@ -44,7 +44,7 @@ export async function preparer_chapitre_ne_vaut_que_pour_aujourdhui({ browser, p
   await page.click("#boost");
   const r = await page.evaluate(`({setting:state.settings.newPerDay.zweig, left:todayStats().zweig.newLeft, unseen:CARDS.filter(c=>c.deck==="zweig"&&!state.cards[c.key]&&c.c<=state.settings.chapter+1).length})`);
   await ctx.close();
-  assert.equal(r.setting, 10, "le réglage permanent ne doit pas changer");
+  assert.equal(r.setting, 6, "le réglage permanent ne doit pas changer");
   assert.equal(r.left, r.unseen, "tous les mots jusqu'au chapitre suivant sont proposés aujourd'hui");
 }
 
@@ -62,7 +62,7 @@ export async function onglet_pendant_revision_quitte_la_session({ browser, pageU
 export async function fr_de_ne_revele_pas_la_reponse({ browser, pageUrl }) {
   // Une carte Wirtschaft déjà en révision → sa carte inverse devient nouvelle.
   const now = Date.now();
-  const { page, ctx } = await open(browser, pageUrl, { local: { settings: { prod: { wirtschaft: true }, enabled: { zweig: false, literatur: false, alltag: false, journal: false, perso: false }, newPerDay: { wirtschaft: 0 }, updated: 1 },
+  const { page, ctx } = await open(browser, pageUrl, { local: { settings: { prod: { wirtschaft: true }, dir: { wirtschaft: "de" }, enabled: { zweig: false, literatur: false, alltag: false, journal: false, perso: false }, newPerDay: { wirtschaft: 0 }, updated: 1 },
     cards: { "wirtschaft-0000": { st: 2, d: 5, s: 30, reps: 2, last: now - 40 * 864e5, due: now + 10 * 864e5 } } } });
   await page.evaluate(`state.settings.newPerDay.wirtschaft=1`);
   await page.evaluate(`startSession()`);

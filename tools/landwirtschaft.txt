@@ -117,3 +117,31 @@ der Forst ; die Forstwirtschaft|la forêt exploitée ; la sylviculture|Der Hof h
 der ländliche Raum|le monde rural, les zones rurales|Der ländliche Raum verliert junge Menschen.
 die Flurbereinigung|le remembrement|Die Flurbereinigung hat kleine Parzellen zusammengelegt.
 der Flächenverbrauch|l'artificialisation des sols|Täglich gehen durch Flächenverbrauch rund 50 Hektar Agrarland verloren.
+# Fiche Fresh2Desk (circuits courts, logistique de la ferme) — ajoutée le 18/11/2026
+das Hofprodukt, -e|le produit de la ferme|Fresh2Desk bringt regionale Hofprodukte direkt ins Büro.
+der Hofladenpreis, -e|le prix de vente à la ferme|Die Mitarbeitenden kaufen zum Hofladenpreis.
+der Hofpartner, -|la ferme partenaire|Ein Hofpartner liefert und möchte weitermachen.
+das Wochensortiment ; das Sortiment, -e|l'assortiment de la semaine ; la gamme|Mitarbeitende bestellen online aus dem verfügbaren Wochensortiment.
+nach Nachfrage ernten|récolter selon la demande|Der Hof erntet möglichst nach tatsächlicher Nachfrage.
+planbar ; die planbare Ernte|prévisible ; la récolte planifiable|Für Höfe bedeutet das eine planbare Ernte.
+der Ernteausfall, ¨-e|la perte de récolte|Was passiert bei Ernteausfall oder Krankheit?
+die Überproduktion|la surproduction|Weniger Überproduktion wäre ein möglicher Zusatznutzen.
+die Mindestbestellmenge, -n|la quantité minimale de commande|Gibt es eine Mindestbestellmenge, ab der sich eine Lieferung lohnt?
+der Mindestbestellwert, -e|le montant minimum de commande|Auf dem Hof erfassen wir Preise und Mindestbestellwert.
+sich lohnen|valoir le coup, être rentable|Wir möchten testen, ob sich das für Ihren Hof wirtschaftlich lohnt.
+die Tour, -en ; die Tourkosten (Pl.)|la tournée ; le coût de la tournée|Was kostet eine typische Tour ungefähr?
+die Lieferkosten (Pl.) ; der Stopp, -s|les frais de livraison ; l'arrêt (de tournée)|Wir messen die realen Kosten pro Stopp.
+der Bestellschluss|l'heure limite de commande|Bestellschluss ist 48 Stunden vor der Lieferung.
+der Vorlauf|le délai de préparation|Wie viel Vorlauf brauchen Sie, wenn die Mengen feststehen?
+der Liefertermin, -e ; der Liefertag, -e|la date de livraison ; le jour de livraison|Den Liefertermin stimmen wir mit Hof und Unternehmen ab.
+die Abholung ; abholen|le retrait ; retirer, récupérer|Die Mitarbeitenden holen ihre Bestellung im Pausenraum ab.
+die Kühlkette ; die Kühlung|la chaîne du froid ; la réfrigération|Wie stellen wir die Kühlkette am Abholort sicher?
+die Isolierbox, -en|la caisse isotherme|Wir testen Isolierboxen und einen Kühlschrank im Büro.
+der Verderb ; verderben (verdarb, verdorben)|la détérioration ; s'abîmer|Wer haftet bei Verderb oder falscher Lagerung?
+die Lagerung ; lagern|le stockage ; stocker|Falsche Lagerung verkürzt die Haltbarkeit.
+die Rückerstattung, -en|le remboursement|Bei fehlenden Produkten gibt es eine Rückerstattung.
+die Absatzmöglichkeit, -en ; der Absatz|le débouché ; les ventes|Kleinere Höfe brauchen bessere Absatzmöglichkeiten.
+die Herkunft|l'origine, la provenance|Wir messen den Anteil regionaler Produkte und ihre Herkunft.
+die Bio-Kiste, -n ; das Gemüseabo, -s|le panier bio ; l'abonnement légumes|Regionale Bio-Kisten sind direkte Wettbewerber.
+die Milchprodukte (Pl.)|les produits laitiers|Nur Gemüse oder auch Eier, Brot und Milchprodukte?
+die Ware ; die Lebensmittelqualität|la marchandise ; la qualité des aliments|Wie viele Kilogramm Ware wurden auf Bestellung geerntet?
