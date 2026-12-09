@@ -1,6 +1,6 @@
 # Wortwerk — vocabulaire allemand en répétition espacée
 
-Version 4. L'application est une page HTML unique, publiée comme Artifact claude.ai.
+Version 12. L'application est une page HTML unique, publiée comme Artifact claude.ai.
 
 ## Ce que la v4 ajoute (18/11/2026)
 
@@ -86,3 +86,13 @@ Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modif
 - Dates selon Anki (SM-2, réglages par défaut, constante `ANKI`) appliqué au résultat de Schreiben ; les 3 étapes quotidiennes restent. Apprentissage 1 min / 10 min, passage 1 j (Leicht 4 j), facilité 250 %, Schwer ×1,2 (−15 %), Gut ×facilité, Leicht ×facilité×1,3 (+15 %), faute : −20 %, réapprentissage 10 min puis 1 j. Pas de plafond (36 500 j comme Anki), pas de « fuzz » aléatoire.
 - Après une réponse écrite juste : boutons Schwer / Gut / Leicht ; après une faute : Nochmal (avec « Ich hatte recht » pour corriger l'app).
 - Objectif par défaut : 30 cartes/jour (migration `v9`, aussi dans la copie synchronisée).
+
+## v12 (09/12/2026) — audit
+
+- Planification : SM-2 d'Anki (`schedule`) ; le code FSRS restant est inactif (anciennes cartes seulement).
+- Objectif du jour (`settings.daily`, 30) = révisions + nouvelles ; surplus de révisions en retard proposé ensuite par paquets (`buildQueue({all})`, `extraQueue`).
+- `settings.recallFirst` : une révision commence par Schreiben ; Wählen et Umdrehen seulement après une faute.
+- Rückgängig fiable avec la synchro (`sync.forget`, `last` rehaussé) ; import : cartes SM-2, objectif et migrations conservés ; chiffres 1-4 sans effet sur un résultat de Wählen ou une faute écrite.
+- QCM : leurres de même nature (`wordKind`) et longueur proche. Schwer compte comme réussite dans le taux (`log.a` = Nochmal seulement).
+- Séance compacte sur téléphone, Lesen réorganisé (saisie en haut, glossaire 25 mots), interface 100 % allemande.
+- `tests/look.mjs <dossier>` : captures iPhone des écrans principaux.

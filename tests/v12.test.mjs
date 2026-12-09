@@ -74,3 +74,19 @@ export async function v12_qcm_propositions_de_meme_nature({ browser, pageUrl }) 
   assert.ok(r.bad / r.n < 0.02, `propositions de nature différente : ${r.bad}/${r.n}`);
   await ctx.close();
 }
+
+export async function v12_import_garde_les_cartes_sm2_et_l_objectif({ browser, pageUrl }) {
+  const { page, ctx } = await open(browser, pageUrl);
+  const r = await page.evaluate(`(()=>{const d=sanitizeBackup({app:"wortwerk",cards:{"alltag-0001":{st:2,ivl:13,ease:2.5,due:Date.now()+DAY,last:1,lv:0}},settings:{daily:50,v9:1,recallFirst:true,triage:{"2":"2026-11-18"}}});return {n:Object.keys(d.cards).length,daily:d.settings.daily,v9:d.settings.v9,rf:d.settings.recallFirst,tri:d.settings.triage["2"]};})()`);
+  assert.deepEqual(r, { n: 1, daily: 50, v9: 1, rf: true, tri: "2026-11-18" }); await ctx.close();
+}
+
+export async function v12_touches_chiffres_ne_changent_pas_une_faute({ browser, pageUrl }) {
+  const { page, ctx } = await open(browser, pageUrl, { local: { cards: { "alltag-0000": { st: 2, ivl: 8, ease: 2.5, s: 8, reps: 3, lapses: 0, last: 1, due: Date.now() - DAY } }, settings: { updated: 1, recallFirst: true } } });
+  await page.click("#go");
+  await page.fill("#wi", "falsch"); await page.click("#wf button[type=submit]");
+  await page.locator("body").focus(); await page.evaluate("document.activeElement.blur()");
+  await page.keyboard.press("3");
+  const s = await page.evaluate(`state.cards["alltag-0000"]`);
+  assert.equal(s.ivl, 8, "la touche 3 ne note pas Gut une réponse fausse"); await ctx.close();
+}

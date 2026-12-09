@@ -1193,7 +1193,10 @@ document.addEventListener("keydown",e=>{
     if(!session.shown)reveal(); else if(e.key===" ")grade(3);
   }
   else if(session.q&&session.q.lv===1&&!session.shown&&["1","2","3","4"].includes(e.key)) pickOpt(+e.key-1);
-  else if(session.shown&&["1","2","3","4"].includes(e.key)) grade(+e.key);
+  else if(session.shown&&["1","2","3","4"].includes(e.key)){ // v12 : après Wählen ou une faute écrite, les chiffres ne changent pas le résultat
+    const Q=session.q||{lv:2};
+    if(Q.lv===2) grade(+e.key); else if(Q.lv===3&&Q.g>=3&&e.key!=="1") grade(+e.key);
+  }
   else if(e.key==="s"||e.key==="S") speak(BYKEY[session.cur]);
 });
 
@@ -1608,7 +1611,7 @@ function sanitizeBackup(d){
   const isObj=o=>o&&typeof o==="object"&&!Array.isArray(o), num=x=>typeof x==="number"&&isFinite(x);
   const out={cards:{},log:{},custom:[],deleted:{},gen:{},texts:[],prio:{},bodies:{}};
   const str=(x,n)=>String(x||"").slice(0,n);
-  if(isObj(d.cards)) for(const [k,v] of Object.entries(d.cards)) if(isObj(v)&&num(v.st)&&(v.st===-1||(num(v.due)&&num(v.s)&&num(v.d)))) out.cards[k]=v;
+  if(isObj(d.cards)) for(const [k,v] of Object.entries(d.cards)) if(isObj(v)&&num(v.st)&&(v.st===-1||num(v.due))) out.cards[k]=v; // v12 : les cartes SM-2 (sans champs FSRS s/d) étaient rejetées
   if(isObj(d.log)) for(const [k,v] of Object.entries(d.log)) if(/^\d{4}-\d\d-\d\d$/.test(k)&&isObj(v)) {out.log[k]={r:+v.r||0,n:+v.n||0,v:+v.v||0,a:+v.a||0}; for(const f of LOG_EXTRA) if(num(v[f])&&v[f]>0) out.log[k][f]=v[f];}
   if(Array.isArray(d.custom)) for(const c of d.custom) if(isObj(c)&&typeof c.id==="string"&&c.id.startsWith("perso-")&&typeof c.d==="string") {const o={id:c.id,d:c.d,f:String(c.f||""),e:String(c.e||""),u:+c.u||0}; if(isObj(c.src)&&typeof c.src.title==="string") o.src={title:str(c.src.title,200),...(typeof c.src.t==="string"?{t:c.src.t}:{})}; out.custom.push(o);}
   if(isObj(d.gen)) for(const id of GEN_DECKS) if(Array.isArray(d.gen[id])) out.gen[id]=d.gen[id].filter(c=>isObj(c)&&typeof c.id==="string"&&c.id.startsWith(id+"-g")&&typeof c.d==="string").map(c=>({id:c.id,d:c.d,f:str(c.f,200),e:str(c.e,400),th:str(c.th,80),u:+c.u||0}));
@@ -1621,7 +1624,10 @@ function sanitizeBackup(d){
     if(Number.isInteger(s.chapter)) o.chapter=s.chapter;
     if([5,10,15,20,30].includes(s.minutes)) o.minutes=s.minutes;
     if(typeof s.budget==="boolean") o.budget=s.budget;
-    if(s.v3) o.v3=1;
+    for(const f of ["v3","v4","v5","v6","v9"]) if(s[f]) o[f]=1;
+    if(Number.isInteger(s.daily)&&s.daily>0&&s.daily<=500) o.daily=s.daily;
+    if(typeof s.recallFirst==="boolean") o.recallFirst=s.recallFirst;
+    if(isObj(s.triage)) o.triage=Object.fromEntries(Object.entries(s.triage).filter(([k,v])=>/^\d+$/.test(k)&&typeof v==="string"));
     for(const f of ["newPerDay","enabled","prod"]) if(isObj(s[f])){o[f]={};for(const id of ORDER) if(id in s[f]) o[f][id]=f==="newPerDay"?Math.max(0,Math.min(100,+s[f][id]||0)):!!s[f][id];}
     out.settings=o;
   }
