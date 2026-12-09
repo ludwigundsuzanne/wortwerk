@@ -96,3 +96,16 @@ Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modif
 - QCM : leurres de même nature (`wordKind`) et longueur proche. Schwer compte comme réussite dans le taux (`log.a` = Nochmal seulement).
 - Séance compacte sur téléphone, Lesen réorganisé (saisie en haut, glossaire 25 mots), interface 100 % allemande.
 - `tests/look.mjs <dossier>` : captures iPhone des écrans principaux.
+
+
+## Lot 1 (données sûres)
+
+- **Sauvegarde v4** : `log` (total, lisible par les anciennes versions) + `logParts` (journal d'avant + un journal par appareil).
+- **Zusammenführen** (fusion, comme avant) et **Wiederherstellen** (remplacement complet). Avant de remplacer, l'état courant est téléchargé (`wortwerk-vor-wiederherstellung-*.json`) et copié dans `localStorage["wortwerk.before-restore"]`.
+- **Époque** : une restauration date tous les documents qu'elle écrit (`ep`). Un appareil qui lit un document d'époque plus récente repart de zéro et adopte le serveur (sa copie est gardée dans `wortwerk.before-restore`) ; un document d'époque plus ancienne n'est plus fusionné, il est réécrit.
+- **Journal par appareil** : `p-logd-<appareil>` (un seul écrivain par document), registre `p-devices`. `state.log` = `logBase` (journal d'avant, dans `p-meta`, fusionné au maximum) + `logMine` + `logDevs`. Par jour et par appareil, la version la plus récente (`u`) l'emporte, ce qui garde Rückgängig.
+- **Réglages datés champ par champ** (`settings._t`, sous-champs du type `enabled.zweig`, `__base` = date des champs jamais datés).
+- **Délais d'apprentissage** : une carte n'est plus présentée avant son délai ; écran « Kurze Pause » avec « Jetzt weiter ».
+- **Aktuell** affiche le même total que Heute.
+- Tests : `tests/lot1.test.mjs`.
+- Limite connue : un appareil resté sur une version d'avant le lot 1 écrit `p-meta` sans `ep` ; après une restauration, ses écritures sont ignorées puis réécrites. Recharger l'app sur chaque appareil après publication.
