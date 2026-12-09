@@ -22,7 +22,7 @@ const REAL = {
 };
 const SNAP = `JSON.parse(JSON.stringify({settings:(({_t,updated,...s})=>s)(state.settings),cards:state.cards,log:state.log,custom:state.custom,deleted:state.deleted,prio:state.prio,texts:state.texts,body:localStorage.getItem("wortwerk.tx.txabc")}))`;
 async function exportFrom(page, file) {
-  await page.click('[data-v="decks"]');
+  await page.click('[data-v="heute"]'); await page.click("#gear");
   const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#exp")]);
   await dl.saveAs(file);
 }
@@ -34,7 +34,7 @@ export async function export_puis_import_dans_une_base_vide_identique({ browser,
   const before = await A.page.evaluate(SNAP);
   const f = tmp("ww-lot1.json"); await exportFrom(A.page, f); await A.ctx.close();
   const B = await open(browser, pageUrl, {});
-  await B.page.click('[data-v="decks"]'); await B.page.setInputFiles("#imp", f); await B.page.waitForFunction(`Object.keys(state.cards).length>0`);
+  await B.page.click("#gear"); await B.page.setInputFiles("#imp", f); await B.page.waitForFunction(`Object.keys(state.cards).length>0`);
   await B.page.reload(); await B.page.waitForTimeout(500);
   const after = await B.page.evaluate(SNAP); await B.ctx.close();
   for (const k of Object.keys(after.settings)) if (!(k in before.settings)) delete after.settings[k]; // réglages absents de la sauvegarde : ceux de la nouvelle installation
@@ -48,7 +48,7 @@ export async function restaurer_remplace_un_etat_plus_recent_et_garde_l_ancien({
   const backupCards = await A.page.evaluate(`JSON.parse(JSON.stringify(state.cards))`);
   // après la sauvegarde : une révision plus récente et un mot de plus
   await A.page.evaluate(`state.cards["alltag-0002"]={...state.cards["alltag-0002"],ivl:9,last:Date.now(),due:Date.now()+9*864e5}; addCustom("das Neue","le nouveau",""); rebuildIndex(); markDirty("alltag","meta")`);
-  await A.page.click('[data-v="heute"]'); await A.page.click('[data-v="decks"]');
+  await A.page.click('[data-v="heute"]'); await A.page.click("#gear");
   await A.page.setInputFiles("#imp2", f); await A.page.waitForSelector("#rsok");
   const [kept] = await Promise.all([A.page.waitForEvent("download"), A.page.click("#rsok")]);
   await A.page.waitForTimeout(250);
@@ -162,7 +162,7 @@ export async function aktuell_et_heute_meme_compteur({ browser, pageUrl }) {
   const cards = {}; for (let i = 0; i < 44; i++) cards[`alltag-${String(i).padStart(4, "0")}`] = { st: 2, ivl: 3, ease: 2.5, s: 3, reps: 3, lapses: 0, last: now - 4 * DAY, due: now - DAY, firstDay: "2026-11-20" };
   const { page, ctx } = await open(browser, pageUrl, { local: { settings: NONEW, cards } });
   const heute = await page.evaluate(`(()=>{const q=buildQueue();return q.main.length+q.learn.length})()`);
-  await page.click('[data-v="news"]'); const txt = await page.locator("#tocards").innerText(); await ctx.close();
+  await page.click('[data-v="heute"]'); await page.click("#presse"); const txt = await page.locator("#tocards").innerText(); await ctx.close();
   assert.equal(heute, 30); assert.match(txt, /Meine 30 Karten/);
 }
 
@@ -170,7 +170,7 @@ export async function anciennes_sauvegardes_toujours_lisibles({ browser, pageUrl
   const f = tmp("ww-v3.json");
   fs.writeFileSync(f, JSON.stringify({ app: "wortwerk", v: 3, settings: { ...REAL.settings, updated: 5 }, cards: REAL.cards, log: REAL.log, custom: REAL.custom, texts: [], deleted: {}, prio: {} }));
   const { page, ctx } = await open(browser, pageUrl, {});
-  await page.click('[data-v="decks"]'); await page.setInputFiles("#imp", f); await page.waitForFunction(`Object.keys(state.cards).length>0`);
+  await page.click("#gear"); await page.setInputFiles("#imp", f); await page.waitForFunction(`Object.keys(state.cards).length>0`);
   const r = await page.evaluate(`({n:Object.keys(state.cards).length, r:state.log["2026-12-08"].r, w:state.settings.write, en:state.settings.enabled.literatur})`);
   await ctx.close();
   assert.deepEqual(r, { n: 6, r: 247, w: true, en: false });

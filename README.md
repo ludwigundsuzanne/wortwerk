@@ -120,3 +120,10 @@ Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modif
 - `python3 -I tools/build_app.py && python3 -I tools/build_pwa.py` écrit `docs/` : page complète, manifeste, service worker (réseau d'abord, cache hors ligne), icônes.
 - GitHub Pages sert `docs/` de la branche `main`. Sur iPhone : Safari › Partager › Sur l'écran d'accueil.
 - Hors de claude.ai, pas de base synchronisée : les données restent sur l'appareil. Passage des données : Sicherung exportieren (ancienne app) → Sicherung wiederherstellen (nouvelle).
+## Lot 3 (parcours et écrans)
+- 4 onglets : Heute, Lesen, Decks, Neu. L'app s'ouvre sur Heute (ou le dernier onglet). Aktuell devient Lesen › Presse (ligne « Presse » sur Heute).
+- Heute : un chiffre (minutes ou cartes), un bouton, la progression du jour ; roue dentée → Einstellungen (objectif, Schreiben d'abord, decks actifs, sauvegarde).
+- Lesen : volets Buch / Presse / Texte ; chapitre en cours en haut, grille des chapitres repliée.
+- Decks : recherche dans tous les decks (DE/FR), bouton « N heute → » par deck, plus de compteurs à zéro.
+- Séance : « Zu leicht » sous la carte, appui long ou deuxième appui ; écran de fin (cartes, durée, réussite, demain).
+- Captures : `node tests/shots3.mjs <dossier>` (375/390/430 px, clair et sombre).

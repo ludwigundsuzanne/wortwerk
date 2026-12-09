@@ -67,7 +67,7 @@ export async function mot_croise_deja_dans_un_deck_passe_en_priorite({ browser, 
 export async function mot_inconnu_traduit_par_claude_garde_phrase_et_source({ browser, pageUrl }) {
   const ai = [{ d: "die Zumutung, -en", f: "l'exigence déraisonnable, l'affront", note: "Registre courant." }];
   const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }) });
-  await page.click('[data-v="lesen"]');
+  await page.click('[data-v="lesen"]'); await page.click('[data-pane="texte"]');
   await page.waitForSelector("#exo"); // Claude disponible
   await page.fill("#qw", "Zumutung");
   await page.click(".ctx summary"); await page.fill("#qc", "Das ist doch eine Zumutung!");
@@ -87,7 +87,7 @@ export async function mot_inconnu_traduit_par_claude_garde_phrase_et_source({ br
 
 export async function sans_claude_la_capture_reste_possible_a_la_main({ browser, pageUrl }) {
   const { page, ctx, errors } = await open(browser, pageUrl);
-  await page.click('[data-v="lesen"]');
+  await page.click('[data-v="lesen"]'); await page.click('[data-pane="texte"]');
   assert.equal(await page.locator("#exo").count(), 0, "pas de bouton Claude sans Claude");
   assert.equal(await page.locator("#photo").count(), 0);
   await page.fill("#qw", "Zumutung"); await page.selectOption("#qs", "presse"); await page.click("#qf button[type=submit]");
@@ -105,7 +105,7 @@ export async function coller_un_texte_lire_et_capturer({ browser, pageUrl }) {
   const A = await open(browser, pageUrl, { claude: mockClaude({ store }), local: { cards: { "journal-0000": { st: 1, d: 5, s: 1, reps: 1, last: Date.now(), due: Date.now() + 6e5, step: 0 } } } });
   const page = A.page;
   await page.waitForFunction(`!!sync.db`);
-  await page.click('[data-v="lesen"]'); await page.click("#paste");
+  await page.click('[data-v="lesen"]'); await page.click('[data-pane="texte"]'); await page.click("#paste");
   await page.fill("#pt", "Streit um den Haushalt"); await page.fill("#pb", ARTICLE); await page.click("#pf button[type=submit]");
   await page.waitForSelector("#reader .w");
   const marks = await page.evaluate(`({learn:[...document.querySelectorAll("#reader .w-l")].map(e=>e.textContent),deck:[...document.querySelectorAll("#reader .w-u")].map(e=>e.textContent),paras:document.querySelectorAll("#reader p").length})`);
@@ -134,7 +134,7 @@ export async function coller_un_texte_lire_et_capturer({ browser, pageUrl }) {
   // Deuxième appareil, cache vide : le texte et son corps reviennent du serveur.
   const B = await open(browser, pageUrl, { claude: mockClaude({ store }), local: {} });
   await B.page.waitForFunction(`!!sync.db && state.texts.length===1`);
-  await B.page.click('[data-v="lesen"]'); await B.page.click(".trow");
+  await B.page.click('[data-v="lesen"]'); await B.page.click('[data-pane="texte"]'); await B.page.click(".trow");
   await B.page.waitForSelector("#reader .w");
   const body = await B.page.locator("#reader").innerText();
   assert.match(body, /Offenbarungseid/);
@@ -151,7 +151,7 @@ export async function coller_un_texte_lire_et_capturer({ browser, pageUrl }) {
 export async function claude_propose_les_mots_utiles_d_un_texte({ browser, pageUrl }) {
   const ai = [[{ d: "die Zumutung, -en", f: "l'affront", e: "Viele Bürger empfinden die Pläne als Zumutung." }, { d: "der Haushalt, -e", f: "le budget", e: "Die Koalition streitet über den Haushalt." }, { d: 5 }, { d: "haltlos", f: "sans fondement", e: "…" }]];
   const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }) });
-  await page.click('[data-v="lesen"]'); await page.waitForSelector("#exo");
+  await page.click('[data-v="lesen"]'); await page.click('[data-pane="texte"]'); await page.waitForSelector("#exo");
   await page.evaluate(b => { const t = addText({ title: "Test", kind: "presse", body: b }); openText(t.id); }, ARTICLE);
   await page.click("#ext");
   await page.waitForSelector("[data-pick]");
@@ -168,7 +168,7 @@ export async function claude_propose_les_mots_utiles_d_un_texte({ browser, pageU
 export async function photo_d_une_page_devient_un_texte({ browser, pageUrl }) {
   const ai = [{ title: "", text: "Sofort erscheint der Diener – sonderbar, er scheint gar nicht erstaunt.\n\nIch war zu erregt." }];
   const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }) });
-  await page.click('[data-v="lesen"]'); await page.waitForSelector("#photo");
+  await page.click('[data-v="lesen"]'); await page.click('[data-pane="texte"]'); await page.waitForSelector("#photo");
   const png = "/tmp/claude-0/ww-page.png"; fs.mkdirSync("/tmp/claude-0", { recursive: true });
   fs.writeFileSync(png, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64"));
   await page.setInputFiles("#photoin", png);
@@ -331,7 +331,7 @@ export async function v4_retirer_une_carte_trop_facile_et_annuler({ browser, pag
   const { page, ctx } = await open(browser, pageUrl, { local: { cards: { "alltag-0000": { st: 2, d: 5, s: 3, reps: 3, last: now - 5 * 864e5, due: now - 864e5 } } } });
   await page.click("#go");
   await page.evaluate(`(()=>{session.main=session.main.filter(k=>k!=="alltag-0000");session.main.unshift(session.cur);session.cur="alltag-0000";renderReview();})()`);
-  await page.click("#known");
+  await page.click("#known"); await page.click("#known");
   assert.equal(await page.evaluate(`state.cards["alltag-0000"].st`), -1, "carte en révision retirée");
   await page.click("#undo");
   assert.equal(await page.evaluate(`state.cards["alltag-0000"].st`), 2, "annulation rétablit la carte");
@@ -341,7 +341,7 @@ export async function v4_retirer_une_carte_trop_facile_et_annuler({ browser, pag
 export async function v4_reviser_un_chapitre_passe({ browser, pageUrl }) {
   const { page, ctx } = await open(browser, pageUrl, { local: { settings: { chapter: 8, updated: 1 } } });
   await page.click('[data-v="lesen"]');
-  await page.click('.chap[data-c="3"]');
+  await page.click(".allchaps summary"); await page.click('.chap[data-c="3"]');
   await page.click("#chapgo");
   const r = await page.evaluate(`({label:session.label,all:[session.cur,...session.main].every(k=>BYKEY[k].deck==="zweig"&&BYKEY[k].c===3),n:session.total})`);
   await ctx.close();
@@ -414,8 +414,8 @@ export async function v6_reglages_migres_l_emportent_sur_la_copie_synchronisee({
 
 export async function v6_page_actu_avec_trois_articles_du_jour({ browser, pageUrl }) {
   const { page, ctx, errors } = await open(browser, pageUrl);
-  assert.equal(await page.evaluate(`TABS[0]`), "news", "Actu est le premier onglet");
-  await page.click('[data-v="news"]');
+  assert.equal(await page.evaluate(`TABS[0]`), "heute", "lot 3 : l'app s'ouvre sur Heute, la presse est une ligne");
+  await page.click("#presse");
   const links = await page.locator(".articles a").evaluateAll(a => a.map(x => x.href));
   const seen = await page.evaluate(`newsSeen().day===dayKey()`);
   await page.click("#tocards");
