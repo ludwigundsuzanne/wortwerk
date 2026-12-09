@@ -37,6 +37,7 @@ export async function export_puis_import_dans_une_base_vide_identique({ browser,
   await B.page.click('[data-v="decks"]'); await B.page.setInputFiles("#imp", f); await B.page.waitForFunction(`Object.keys(state.cards).length>0`);
   await B.page.reload(); await B.page.waitForTimeout(500);
   const after = await B.page.evaluate(SNAP); await B.ctx.close();
+  for (const k of Object.keys(after.settings)) if (!(k in before.settings)) delete after.settings[k]; // réglages absents de la sauvegarde : ceux de la nouvelle installation
   assert.equal(Object.keys(after.cards).length, Object.keys(before.cards).length);
   assert.deepEqual(after, before);
 }

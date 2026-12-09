@@ -62,6 +62,8 @@ export async function open(browser, pageUrl, { claude = null, local = null, view
   await page.addInitScript(`window.__noNewsLanding=true;`);
   // v6 réactive tous les decks une fois ; les états de test qui en mettent en pause l'ont déjà « vue », sauf v6:0 explicite.
   if (local && local.settings && !("v6" in local.settings)) local = { ...local, settings: { ...local.settings, v6: 1 } };
+  // lot 2 : les états de test d'avant restent en objectif « cartes » et sans Schreiben d'abord, sauf v13 explicite.
+  if (local && !("v13" in (local.settings || {}))) local = { ...local, settings: { ...(local.settings || {}), v13: 1 } };
   if (local) await page.addInitScript(`try{localStorage.clear();localStorage.setItem("wortwerk.v1", ${JSON.stringify(JSON.stringify(local))});}catch(e){}`);
   else await page.addInitScript(`try{if(!sessionStorage.getItem("__kept"))localStorage.clear();sessionStorage.setItem("__kept","1")}catch(e){}`);
   if (claude) await page.addInitScript(INIT, claude);

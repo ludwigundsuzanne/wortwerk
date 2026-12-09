@@ -103,6 +103,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .ex{font-family:var(--serif);font-size:17px;line-height:1.6;color:var(--ink);border-left:2px solid var(--line);padding-left:14px;overflow-wrap:anywhere}
 .ex b{font-weight:600;background:var(--accent-soft);padding:0 2px;border-radius:2px}
 .ex .src{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:6px}
+.hardlink{margin:10px 2px 0;font-size:14px}
 .answer{border-top:1px dashed var(--line);padding-top:18px;display:flex;flex-direction:column;gap:14px;animation:rise .18s ease-out}
 .answer .fr{font-size:20px;font-family:var(--serif)}
 @keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -543,6 +544,7 @@ const state={
   prio:{},    // clé de carte -> date : à présenter en premier
   // Lot 1 : state.log est la somme de logBase (journal d'avant, fusionné au maximum), logMine (cet appareil) et logDevs (les autres).
   logBase:{}, logMine:{}, logDevs:{}, devices:{},
+  rl:{},      // lot 2 : journal par réponse de cet appareil, {jour: [[seconde, carte, étape 1-3, note 1-4, durée en s]]} ; 14 jours en local, tout sur le serveur (p-rl-<appareil>-<jour>)
   epoch:0,    // date de la dernière restauration complète : un document plus ancien n'est plus fusionné
 };
 const INIT_SETTINGS=JSON.stringify(state.settings);
@@ -559,17 +561,27 @@ function migrateV5(){const s=state.settings; if(s.v5)return; s.daily=DAILY; s.ne
 // v6 : tous les decks actifs (demande explicite : mélange de TOUS les decks), objectif ≥ 50, plus de plafond par le temps.
 function migrateV6(){const s=state.settings; if(s.v6)return; for(const id of ORDER) s.enabled[id]=true; s.newPerDay={...EQUAL}; s.daily=Math.max(DAILY,s.daily||0); s.budget=false; s.triage=s.triage||{}; s.v6=1; try{localStorage.removeItem(LS_PLAN);}catch(e){}}
 // Une migration qui change les réglages les date de maintenant : sinon la copie synchronisée, plus récente, les écrase au chargement.
+// v13 (lot 2) : révisions en Schreiben d'abord ; objectif du jour en minutes (10 min), converti en cartes chaque matin.
+function migrateV13(){const s=state.settings; if(s.v13)return; s.recallFirst=true; s.goal="min"; s.goalMin=10; s.v13=1; try{localStorage.removeItem(LS_PLAN);}catch(e){}}
 function migrateV9(){const s=state.settings; if(s.v9)return; s.daily=DAILY; s.v9=1; try{localStorage.removeItem(LS_PLAN);}catch(e){}} // 30 cartes par jour
-function runMigrations(bump){const before=stable(state.settings); migrateDefaults(); migrateV4(); migrateV5(); migrateV6(); migrateV9(); if(stable(state.settings)!==before&&bump){state.settings.updated=Date.now(); stampSettings(); return true;} return false;}
+function runMigrations(bump){const before=stable(state.settings); migrateDefaults(); migrateV4(); migrateV5(); migrateV6(); migrateV9(); migrateV13(); if(stable(state.settings)!==before&&bump){state.settings.updated=Date.now(); stampSettings(); return true;} return false;}
 // Plafond de nouvelles du jour : ce qui manque pour atteindre l'objectif une fois les révisions comptées, figé au premier calcul.
-function goalCap(dueNow,newToday){
-  const day=dayKey(), g=state.settings.daily; let p=null;
+// Plan du jour, figé au premier calcul : total de cartes et plafond de nouvelles.
+// En minutes : révisions d'abord (≈ REV_PASSES passages chacune), le reste du temps aux nouvelles (NEW_PASSES passages) ;
+// au moins 2 nouvelles tant que le retard reste sous 3 jours de révisions.
+const REV_PASSES=()=>recallFirst()?1.5:3;
+function dayPlan(dueNow,newToday){
+  const day=dayKey(), st=state.settings, min=st.goal==="min", mode=min?"m"+(st.goalMin||10):"c"+(st.daily||30); let p=null;
   try{p=JSON.parse(localStorage.getItem(LS_PLAN)||"null");}catch(e){}
-  if(p&&p.day===day&&p.goal===g) return p.cap;
-  const cap=Math.max(0,g-dueNow)+newToday;
-  try{localStorage.setItem(LS_PLAN,JSON.stringify({day,goal:g,cap}));}catch(e){}
-  return cap;
+  if(p&&p.day===day&&p.mode===mode&&p.total!==undefined) return p;
+  let total,cap;
+  if(min){const sec=cardSecs(), B=(st.goalMin||10)*60, r=sec*REV_PASSES(), n=sec*NEW_PASSES, fit=Math.max(1,Math.floor(B/r)), R=Math.min(dueNow,fit); let N=Math.max(0,Math.floor((B-R*r)/n)); if(N<2&&dueNow<3*fit) N=2; total=R+N; cap=N+newToday;}
+  else {total=st.daily||30; cap=Math.max(0,total-dueNow)+newToday;}
+  p={day,mode,total,cap};
+  try{localStorage.setItem(LS_PLAN,JSON.stringify(p));}catch(e){}
+  return p;
 }
+const goalCap=(dueNow,newToday)=>dayPlan(dueNow,newToday).cap;
 function migrateV4(){
   const s=state.settings; if(s.v4)return;
   if(Object.keys(DEFAULT_NEW_V3).every(k=>(s.newPerDay[k]||0)===DEFAULT_NEW_V3[k])) s.newPerDay={...DEFAULT_NEW};
@@ -592,7 +604,7 @@ function rebuildIndex(){CARDS=allCards();BYKEY=Object.fromEntries(CARDS.map(c=>[
 
 /* ---------- Persistance : cache local + stockage synchronisé ---------- */
 function lsLoad(){try{const raw=localStorage.getItem(LS_KEY);return raw?JSON.parse(raw):null;}catch(e){return null;}}
-function lsSave(){try{localStorage.setItem(LS_KEY,JSON.stringify({settings:state.settings,cards:state.cards,logBase:state.logBase,logMine:state.logMine,logDevs:state.logDevs,devices:state.devices,epoch:state.epoch,custom:state.custom,deleted:state.deleted,gen:state.gen,texts:state.texts,prio:state.prio}));}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS_KEY,JSON.stringify({settings:state.settings,cards:state.cards,logBase:state.logBase,logMine:state.logMine,logDevs:state.logDevs,devices:state.devices,epoch:state.epoch,rl:state.rl,custom:state.custom,deleted:state.deleted,gen:state.gen,texts:state.texts,prio:state.prio}));}catch(e){}}
 // Corps des textes : hors de l'état principal (un document par texte, chargé à l'ouverture).
 const txKey=id=>"wortwerk.tx."+id;
 function txGet(id){try{return localStorage.getItem(txKey(id))||"";}catch(e){return "";}}
@@ -610,6 +622,7 @@ function mergeInto(src){
   if(src.logDevs&&typeof src.logDevs==="object") for(const [id,l] of Object.entries(src.logDevs)){ if(id===DEV) mergeDevLog(state.logMine,l); else mergeDevLog(state.logDevs[id]=state.logDevs[id]||{},l); }
   if(src.devices&&typeof src.devices==="object") for(const [id,d] of Object.entries(src.devices)) if(typeof d==="string"&&(!state.devices[id]||d>state.devices[id])) state.devices[id]=d;
   if(+src.epoch>(state.epoch||0)) state.epoch=+src.epoch;
+  if(src.rl&&typeof src.rl==="object") for(const [k,e] of Object.entries(src.rl)) if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(e)&&(!state.rl[k]||e.length>state.rl[k].length)) state.rl[k]=e.filter(Array.isArray);
   for(const [k,v] of Object.entries(src.deleted||{})) state.deleted[k]=Math.max(state.deleted[k]||0,+v||0);
   for(const [k,v] of Object.entries(src.prio||{})) state.prio[k]=Math.max(state.prio[k]||0,+v||0);
   if(Array.isArray(src.custom)) state.custom=unionById(state.custom,src.custom);
@@ -634,7 +647,7 @@ function mergeSettings(S){
   if(!S||typeof S!=="object")return; stampSettings(); const L=state.settings;
   if(!S._t&&!L._t){ // deux copies d'avant le lot 1 : la plus récente en bloc, comme avant
     if((S.updated||0)>=(L.updated||0)){ state.settings={...L,...S,newPerDay:{...L.newPerDay,...(S.newPerDay||{})},enabled:{...L.enabled,...(S.enabled||{})},prod:{...(S.prod||L.prod||{})},dir:{...(S.dir||L.dir||{})}};
-      for(const f of ["v3","v4","v5","v6","v9"]) if(!S[f]) delete state.settings[f]; }
+      for(const f of ["v3","v4","v5","v6","v9","v13"]) if(!S[f]) delete state.settings[f]; }
   } else {
     // Champ jamais daté : il date d'avant le premier changement daté (__base), ou de updated pour une copie d'avant le lot 1.
     const fs=flatS(S), fl=flatS(L), tS=S._t||{}, tL=L._t?{...L._t}:{__base:L.updated||0};
@@ -656,6 +669,7 @@ function docPayload(name){const p=docPayload0(name); if(!name.startsWith("tx-"))
 function docPayload0(name){
   if(name==="meta") return {settings:state.settings,log:state.logBase,custom:state.custom,deleted:state.deleted,prio:state.prio};
   if(name==="devices") return {devs:{...state.devices,[DEV]:dayKey()}};
+  if(name.startsWith("rl-")){const day=name.slice(-10); return {day,e:state.rl[day]||[]};}
   if(name.startsWith("logd-")) return {dev:name.slice(5),log:name.slice(5)===DEV?state.logMine:(state.logDevs[name.slice(5)]||{})};
   if(name==="texts") return {texts:state.texts};
   if(name.startsWith("gen-")) return {cards:state.gen[name.slice(4)]||[]};
@@ -668,6 +682,7 @@ function remoteToState(name,d){
   if(name==="texts") return {texts:d.texts||[]};
   if(name==="devices") return {devices:d.devs||{}};
   if(name.startsWith("logd-")) return {logDevs:{[name.slice(5)]:d.log||{}}};
+  if(name.startsWith("rl-")) return {rl:{[name.slice(-10)]:d.e||[]}};
   if(name.startsWith("gen-")) return {gen:{[name.slice(4)]:d.cards||[]}};
   if(name.startsWith("tx-")){const id=name.slice(3); if(d.body&&!txGet(id)) txPut(id,String(d.body)); return {};}
   return {cards:d.cards||{}};
@@ -817,7 +832,7 @@ function todayStats(){
   const on=id=>state.settings.enabled[id];
   let due=0,newToday=0;
   for(const id of ORDER){const p=per[id]; if(!on(id)){p.due=0;p.learn=0;} due+=p.due+p.learn; newToday+=p.newToday; p.want=on(id)?Math.max(0,Math.min(p.newAvail,newLimit(id)-p.newToday)):0; p.newLeft=p.want;}
-  if(state.settings.budget||state.settings.daily){
+  if(state.settings.budget||state.settings.daily||state.settings.goal==="min"){
     let left=Math.max(0,(state.settings.budget?dayCap(due,newToday):goalCap(due,newToday))-newToday);
     const give={}; ORDER.forEach(id=>give[id]=0);
     const take=(id,n)=>{n=Math.max(0,Math.min(n,per[id].want-give[id],left));give[id]+=n;left-=n;};
@@ -844,7 +859,9 @@ function buildQueue(opt={}){
     if(s&&s.st>0&&s.due<=end){(s.st===2?rev:learn).push(c.key);}
   }
   rev.sort((a,b)=>state.cards[a].due-state.cards[b].due);
-  const daily=state.settings.daily||0, slots=daily?Math.max(0,daily-touchedToday()-learn.filter(k=>state.cards[k].lvDay!==dayKey()).length):rev.length;
+  // lot 2 : les nouvelles du jour ont leur place réservée ; les révisions prennent le reste du total.
+  const newRest=ORDER.reduce((n,id)=>n+(per[id].newLeft||0),0), plan=state.settings.budget?null:dayPlan(0,0);
+  const slots=plan?Math.max(0,plan.total-touchedToday()-learn.filter(k=>state.cards[k].lvDay!==dayKey()).length-newRest):rev.length;
   const extra=opt.all?[]:rev.splice(Math.min(rev.length,slots));
   for(const id of ORDER){
     if(!per[id].newLeft)continue;
@@ -857,7 +874,7 @@ function buildQueue(opt={}){
   let i=0,j=0; while(i<rev.length||j<fr.length){ for(let k=0;k<3&&i<rev.length;k++)q.push(rev[i++]); if(j<fr.length)q.push(fr[j++]); }
   return {main:q, learn, extra:extra.length, nRev:rev.length, nNew:fr.length};
 }
-function extraQueue(){const q=buildQueue({all:true}), n=state.settings.daily||30; return {main:q.main.filter(k=>state.cards[k]&&state.cards[k].st===2).slice(0,n),learn:q.learn,label:"Zusatz"};}
+function extraQueue(){const q=buildQueue({all:true}), n=Math.max(10,dayPlan(0,0).total||30); return {main:q.main.filter(k=>state.cards[k]&&state.cards[k].st===2).slice(0,n),learn:q.learn,label:"Zusatz"};}
 function interleaveDecks(keys){const by={};keys.forEach(k=>{const d=BYKEY[k].deck;(by[d]=by[d]||[]).push(k);});const out=[];let more=true;while(more){more=false;for(const d of ORDER){if(by[d]&&by[d].length){out.push(by[d].shift());more=true;}}}return out;}
 function recallRate(days=30){let v=0,a=0;for(let i=0;i<days;i++){const l=state.log[dayKey(Date.now()-i*DAY)];if(l){v+=l.v||0;a+=l.a||0;}}return {v,a,pct:v?Math.round((1-a/v)*100):null};}
 // Réserve : mots nouveaux encore disponibles dans un deck renouvelable.
@@ -899,7 +916,7 @@ function renderHeute(){
   const end=dayEnd(); let tomorrowN=0;
   for(const c of CARDS){const s=state.cards[c.key];if(!s||s.st<=0||!state.settings.enabled[c.deck])continue;if(s.due>end&&s.due<=end+DAY)tomorrowN++;}
   // Durée : un passage dure cardSecs() ; une nouvelle carte ≈ 4 passages (3 étapes + Schreiben à 10 min), une révision 3 (ou ≈ 1,3 si Schreiben d'abord).
-  const est=Math.round((nw*NEW_PASSES+due*(recallFirst()?1.3:3))*cardSecs()/60);
+  const est=Math.round((nw*NEW_PASSES+due*REV_PASSES())*cardSecs()/60);
   const low=GEN_DECKS.filter(id=>state.settings.enabled[id]&&(state.settings.newPerDay[id]||0)>0&&reserve(id)<10);
   const DOW=["Mo","Di","Mi","Do","Fr","Sa","So"], week=[];
   for(let i=6;i>=0;i--){const t=now-i*DAY,l=state.log[dayKey(t)],d=(new Date(t-4*3600e3).getDay()+6)%7;week.push({on:!!(l&&((l.r||0)+(l.n||0))),today:i===0,l:DOW[d],label:fmtDate(t,{weekday:"long",day:"numeric"})});}
@@ -912,9 +929,10 @@ function renderHeute(){
     <div class="kicker">${fmtDate(now,{weekday:"long",day:"numeric",month:"long"})}${st?` · 🔥 ${st}`:""}</div>
     <div class="big num">${total}<small>${total>1?"Karten":"Karte"}</small></div>
     <div class="streak">${total?`${nw} neu · ${due} Wiederholungen · ~${Math.max(1,est)} Min.`:q.extra?`Tagesziel erreicht. ${plural(q.extra,"weitere Wiederholung ist","weitere Wiederholungen sind")} fällig.`:(tomorrowN?`Alles erledigt. Morgen: ${tomorrowN}.`:"Alles erledigt.")}${total&&q.extra?` <span class="muted">+${q.extra} danach</span>`:""}</div>
-    ${total||!q.extra?`<button class="btn go" id="go" ${total?"":"disabled"}>${doneToday&&total?"Weiter":total?"Los geht’s":"Nichts zu tun"}</button>`:`<button class="btn go ghost" id="more">Noch ${Math.min(q.extra,state.settings.daily||30)} wiederholen</button>`}
+    ${total||!q.extra?`<button class="btn go" id="go" ${total?"":"disabled"}>${doneToday&&total?"Weiter":total?"Los geht’s":"Nichts zu tun"}</button>`:`<button class="btn go ghost" id="more">Noch ${Math.min(q.extra,Math.max(10,dayPlan(0,0).total||30))} wiederholen</button>`}
   </section>
   ${(AI?low:[]).map(id=>`<div class="notice" style="margin-top:12px"><span>${META[id].label} : plus que ${reserve(id)} mots.</span><button class="btn small" data-refill="${id}">Renouveler</button></div>`).join("")}
+  ${(()=>{const n=hardKeys().length;return n?`<p class="hardlink"><button class="linkbtn" id="hard">${plural(n,"schwieriges Wort","schwierige Wörter")} üben →</button> <span class="muted">ändert keine Termine</span></p>`:"";})()}
   ${pend?`<div class="tribanner"><span><b>Zweig, Kapitel ${bk(pend.ch)}</b>Sortiere seine ${pend.n} Wörter: Tipp an, was du schon kennst.</span><button class="btn small" id="tri">Sortieren</button></div>`:""}
   <h3>Deine Decks</h3>
   <section class="tiles">${tiles}</section>
@@ -924,6 +942,7 @@ function renderHeute(){
     <p class="streaknote">${doneToday?(total?"Serie für heute gesichert. Mach deine Karten fertig!":"Serie für heute gesichert."):st?`Mach heute mindestens eine Karte, um deine Serie von ${st} zu halten.`:"Eine Karte heute startet deine Serie."} Rekord: ${best}.</p>
   </section>`;
   $("#go")?.addEventListener("click",()=>startSession());
+  $("#hard")?.addEventListener("click",startPractice);
   $("#more")?.addEventListener("click",()=>startSession(extraQueue()));
   $("#tri")?.addEventListener("click",()=>openTriage(pend.ch));
   $("#toread")?.addEventListener("click",()=>setTab("lesen"));
@@ -1005,7 +1024,19 @@ function renderTriage(){
 
 /* ---------- Session de révision ---------- */
 let session=null;
-function startSession(custom){const q=custom&&custom.main?custom:buildQueue();if(!q.main.length&&!q.learn.length){toast("Gerade nichts zu wiederholen");return;}session={main:q.main,learn:q.learn,label:q.label||"",done:0,total:q.main.length+q.learn.length,shown:false,cur:null,hist:[],tally:{1:0,2:0,3:0,4:0}};document.body.classList.add("insession");nextCard();window.scrollTo(0,0);}
+const HARD=4; // oublis à partir desquels un mot entre dans « Schwierige Wörter »
+function hardKeys(){return Object.keys(state.cards).filter(k=>BYKEY[k]&&state.settings.enabled[BYKEY[k].deck]&&state.cards[k].st>0&&(state.cards[k].lapses||0)>=HARD).sort((a,b)=>(state.cards[b].lapses||0)-(state.cards[a].lapses||0)).slice(0,20);}
+function startPractice(){const k=hardKeys(); if(!k.length){toast("Keine schwierigen Wörter");return;} startSession({main:k,learn:[],label:"Schwierige Wörter",practice:true});}
+// Entraînement : chaque mot refait Wählen → Umdrehen → Schreiben jusqu'à une réponse juste ; ni date ni compteur SM-2 ne change.
+function practiceGrade(g){
+  const key=session.cur, c=BYKEY[key], st=session.pst[key]||0, L=lastStage(c), now=Date.now();
+  const ok=st===1?g>=2:g>=3; logDay(dayKey(now),"ms",Math.min(60000,Math.max(0,now-(session.t0||now)))); session.tally[g]++;
+  if(!ok){session.pst[key]=0; session.main.splice(Math.min(3,session.main.length),0,key);}
+  else if(st<L){session.pst[key]=st+1; session.main.splice(Math.min(2,session.main.length),0,key);}
+  else session.done++;
+  markDirty("logd-"+DEV); nextCard();
+}
+function startSession(custom){const q=custom&&custom.main?custom:buildQueue();if(!q.main.length&&!q.learn.length){toast("Gerade nichts zu wiederholen");return;}session={practice:!!(custom&&custom.practice),pst:{},main:q.main,learn:q.learn,label:q.label||"",done:0,total:q.main.length+q.learn.length,shown:false,cur:null,hist:[],tally:{1:0,2:0,3:0,4:0}};document.body.classList.add("insession");nextCard();window.scrollTo(0,0);}
 // Séance d'un seul deck : ses révisions du jour, puis ses mots nouveaux (ceux du jour, sinon 10 de plus).
 function deckQueue(id){
   const end=dayEnd(), per=todayStats()[id], rev=[], learn=[];
@@ -1080,7 +1111,7 @@ function maskEx(ex,word){const h=highlight(ex,word);return h.includes("<b>")?h.r
 const ICON_TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 /* Niveaux d'apprentissage, façon Quizlet : 1 découvrir (carte à retourner), 2 reconnaître (QCM), 3 écrire le mot. */
 const LEVELS=["","Wählen","Umdrehen","Schreiben"];
-function stageOf(c,s){return stageIdx(c,s)+1;}
+function stageOf(c,s){return session&&session.practice?Math.min(lastStage(c),session.pst[c.key]||0)+1:stageIdx(c,s)+1;}
 const shown=x=>String(x).trim();
 // v12 : propositions de la même nature que la réponse (nom du même genre, verbe, autre), sinon la forme trahit la réponse
 // dans la phrase à trou ; de longueur proche quand c'est possible.
@@ -1113,11 +1144,11 @@ function checkAnswer(input,c){
   for(const a of alts){
     const k=coreOf(a), art=(a.match(ARTS)||[])[1]; if(!k)continue;
     if(u===k){
-      if(art&&uArt&&uArt.toLowerCase()!==art.toLowerCase()) return {v:"mid",note:`Richtiges Wort, aber es heißt „${art}“.`};
+      if(art&&uArt&&uArt.toLowerCase()!==art.toLowerCase()) return {v:"mid",k:"art",note:`Richtiges Wort, aber es heißt „${art}“. Zählt als „Schwer“.`};
       return {v:"ok",note:art&&!uArt?`Vergiss den Artikel nicht: ${art}.`:""};
     }
-    if(deUml(u)===deUml(k)) best={v:"mid",note:"Achtung, Umlaute."};
-    else if(best.v==="ko"&&lev(u,k)<=Math.max(1,Math.floor(k.length/6))) best={v:"mid",note:"Fast: ein Tippfehler."};
+    if(deUml(u)===deUml(k)) best={v:"mid",k:"uml",note:"Achtung, Umlaute."};
+    else if(best.v==="ko"&&lev(u,k)<=Math.max(1,Math.floor(k.length/6))) best={v:"mid",k:"typo",note:"Fast: ein Tippfehler."};
   }
   return best;
 }
@@ -1144,7 +1175,7 @@ function renderReview(){
     ? `<div class="word fr">${esc(c.f)}</div>${!sh&&masked?`<div class="ex" lang="de">${masked}${src}</div>`:""}`
     : `<div class="word" lang="de">${esc(c.d)}</div>${c.e?`<div class="ex" lang="de">${highlight(c.e,c.d)}${src}</div>`:""}`;
   const back=fr?`<div class="word" lang="de">${esc(c.d)}</div>${c.e?`<div class="ex" lang="de">${highlight(c.e,c.d)}${src}</div>`:""}`:`<div class="fr">${esc(c.f)}</div>`;
-  const prev=[1,2,3,4].map(g=>fmtIvl(schedule(s,g,now,c).due-now));
+  const prev=session.practice?["","","",""]:[1,2,3,4].map(g=>fmtIvl(schedule(s,g,now,c).due-now));
   const left=session.main.length+session.learn.length+1;
   const pct=Math.round((1-left/Math.max(left,session.total))*100);
   const canSpeak=sh;
@@ -1161,9 +1192,9 @@ function renderReview(){
       ${sh?`<button class="btn reveal" id="next" data-g="${Q.g}">Weiter</button>`:""}`;
   }else{
     const V={ok:["ok","Richtig!"],mid:["mid","Fast"],ko:["ko","Nicht ganz"]}[Q.res&&Q.res.v||"ko"];
-    below=sh?`<p class="verdict ${V[0]}" role="status">${V[1]}${Q.typed?` · du hast „${esc(Q.typed)}“ geschrieben`:""}${Q.res&&Q.res.note?`<span>${esc(Q.res.note)}</span>`:""}${Q.g<3?`<span>Wieder in ${prev[0]}</span>`:""}</p>
-      ${Q.g<3?`<div class="twobtn"><button class="btn" id="next" data-g="1">Weiter</button><button class="btn ghost" id="overrule">Ich hatte recht</button></div>`
-        :`<div class="grades three">${[[2,"Schwer"],[3,"Gut"],[4,"Leicht"]].map(([g,l])=>`<button class="g${g}" data-g="${g}" ${g===3?'id="next"':""} aria-label="${l}, wieder in ${prev[g-1]}">${l}<small>${prev[g-1]}</small></button>`).join("")}</div>`}`
+    below=sh?`<p class="verdict ${V[0]}" role="status">${V[1]}${Q.typed?` · du hast „${esc(Q.typed)}“ geschrieben`:""}${Q.res&&Q.res.note?`<span>${esc(Q.res.note)}</span>`:""}${Q.g<2&&prev[0]?`<span>Wieder in ${prev[0]}</span>`:""}</p>
+      ${Q.g<2?`<div class="twobtn"><button class="btn" id="next" data-g="1">Weiter</button><button class="btn ghost" id="overrule">Ich hatte recht</button></div>`
+        :`<div class="grades three">${[[2,"Schwer"],[3,"Gut"],[4,"Leicht"]].map(([g,l])=>`<button class="g${g}" data-g="${g}" ${g===Q.g?'id="next"':""} aria-label="${l}${prev[g-1]?`, wieder in ${prev[g-1]}`:""}">${l}<small>${prev[g-1]}</small></button>`).join("")}</div>`}`
       :`<form class="write" id="wf"><input id="wi" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${writeHint(c).noun?"Mit Artikel schreiben":"Das deutsche Wort"}" aria-label="Das deutsche Wort"><div class="twobtn"><button class="btn" type="submit">Prüfen</button><button class="btn ghost" type="button" id="dunno">Weiß ich nicht</button></div></form>`;
   }
   view.innerHTML=`<section class="review">
@@ -1194,7 +1225,7 @@ function renderReview(){
   if(Q.lv===2){ if(!sh){card.onclick=reveal;card.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();reveal();}};} else swipeable(card); }
 }
 function pickOpt(i){const Q=session.q;if(session.shown||!Q||Q.lv!==1)return;Q.pick=i;Q.g=i===Q.right?3:1;session.shown=true;renderReview();}
-function submitWrite(v){const Q=session.q;if(session.shown||!Q)return;Q.typed=String(v).trim();Q.res=checkAnswer(v,BYKEY[session.cur]);Q.g=Q.res.v==="ok"?3:1;session.shown=true;renderReview();}
+function submitWrite(v){const Q=session.q;if(session.shown||!Q)return;Q.typed=String(v).trim();Q.res=checkAnswer(v,BYKEY[session.cur]);Q.g=Q.res.v==="ok"?3:Q.res.v==="mid"?(Q.res.k==="art"?2:3):1;session.shown=true;renderReview();}
 function overrule(){const Q=session.q;if(!Q)return;Q.res={v:"ok",note:"Als richtig gezählt."};Q.g=3;renderReview();}
 // Glisser la carte retournée : à droite = Su, à gauche = À revoir.
 function swipeable(el){
@@ -1212,8 +1243,14 @@ function speak(c){
   // Voix de Claude si la page y a droit, sinon celle de l'appareil.
   if(TTS) TTS.speak(text.slice(0,1900),{language:"de"}).catch(e=>{if(!e||(e.code!=="cancelled"&&e.code!=="busy"))local();}); else local();
 }
+function logAnswer(day,t,key,stage,g,ms){
+  (state.rl[day]=state.rl[day]||[]).push([Math.round(t/1000),key,stage,g,Math.round(ms/100)/10]);
+  const old=dayKey(Date.now()-14*DAY); for(const k of Object.keys(state.rl)) if(k<old) delete state.rl[k];
+  sync.dirty.add(`rl-${DEV}-${day}`);
+}
 function logDay(k,field,delta=1){const m=state.logMine[k]=state.logMine[k]||{r:0,n:0}; m[field]=Math.max(0,(m[field]||0)+delta); m.u=Math.max(Date.now(),(m.u||0)+1); combineLog(); sync.dirty.add("logd-"+DEV);}
 function grade(g){
+  if(session.practice) return practiceGrade(g);
   const key=session.cur, prev=state.cards[key], now=Date.now(), day=dayKey(now);
   const card=BYKEY[key], wrote=stageIdx(card,prev,now)===lastStage(card);
   const next=schedule(prev,g,now,card), fields=[];
@@ -1225,6 +1262,7 @@ function grade(g){
   state.cards[key]=next;
   const learning=next.due<=dayEnd(); // encore une étape aujourd'hui
   session.hist.push({key,prev,counted:!learning,day,fields,g,ms});
+  logAnswer(day,now,key,stageIdx(card,prev,now)+1,g,ms);
   session.tally[g]++;
   if(learning) session.learn.push(key);
   else session.done++;
@@ -1241,6 +1279,7 @@ function undo(){
   // v12 : la version annulée a peut-être déjà été synchronisée ; sans date plus récente, la synchro la rétablissait.
   const t=Date.now(); if(h.prev) state.cards[h.key]={...h.prev,last:Math.max(t,(h.prev.last||0)+1)}; else {delete state.cards[h.key]; sync.forget.set(h.key,t);}
   (h.fields||[]).forEach(f=>logDay(h.day,f,-1)); if(h.ms) logDay(h.day,"ms",-h.ms);
+  {const e=state.rl[h.day]; if(e){for(let i=e.length-1;i>=0;i--) if(e[i][1]===h.key){e.splice(i,1);break;} sync.dirty.add(`rl-${DEV}-${h.day}`);}}
   if(h.g) session.tally[h.g]=Math.max(0,session.tally[h.g]-1);
   session.learn=session.learn.filter(k=>k!==h.key);
   if(session.cur&&session.cur!==h.key) session.main.unshift(session.cur);
@@ -1255,7 +1294,7 @@ function finishSession(){
   view.innerHTML=`<section class="panel done"><div class="big">${rest?"Pause":"Für heute geschafft"}</div>
     ${!rest&&st?`<div class="flame"><span class="num">${st}</span><small>${st>1?"Tage in Folge":"Tag in Folge"}</small></div>`:""}
     <p class="muted">${plural(n,"Karte erledigt","Karten erledigt")}${rest?` · noch ${rest} offen`:""}${graded?` · ${Math.round(ok/graded*100)} % richtig`:""}</p>
-    <div class="row" style="justify-content:center">${rest?`<button class="btn" id="again">Weiter</button>`:left.extra?`<button class="btn ghost" id="more">Noch ${Math.min(left.extra,state.settings.daily||30)} fällige wiederholen</button>`:""}<button class="btn ${rest||left.extra?"ghost":""}" id="home">Fertig</button></div></section>`;
+    <div class="row" style="justify-content:center">${rest?`<button class="btn" id="again">Weiter</button>`:left.extra?`<button class="btn ghost" id="more">Noch ${Math.min(left.extra,Math.max(10,dayPlan(0,0).total||30))} fällige wiederholen</button>`:""}<button class="btn ${rest||left.extra?"ghost":""}" id="home">Fertig</button></div></section>`;
   $("#again")?.addEventListener("click",()=>startSession()); $("#more")?.addEventListener("click",()=>startSession(extraQueue())); $("#home").onclick=()=>setTab("heute");
   flush();
 }
@@ -1273,7 +1312,7 @@ document.addEventListener("keydown",e=>{
   else if(session.q&&session.q.lv===1&&!session.shown&&["1","2","3","4"].includes(e.key)) pickOpt(+e.key-1);
   else if(session.shown&&["1","2","3","4"].includes(e.key)){ // v12 : après Wählen ou une faute écrite, les chiffres ne changent pas le résultat
     const Q=session.q||{lv:2};
-    if(Q.lv===2) grade(+e.key); else if(Q.lv===3&&Q.g>=3&&e.key!=="1") grade(+e.key);
+    if(Q.lv===2) grade(+e.key); else if(Q.lv===3&&Q.g>=2&&e.key!=="1") grade(+e.key);
   }
   else if(e.key==="s"||e.key==="S") speak(BYKEY[session.cur]);
 });
@@ -1627,9 +1666,9 @@ function renderDecks(){
   ${browse}
   ${AI?genBox:""}
   <h3>Einstellungen</h3>
-  <section class="panel"><div class="field"><label for="goal">Karten pro Tag</label>
-    <select id="goal">${[...new Set([30,50,75,100,state.settings.daily||50])].sort((a,b)=>a-b).map(n=>`<option value="${n}" ${(state.settings.daily||0)===n?"selected":""}>${n}</option>`).join("")}</select>
-    <span class="note">Wiederholungen und neue Wörter zusammen, alle Decks gemischt. Was darüber hinaus fällig ist, kommt danach auf Wunsch.</span></div>
+  <section class="panel"><div class="field"><label for="goal">Tagesziel</label>
+    <select id="goal">${(()=>{const st=state.settings,cur=st.goal==="min"?"m"+(st.goalMin||10):"c"+(st.daily||30);return [5,10,15,20,30].map(m=>`<option value="m${m}" ${cur==="m"+m?"selected":""}>${m} Minuten</option>`).join("")+[...new Set([30,50,75,100,st.daily||30])].sort((a,b)=>a-b).map(n=>`<option value="c${n}" ${cur==="c"+n?"selected":""}>${n} Karten</option>`).join("");})()}</select>
+    <span class="note">${state.settings.goal==="min"?`Jeden Morgen in Karten umgerechnet, nach deinem Tempo (${Math.round(cardSecs())} s pro Schritt). Wiederholungen zuerst, der Rest für neue Wörter.`:"Wiederholungen und neue Wörter zusammen, alle Decks gemischt."} Was darüber hinaus fällig ist, kommt danach auf Wunsch.</span></div>
   <label class="toggle" style="margin-bottom:14px"><input type="checkbox" id="rf" ${recallFirst()?"checked":""}> Wiederholungen: zuerst schreiben (Wählen und Umdrehen nur nach einem Fehler)</label>
   <div hidden>  <div class="field"><label for="mins">Zeit pro Tag</label>
     <select id="mins">${[5,10,15,20,30].map(m=>`<option value="${m}" ${state.settings.minutes===m?"selected":""}>${m} Minuten</option>`).join("")}</select>
@@ -1643,7 +1682,7 @@ function renderDecks(){
     <p class="note" style="margin-top:8px">Zusammenführen löscht nichts und behält für jede Karte die neueste Fassung. Wiederherstellen ersetzt alles durch die Sicherung, auf allen Geräten.</p></section>`;
   view.querySelectorAll("[data-en]").forEach(i=>i.onchange=()=>{state.settings.enabled[i.dataset.en]=i.checked;saved(`${META[i.dataset.en].label} : ${i.checked?"aktiv":"pausiert"}`);});
   $("#rf").onchange=e=>{state.settings.recallFirst=e.target.checked;saved(e.target.checked?"Wiederholungen: zuerst schreiben":"Wiederholungen: Wählen → Umdrehen → Schreiben");};
-  $("#goal").onchange=e=>{const n=+e.target.value;state.settings.daily=n;state.settings.budget=false;try{localStorage.removeItem(LS_PLAN);}catch(x){}saved(`${n} Karten pro Tag, alle Decks gemischt`);renderDecks();};
+  $("#goal").onchange=e=>{const v=e.target.value,n=+v.slice(1); if(v[0]==="m"){state.settings.goal="min";state.settings.goalMin=n;} else {state.settings.goal="cards";state.settings.daily=n;} state.settings.budget=false; try{localStorage.removeItem(LS_PLAN);}catch(x){} saved(v[0]==="m"?`Tagesziel: ${n} Minuten`:`Tagesziel: ${n} Karten`); renderDecks();};
   view.querySelectorAll("[data-np]").forEach(i=>i.onchange=()=>{const v=Math.max(0,Math.min(100,Math.round(+i.value)||0));i.value=v;state.settings.newPerDay[i.dataset.np]=v;saved(`${META[i.dataset.np].label}: ${v} neue pro Tag`);});
   view.querySelectorAll("[data-browse]").forEach(b=>b.onclick=()=>{browseDeck=browseDeck===b.dataset.browse?null:b.dataset.browse;browseQ="";browseLimit=200;editing=null;renderDecks();if(browseDeck)$("#browse")?.scrollIntoView({behavior:"smooth",block:"start"});});
   const replan=()=>{try{localStorage.removeItem(LS_PLAN);}catch(e){}};
@@ -1714,10 +1753,12 @@ function sanitizeBackup(d){
     if(Number.isInteger(s.chapter)) o.chapter=s.chapter;
     if([5,10,15,20,30].includes(s.minutes)) o.minutes=s.minutes;
     if(typeof s.budget==="boolean") o.budget=s.budget;
-    for(const f of ["v3","v4","v5","v6","v9"]) if(s[f]) o[f]=1;
+    for(const f of ["v3","v4","v5","v6","v9","v13"]) if(s[f]) o[f]=1;
     if(Number.isInteger(s.daily)&&s.daily>0&&s.daily<=500) o.daily=s.daily;
     if(typeof s.recallFirst==="boolean") o.recallFirst=s.recallFirst;
     if(typeof s.write==="boolean") o.write=s.write;
+    if(s.goal==="min"||s.goal==="cards") o.goal=s.goal;
+    if([5,10,15,20,30].includes(s.goalMin)) o.goalMin=s.goalMin;
     if(isObj(s._t)){o._t={}; for(const [k,v] of Object.entries(s._t)) if(num(v)&&/^[A-Za-z0-9_.-]{1,40}$/.test(k)) o._t[k]=v;}
     if(isObj(s.triage)) o.triage=Object.fromEntries(Object.entries(s.triage).filter(([k,v])=>/^\d+$/.test(k)&&typeof v==="string"));
     for(const f of ["newPerDay","enabled","prod"]) if(isObj(s[f])){o[f]={};for(const id of ORDER) if(id in s[f]) o[f][id]=f==="newPerDay"?Math.max(0,Math.min(100,+s[f][id]||0)):!!s[f][id];}

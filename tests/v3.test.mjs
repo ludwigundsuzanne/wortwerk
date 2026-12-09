@@ -283,7 +283,7 @@ export async function deck_landwirtschaft_present_et_renouvelable({ browser, pag
 
 // ---------- v4 ----------
 export async function v5_objectif_quotidien_tous_decks_a_parts_egales({ browser, pageUrl }) {
-  const { page, ctx } = await open(browser, pageUrl);
+  const { page, ctx } = await open(browser, pageUrl, { local: { settings: { v13: 1 } } });
   const r = await page.evaluate(`(()=>{const q=buildQueue();const decks={};q.main.forEach(k=>{const d=BYKEY[k].deck;decks[d]=(decks[d]||0)+1;});return {n:q.main.length,decks};})()`);
   await ctx.close();
   assert.equal(r.n, 30, "objectif par défaut : 30 cartes");
@@ -429,7 +429,7 @@ export async function v6_page_actu_avec_trois_articles_du_jour({ browser, pageUr
 
 
 export async function v10_algorithme_anki_sur_la_reponse_ecrite({ browser, pageUrl }) {
-  const { page, ctx, errors } = await open(browser, pageUrl);
+  const { page, ctx, errors } = await open(browser, pageUrl, { local: { settings: { v13: 1 } } });
   const r = await page.evaluate(`(()=>{const c=CARDS.find(x=>x.deck==="wirtschaft"&&hasCloze(x)), out={}, real=Date.now;
     const d0=new Date(); d0.setHours(12,0,0,0); let T=d0.getTime(); Date.now=()=>T;
     const toWrite=s=>{s=schedule(s,3,T,c); return schedule(s,3,T,c);};       // Wählen juste, Umdrehen Gewusst

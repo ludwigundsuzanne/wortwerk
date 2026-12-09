@@ -109,3 +109,9 @@ Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modif
 - **Aktuell** affiche le même total que Heute.
 - Tests : `tests/lot1.test.mjs`.
 - Limite connue : un appareil resté sur une version d'avant le lot 1 écrit `p-meta` sans `ep` ; après une restauration, ses écritures sont ignorées puis réécrites. Recharger l'app sur chaque appareil après publication.
+
+## Lot 2 (apprentissage)
+- Migration `v13` : révisions en Schreiben d'abord (`recallFirst`), objectif en minutes (`goal:"min"`, `goalMin:10`). Le plan du jour (`dayPlan`) est figé par jour dans `wortwerk.plan`.
+- « Fast » : faute de frappe ou umlaut = Gut ; bon mot avec mauvais article = Schwer ; le reste = Nochmal.
+- « Schwierige Wörter » (≥ 4 oublis, 20 max) : entraînement qui ne modifie aucune date SM-2.
+- Journal par réponse : `state.rl[jour] = [[seconde, carte, étape, note, durée s]]`, 14 jours en local, doc `p-rl-<appareil>-<jour>` sur le serveur.
