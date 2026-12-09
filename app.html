@@ -275,6 +275,7 @@ nav.tabs button[aria-selected="true"]{color:var(--accent-ink);border-bottom-colo
 .card.swipe-r{box-shadow:0 0 0 3px var(--good),0 18px 40px -22px rgba(120,30,60,.4)}
 .card.swipe-l{box-shadow:0 0 0 3px var(--again),0 18px 40px -22px rgba(120,30,60,.4)}
 .grades.three{grid-template-columns:repeat(3,1fr);gap:10px}
+.grades.two{grid-template-columns:repeat(2,1fr);gap:10px}
 .grades button{border-radius:18px;min-height:64px;font-size:16px;border-width:2px}
 .reveal{border-radius:999px;min-height:56px;font-size:17px}
 .rbar .num{font-weight:600}
@@ -1065,8 +1066,10 @@ function renderReview(){
   const dots=[1,2,3].map(i=>`<i class="${i<=Q.lv?"on":""}"></i>`).join("");
   let below="";
   if(Q.lv===2){
-    const sub=g=>lastStage(c)>1?(g===1?"noch einmal":"→ Schreiben"):prev[g-1];
-    below=sh?`<div class="grades three">${[[1,"Nochmal"],[3,"Gewusst"],[4,"Leicht"]].map(([g,l])=>`<button class="g${g}" data-g="${g}" aria-label="${l}, ${sub(g)}">${l}<small>${sub(g)}</small></button>`).join("")}</div>`
+    const toWrite=lastStage(c)>1; // Schreiben suit : un seul bouton pour y passer
+    const sub=g=>toWrite?(g===1?"noch einmal":"weiter"):prev[g-1];
+    const gs=toWrite?[[1,"Nochmal"],[3,"Schreiben"]]:[[1,"Nochmal"],[3,"Gewusst"],[4,"Leicht"]];
+    below=sh?`<div class="grades ${toWrite?"two":"three"}">${gs.map(([g,l])=>`<button class="g${g}" data-g="${g}" aria-label="${l}, ${sub(g)}">${l}<small>${sub(g)}</small></button>`).join("")}</div>`
       :`<button class="btn reveal" id="show">Umdrehen</button>`;
   }else if(Q.lv===1){
     below=`<div class="opts">${Q.opts.map((o,i)=>`<button class="opt${sh?(i===Q.right?" right":i===Q.pick?" wrong":""):""}" data-o="${i}" ${sh?"disabled":""} lang="${fr?"de":"fr"}"><span class="k">${i+1}</span>${esc(o)}</button>`).join("")}</div>
