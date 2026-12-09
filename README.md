@@ -115,3 +115,11 @@ Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modif
 - « Fast » : faute de frappe ou umlaut = Gut ; bon mot avec mauvais article = Schwer ; le reste = Nochmal.
 - « Schwierige Wörter » (≥ 4 oublis, 20 max) : entraînement qui ne modifie aucune date SM-2.
 - Journal par réponse : `state.rl[jour] = [[seconde, carte, étape, note, durée s]]`, 14 jours en local, doc `p-rl-<appareil>-<jour>` sur le serveur.
+
+## Lot 3 (parcours et écrans)
+- 4 onglets : Heute, Lesen, Decks, Neu. L'app s'ouvre sur Heute (ou le dernier onglet). Aktuell devient Lesen › Presse (ligne « Presse » sur Heute).
+- Heute : un chiffre (minutes ou cartes), un bouton, la progression du jour ; roue dentée → Einstellungen (objectif, Schreiben d'abord, decks actifs, sauvegarde).
+- Lesen : volets Buch / Presse / Texte ; chapitre en cours en haut, grille des chapitres repliée.
+- Decks : recherche dans tous les decks (DE/FR), bouton « N heute → » par deck, plus de compteurs à zéro.
+- Séance : « Zu leicht » sous la carte, appui long ou deuxième appui ; écran de fin (cartes, durée, réussite, demain).
+- Captures : `node tests/shots3.mjs <dossier>` (375/390/430 px, clair et sombre).

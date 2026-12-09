@@ -62,7 +62,7 @@ export async function reapprendre_une_carte_connue({ browser, pageUrl }) {
 
 export async function import_rejette_les_fichiers_invalides_et_fusionne({ browser, pageUrl }) {
   const { page, ctx, errors } = await open(browser, pageUrl, { local: { cards: { "alltag-0001": { st: 2, d: 5, s: 4, reps: 1, last: 10, due: 20 } } } });
-  await page.click('[data-v="decks"]');
+  await page.click("#gear");
   const bad = "/tmp/claude-0/ww-bad.json", good = "/tmp/claude-0/ww-good.json";
   fs.mkdirSync("/tmp/claude-0", { recursive: true });
   fs.writeFileSync(bad, JSON.stringify({ app: "autre" }));
