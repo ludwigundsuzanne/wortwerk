@@ -369,12 +369,27 @@ p.small{font-size:13px;margin:8px 2px 16px}
 .tribar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center}
 .tribar .btn{flex:1;max-width:420px}
 .twobtn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* ---------- v12 : séance compacte sur téléphone, en-tête discret ---------- */
+header.top{align-items:center;flex-wrap:nowrap}
+.brand{font-size:22px}
+.sync{font-size:12px;text-align:right;max-width:60%;line-height:1.3}
+body.insession header.top{display:none}
+body.insession .wrap{padding-top:max(12px,env(safe-area-inset-top,0px))}
+.card.lv1,.card.lv3{min-height:0;padding:62px 18px 20px;gap:14px}
+.card.lv1 .word,.card.lv3 .word{font-size:clamp(24px,6.5vw,34px)}
+.card.lv2{min-height:min(48vh,420px)}
+.opts{gap:8px}
+.opt{min-height:52px;padding:12px 14px}
+.review .progress{margin-top:-4px}
+.done .flame{justify-content:center}
+.glmore{display:flex;justify-content:center;padding:10px 0 4px}
+@media (max-width:440px){.card.lv1 .ex,.card.lv3 .ex{font-size:17px}}
 </style>
 
 <div class="wrap">
   <header class="top">
     <div class="brand">Wortwerk <i>· Deutsch</i></div>
-    <div class="sync" id="sync" role="status">Chargement…</div>
+    <div class="sync" id="sync" role="status"></div>
   </header>
   <nav class="tabs" role="tablist" id="tabs" aria-label="Sections">
     <button role="tab" id="tab-news" aria-controls="view" data-v="news" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 16h3"/></svg>Aktuell</button>
@@ -469,7 +484,9 @@ const ANKI={learn:[1*MIN,10*MIN], relearn:[10*MIN], grad:1, easyGrad:4, ease0:2.
 // L'étape « écrire » se fait dans une phrase allemande à trou : un mot sans phrase où on le repère s'arrête à « retourner ».
 const hasCloze=c=>{if(!c)return true; if(c._cz===undefined) c._cz=!!(c.e&&maskEx(c.e,c.d)); return c._cz;};
 const lastStage=c=>state.settings.write!==false&&hasCloze(c)?2:1;
-function stageIdx(c,s,now=Date.now()){if(!s||!(s.st>0)||s.lvDay!==dayKey(now))return 0; return Math.min(lastStage(c),s.lv||0);}
+// v12 (réglage recallFirst) : un mot en révision commence par Schreiben, à froid ; Wählen et Umdrehen ne viennent qu'après une faute.
+const recallFirst=()=>!!state.settings.recallFirst;
+function stageIdx(c,s,now=Date.now()){if(!s||!(s.st>0))return 0; if(s.lvDay!==dayKey(now)) return recallFirst()&&s.st===2?lastStage(c):0; return Math.min(lastStage(c),s.lv||0);}
 const dueDays=(now,n)=>tomorrow()+(n-1)*DAY; // « dans n jours » = au début de la journée J+n
 function schedule(c, g, now, card){
   const stage=stageIdx(card,c,now), L=lastStage(card), today=dayKey(now);
@@ -498,7 +515,7 @@ function schedule(c, g, now, card){
     const late=Math.max(0,Math.floor((now-(x.due||now))/DAY)), I=Math.max(1,x.ivl);
     if(g===1){
       x.lapses=(x.lapses||0)+1; x.ease=Math.max(ANKI.minEase,x.ease-0.2); x.ivl=Math.max(ANKI.minIvl,Math.round(I*ANKI.lapseMult));
-      x.st=3; x.step=0; x.lv=L; x.due=now+ANKI.relearn[0]; x.s=x.ivl; return x;
+      x.st=3; x.step=0; x.lv=recallFirst()?0:L; x.due=now+(recallFirst()?AGAIN:ANKI.relearn[0]); x.s=x.ivl; return x; // recallFirst : faute → Wählen, Umdrehen, puis Schreiben
     }
     const hard=Math.max(I+1,Math.round(I*ANKI.hard)), good=Math.max(hard+1,Math.round((I+late/2)*x.ease)), easy=Math.max(good+1,Math.round((I+late)*x.ease*ANKI.easyBonus));
     if(g===2){x.ease=Math.max(ANKI.minEase,x.ease-0.15); x.ivl=hard;}
@@ -591,7 +608,8 @@ function mergeInto(src){
   state.custom=state.custom.filter(alive); state.texts=state.texts.filter(alive);
   for(const id of GEN_DECKS) state.gen[id]=state.gen[id].filter(alive);
 }
-const sync={db:null,uid:null,dirty:new Set(),inflight:new Set(),timer:null,chain:Promise.resolve(),fails:0};
+const sync={db:null,uid:null,dirty:new Set(),inflight:new Set(),timer:null,chain:Promise.resolve(),fails:0,forget:new Map()}; // forget : cartes nouvelles annulées (clé → date)
+function applyForget(){for(const [k,t] of sync.forget){const s=state.cards[k]; if(s&&(s.last||0)<=t) delete state.cards[k];}}
 try{(JSON.parse(localStorage.getItem(LS_DIRTY)||"[]")||[]).forEach(n=>sync.dirty.add(n));}catch(e){}
 function saveDirty(){try{localStorage.setItem(LS_DIRTY,JSON.stringify([...new Set([...sync.dirty,...sync.inflight])]));}catch(e){}}
 function deckOfKey(k){const id=k.split("~")[0];return id.startsWith("perso-")?"perso":id.split("-")[0];}
@@ -632,7 +650,7 @@ function flush(){
         }else{
           // Lire avant d'écrire : un autre appareil a pu écrire entre-temps ; on fusionne au lieu d'écraser.
           const snap=await ref.get();
-          if(snap.exists){mergeInto(remoteToState(n,snap.data()||{})); rebuildIndex(); lsSave();}
+          if(snap.exists){mergeInto(remoteToState(n,snap.data()||{})); applyForget(); rebuildIndex(); lsSave();}
           await ref.set(docPayload(n));
         }
       }catch(e){sync.dirty.add(n); failed=e;}
@@ -712,6 +730,7 @@ function newOrder(list){return list.sort((a,b)=>((state.prio[b.key]?1:0)-(state.
 /* Budget temps : le nombre de mots nouveaux du jour se déduit du temps disponible une fois les révisions comptées. */
 const READ_SHARE=0.3;  // part du temps quotidien réservée à la lecture
 const NEW_COST=3;      // une carte nouvelle coûte environ trois passages le premier jour
+const NEW_PASSES=4;    // v12 : nouvelle carte le premier jour = Wählen, Umdrehen, Schreiben, puis Schreiben 10 min plus tard
 function cardSecs(){ // durée moyenne réelle d'un passage de carte sur 14 jours, sinon 9 s
   let ms=0,n=0; for(let i=0;i<14;i++){const l=state.log[dayKey(Date.now()-i*DAY)]; if(l&&l.ms){ms+=l.ms;n+=(l.r||0)+(l.n||0);}}
   return n>=40?Math.min(30,Math.max(4,ms/n/1000)):9;
@@ -756,7 +775,10 @@ function todayStats(){
   }
   return per;
 }
-function buildQueue(){
+// v12 : l'objectif du jour (30) compte aussi les révisions. Au-delà, les révisions en retard restent proposées
+// après l'objectif (« weiter »), les plus anciennes d'abord : un retour après une absence ne fait plus une séance de 40 min.
+function touchedToday(){const t=dayKey();let n=0;for(const k in state.cards){const s=state.cards[k];if(s&&s.st>0&&s.lvDay===t&&BYKEY[k])n++;}return n;}
+function buildQueue(opt={}){
   const end=dayEnd(), per=todayStats(), rev=[], learn=[], fresh=[];
   for(const c of CARDS){
     if(!state.settings.enabled[c.deck])continue;
@@ -764,6 +786,8 @@ function buildQueue(){
     if(s&&s.st>0&&s.due<=end){(s.st===2?rev:learn).push(c.key);}
   }
   rev.sort((a,b)=>state.cards[a].due-state.cards[b].due);
+  const daily=state.settings.daily||0, slots=daily?Math.max(0,daily-touchedToday()-learn.filter(k=>state.cards[k].lvDay!==dayKey()).length):rev.length;
+  const extra=opt.all?[]:rev.splice(Math.min(rev.length,slots));
   for(const id of ORDER){
     if(!per[id].newLeft)continue;
     const pool=newOrder(CARDS.filter(c=>c.deck===id&&canIntroduce(c)));
@@ -773,8 +797,9 @@ function buildQueue(){
   // les mots demandés ou capturés passent en tête des nouveautés
   const fr=[...fresh.filter(k=>state.prio[k]),...interleaveDecks(fresh.filter(k=>!state.prio[k]))], q=[];
   let i=0,j=0; while(i<rev.length||j<fr.length){ for(let k=0;k<3&&i<rev.length;k++)q.push(rev[i++]); if(j<fr.length)q.push(fr[j++]); }
-  return {main:q, learn};
+  return {main:q, learn, extra:extra.length, nRev:rev.length, nNew:fr.length};
 }
+function extraQueue(){const q=buildQueue({all:true}), n=state.settings.daily||30; return {main:q.main.filter(k=>state.cards[k]&&state.cards[k].st===2).slice(0,n),learn:q.learn,label:"Zusatz"};}
 function interleaveDecks(keys){const by={};keys.forEach(k=>{const d=BYKEY[k].deck;(by[d]=by[d]||[]).push(k);});const out=[];let more=true;while(more){more=false;for(const d of ORDER){if(by[d]&&by[d].length){out.push(by[d].shift());more=true;}}}return out;}
 function recallRate(days=30){let v=0,a=0;for(let i=0;i<days;i++){const l=state.log[dayKey(Date.now()-i*DAY)];if(l){v+=l.v||0;a+=l.a||0;}}return {v,a,pct:v?Math.round((1-a/v)*100):null};}
 // Réserve : mots nouveaux encore disponibles dans un deck renouvelable.
@@ -809,51 +834,27 @@ function streak(){let n=0,t=Date.now();const today=state.log[dayKey(t)];if(!toda
 const fmtDate=(t,o)=>new Date(t).toLocaleDateString("de-DE",o);
 
 function renderHeute(){
-  const per=todayStats();
-  let due=0,nw=0; for(const id of ORDER){due+=per[id].due+per[id].learn;nw+=per[id].newLeft;}
-  const st=streak(), tl=state.log[dayKey()]||{}, doneToday=(tl.r||0)+(tl.n||0);
-  const rows=ORDER.filter(id=>id!=="perso"||state.custom.length).map(id=>{const p=per[id],on=state.settings.enabled[id];return `<div class="drow" style="--c:var(--${id})"><span class="dot"></span><div style="min-width:0"><div class="name">${META[id].label}${on?"":' <span class="pill">pausiert</span>'}</div><div class="sub">${esc(META[id].sub)}</div></div><div class="counts" aria-label="${p.newLeft} nouvelles, ${p.learn} en cours, ${p.due} à revoir"><span class="n">${p.newLeft}</span><span class="l">${p.learn}</span><span class="r">${p.due}</span></div></div>`;}).join("");
-  // carte d'activité : 15 semaines alignées lundi → dimanche, aujourd'hui en bas à droite de la dernière colonne
-  const now=Date.now(), wd=(new Date(now-4*3600e3).getDay()+6)%7, back0=14*7+wd;
-  const heat=[]; let active=0;
-  for(let col=0;col<15;col++)for(let row=0;row<7;row++){
-    const back=back0-(col*7+row);
-    if(back<0){heat.push('<i class="future"></i>');continue;}
-    const t=now-back*DAY, l=state.log[dayKey(t)], v=l?(l.r||0)+(l.n||0):0; if(v)active++;
-    heat.push(`<i data-l="${v===0?0:v<20?1:v<60?2:3}" title="${fmtDate(t,{weekday:"short",day:"numeric",month:"short"})} : ${plural(v,"Karte","Karten")}"></i>`);
-  }
-  // prévision 7 jours
-  const end=dayEnd(), fc=[0,0,0,0,0,0,0];
-  for(const c of CARDS){const s=state.cards[c.key];if(!s||s.st<=0||!state.settings.enabled[c.deck])continue;const k=Math.floor((s.due-end)/DAY)+1;if(k>=1&&k<=7)fc[k-1]++;}
-  const mx=Math.max(1,...fc);
-  const fcHtml=fc.map((v,i)=>`<div title="${fmtDate(end+i*DAY,{weekday:"long",day:"numeric",month:"long"})} : ${plural(v,"Wiederholung","Wiederholungen")}"><span class="num">${v}</span><b style="height:${Math.round(v/mx*40)+2}px"></b>${i===0?"demain":fmtDate(end+i*DAY+3600e3,{weekday:"short"})}</div>`).join("");
-  const rr=recallRate(), seen=ORDER.reduce((n,id)=>n+per[id].seen,0), mature=ORDER.reduce((n,id)=>n+per[id].mature,0);
-  const total=due+nw;
-  // Routine du jour : cartes puis lecture, dans le temps que tu t'es fixé.
-  const sec=cardSecs(), min=state.settings.minutes, est=Math.round((due+nw*NEW_COST)*sec/60), spent=Math.round((tl.ms||0)/6e4);
-  const cardsDone=!total&&doneToday>0, readDone=(tl.c||0)+(tl.t||0)>0, over=state.settings.budget&&due*sec>cardBudgetSecs();
-  const readMin=Math.max(1,Math.round(min*READ_SHARE));
-  const step=(ok,n)=>`<span class="check${ok?" ok":""}" aria-hidden="true">${ok?"✓":n}</span>`;
-  // Semaines : mots nouveaux appris par semaine (8 dernières, lundi → dimanche)
-  const weeks=[]; for(let w=7;w>=0;w--){let n=0,c=0;for(let d=0;d<7;d++){const back=w*7+wd-d; if(back<0)continue; const l=state.log[dayKey(now-back*DAY)]; if(l){n+=l.n||0;c+=l.c||0;}} weeks.push({n,c,t:now-(w*7+wd)*DAY});}
-  const wmx=Math.max(1,...weeks.map(w=>w.n));
-  const weeksHtml=weeks.map((w,i)=>`<div title="Semaine du ${fmtDate(w.t,{day:"numeric",month:"long"})} : ${plural(w.n,"neues Wort","neue Wörter")}${w.c?`, dont ${w.c} tiré${w.c>1?"s":""} de tes lectures`:""}"><span class="num">${w.n}</span><b style="height:${Math.round(w.n/wmx*40)+2}px"></b>${i===7?"cette sem.":fmtDate(w.t,{day:"numeric",month:"numeric"})}</div>`).join("");
-  const captured=state.custom.filter(c=>c.src).length;
-  // Réserve des decks renouvelables : prévenir avant qu'ils soient vides.
+  const per=todayStats(), q=buildQueue(), qk=[...q.main,...q.learn];
+  const due=q.nRev+q.learn.length, nw=q.nNew, total=qk.length;
+  const byDeck={}; for(const k of qk){const d=BYKEY[k].deck; byDeck[d]=(byDeck[d]||0)+1;}
+  const st=streak(), tl=state.log[dayKey()]||{}, doneToday=(tl.r||0)+(tl.n||0), now=Date.now();
+  const end=dayEnd(); let tomorrowN=0;
+  for(const c of CARDS){const s=state.cards[c.key];if(!s||s.st<=0||!state.settings.enabled[c.deck])continue;if(s.due>end&&s.due<=end+DAY)tomorrowN++;}
+  // Durée : un passage dure cardSecs() ; une nouvelle carte ≈ 4 passages (3 étapes + Schreiben à 10 min), une révision 3 (ou ≈ 1,3 si Schreiben d'abord).
+  const est=Math.round((nw*NEW_PASSES+due*(recallFirst()?1.3:3))*cardSecs()/60);
   const low=GEN_DECKS.filter(id=>state.settings.enabled[id]&&(state.settings.newPerDay[id]||0)>0&&reserve(id)<10);
-  const DOW=["L","M","M","J","V","S","D"], week=[];
+  const DOW=["Mo","Di","Mi","Do","Fr","Sa","So"], week=[];
   for(let i=6;i>=0;i--){const t=now-i*DAY,l=state.log[dayKey(t)],d=(new Date(t-4*3600e3).getDay()+6)%7;week.push({on:!!(l&&((l.r||0)+(l.n||0))),today:i===0,l:DOW[d],label:fmtDate(t,{weekday:"long",day:"numeric"})});}
   const best=bestStreak(), pend=pendingTriage();
-  const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
-  const mastery=id=>{let k=0,n=0;for(const c of CARDS){if(c.deck!==id||c.prod)continue;n++;const s=state.cards[c.key];if(s&&(s.st===-1||(s.st===2&&s.s>21)))k++;}return n?Math.round(k/n*100):0;};
-  const tiles=ORDER.filter(id=>id!=="perso"||state.custom.length).map(id=>{const p=per[id],on=state.settings.enabled[id],today=p.newLeft+p.learn+p.due,m=mastery(id);
-    return `<button class="tile" data-deck="${id}" style="--c:var(--${id})" ${today?"":"aria-disabled=\"true\""} aria-label="${META[id].label} : ${today} Karten heute, ${m} % gelernt"><span class="name">${META[id].label}${on?"":' <span class="pill">Pause</span>'}</span><span class="tnum num">${today}<small> heute</small></span><span class="meter"><i style="width:${m}%"></i></span><span class="sub">${m} % gelernt</span></button>`;}).join("");
+  const mastery=id=>{let k=0,n=0;for(const c of CARDS){if(c.deck!==id||c.prod)continue;n++;const s=state.cards[c.key];if(s&&(s.st===-1||(s.st===2&&(s.ivl||s.s)>21)))k++;}return n?Math.round(k/n*100):0;};
+  const tiles=ORDER.filter(id=>id!=="perso"||state.custom.length).map(id=>{const on=state.settings.enabled[id],today=byDeck[id]||0,m=mastery(id);
+    return `<button class="tile" data-deck="${id}" style="--c:var(--${id})" ${today?"":"aria-disabled=\"true\""} aria-label="${META[id].label} : ${today} Karten heute, ${m} % sicher"><span class="name">${META[id].label}${on?"":' <span class="pill">Pause</span>'}</span><span class="tnum num">${today}<small> heute</small></span><span class="meter"><i style="width:${m}%"></i></span><span class="sub">${m} % sicher</span></button>`;}).join("");
   view.innerHTML=`
   <section class="hero">
     <div class="kicker">${fmtDate(now,{weekday:"long",day:"numeric",month:"long"})}${st?` · 🔥 ${st}`:""}</div>
     <div class="big num">${total}<small>${total>1?"Karten":"Karte"}</small></div>
-    <div class="streak">${total?`${nw} neu · ${due} Wiederholungen · ~${Math.max(1,est)} Min.`:(fc[0]?`Alles erledigt. Morgen: ${fc[0]}.`:"Alles erledigt.")}${over?" Heute keine neuen Wörter: Die Wiederholungen füllen deine Zeit.":""}</div>
-    <button class="btn go" id="go" ${total?"":"disabled"}>${doneToday&&total?"Weiter":total?"Los geht’s":"Nichts zu tun"}</button>
+    <div class="streak">${total?`${nw} neu · ${due} Wiederholungen · ~${Math.max(1,est)} Min.`:q.extra?`Tagesziel erreicht. ${plural(q.extra,"weitere Wiederholung ist","weitere Wiederholungen sind")} fällig.`:(tomorrowN?`Alles erledigt. Morgen: ${tomorrowN}.`:"Alles erledigt.")}${total&&q.extra?` <span class="muted">+${q.extra} danach</span>`:""}</div>
+    ${total||!q.extra?`<button class="btn go" id="go" ${total?"":"disabled"}>${doneToday&&total?"Weiter":total?"Los geht’s":"Nichts zu tun"}</button>`:`<button class="btn go ghost" id="more">Noch ${Math.min(q.extra,state.settings.daily||30)} wiederholen</button>`}
   </section>
   ${(AI?low:[]).map(id=>`<div class="notice" style="margin-top:12px"><span>${META[id].label} : plus que ${reserve(id)} mots.</span><button class="btn small" data-refill="${id}">Renouveler</button></div>`).join("")}
   ${pend?`<div class="tribanner"><span><b>Zweig, Kapitel ${bk(pend.ch)}</b>Sortiere seine ${pend.n} Wörter: Tipp an, was du schon kennst.</span><button class="btn small" id="tri">Sortieren</button></div>`:""}
@@ -864,7 +865,8 @@ function renderHeute(){
     <div class="week">${week.map(w=>`<span class="${w.on?"on":""}${w.today?" today":""}" title="${w.label}"><i>${w.on?"✓":""}</i>${w.l}</span>`).join("")}</div>
     <p class="streaknote">${doneToday?(total?"Serie für heute gesichert. Mach deine Karten fertig!":"Serie für heute gesichert."):st?`Mach heute mindestens eine Karte, um deine Serie von ${st} zu halten.`:"Eine Karte heute startet deine Serie."} Rekord: ${best}.</p>
   </section>`;
-  $("#go")?.addEventListener("click",startSession);
+  $("#go")?.addEventListener("click",()=>startSession());
+  $("#more")?.addEventListener("click",()=>startSession(extraQueue()));
   $("#tri")?.addEventListener("click",()=>openTriage(pend.ch));
   $("#toread")?.addEventListener("click",()=>setTab("lesen"));
   view.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>startSession(deckQueue(b.dataset.deck)));
@@ -1003,13 +1005,19 @@ const ICON_TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const LEVELS=["","Wählen","Umdrehen","Schreiben"];
 function stageOf(c,s){return stageIdx(c,s)+1;}
 const shown=x=>String(x).trim();
+// v12 : propositions de la même nature que la réponse (nom du même genre, verbe, autre), sinon la forme trahit la réponse
+// dans la phrase à trou ; de longueur proche quand c'est possible.
+function wordKind(d){d=String(d).trim();const m=d.match(/^(der|die|das)\s/);if(m)return "n-"+m[1];const w=d.split(/[;\/]/)[0].replace(/\(.*?\)/g," ").replace(/\b(sich|jdm|jdn|jds|etw)\.?\s+/g," ").trim().split(/\s+/).pop()||"";return /^[a-zäöüß]+(e?n|ern|eln)$/.test(w)&&w.length>3?"v":/^[A-ZÄÖÜ]/.test(w)?"N":"a";}
 function qcmOptions(c){
-  const fr=true, lab=x=>fr?x.d:x.f, right=lab(c);
-  const art=fr?(c.d.match(/^(der|die|das)\s/)||[])[1]:null;
-  let pool=CARDS.filter(x=>x.deck===c.deck&&!x.prod&&x.key!==c.key&&lab(x)!==right);
-  if(art){const same=pool.filter(x=>x.d.startsWith(art+" "));if(same.length>=3)pool=same;}
-  if(pool.length<3)pool=CARDS.filter(x=>!x.prod&&x.key!==c.key&&lab(x)!==right);
-  const picks=new Set(); while(picks.size<3&&picks.size<pool.length) picks.add(lab(pool[Math.floor(Math.random()*pool.length)]));
+  const right=c.d, kind=wordKind(c.d), core=coreOf(c.d), len=core.length;
+  const ok=x=>!x.prod&&x.key!==c.key&&x.d!==right&&coreOf(x.d)!==core;
+  let pool=CARDS.filter(x=>x.deck===c.deck&&ok(x)&&wordKind(x.d)===kind);
+  if(pool.length<3) pool=CARDS.filter(x=>ok(x)&&wordKind(x.d)===kind);
+  if(pool.length<3) pool=CARDS.filter(ok);
+  // tirage pondéré : les longueurs proches d'abord (parmi 12 candidats tirés au hasard)
+  const cand=[]; for(let i=0;i<40&&cand.length<12;i++){const x=pool[Math.floor(Math.random()*pool.length)];if(x&&!cand.includes(x))cand.push(x);}
+  cand.sort((a,b)=>Math.abs(coreOf(a.d).length-len)-Math.abs(coreOf(b.d).length-len));
+  const picks=[]; for(const x of cand){if(picks.length>=3)break;if(!picks.includes(x.d))picks.push(x.d);}
   const opts=[right,...picks].sort(()=>Math.random()-.5);
   return {opts,right:opts.indexOf(right)};
 }
@@ -1084,7 +1092,7 @@ function renderReview(){
   view.innerHTML=`<section class="review">
     <div class="rbar"><button class="linkbtn" id="quit">← Beenden</button><span class="num">${session.label?esc(session.label)+" · ":""}${left}</span></div>
     <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Fortschritt der Sitzung"><i style="width:${pct}%"></i></div>
-    <article class="card${sh||Q.lv!==2?" flipped":""}" id="fcard" style="--c:var(--${c.deck})" aria-live="polite" ${!sh&&Q.lv===2?'role="button" tabindex="0" aria-label="Karte umdrehen"':""}>
+    <article class="card lv${Q.lv}${sh||Q.lv!==2?" flipped":""}" id="fcard" style="--c:var(--${c.deck})" aria-live="polite" ${!sh&&Q.lv===2?'role="button" tabindex="0" aria-label="Karte umdrehen"':""}>
       <div class="tag">${META[c.deck].label}<span class="level" title="Stufe ${Q.lv}: ${LEVELS[Q.lv]}" aria-label="Stufe ${Q.lv} von 3, ${LEVELS[Q.lv]}">${dots}</span>${s&&(s.lapses||0)>=LEECH?'<span class="pill warn">schwierig</span>':""}</div>
       <div class="tools">${canSpeak?`<button class="iconbtn" id="speak" aria-label="Auf Deutsch anhören" title="Anhören (S)">${ICON_SPEAK}</button>`:""}<button class="iconbtn" id="known" aria-label="Karte entfernen: zu leicht" title="Zu leicht: Karte entfernen">${ICON_TRASH}</button></div>
       ${front}
@@ -1133,7 +1141,7 @@ function grade(g){
   const card=BYKEY[key], wrote=stageIdx(card,prev,now)===lastStage(card);
   const next=schedule(prev,g,now,card), fields=[];
   if(!prev||!(prev.st>0)){next.firstDay=day;fields.push("n");}
-  else{fields.push("r"); if(prev.st===2&&wrote){fields.push("v"); if(g<=2)fields.push("a");}}
+  else{fields.push("r"); if(prev.st===2&&wrote){fields.push("v"); if(g===1)fields.push("a");}} // v12 : Schwer est une réussite (comme Anki), seul Nochmal compte comme oubli
   fields.forEach(f=>logDay(day,f));
   const ms=Math.min(60000,Math.max(0,now-(session.t0||now))); logDay(day,"ms",ms); // temps réel passé, plafonné à 1 min par carte
   if(state.prio[key]) delete state.prio[key];
@@ -1153,7 +1161,8 @@ function markKnown(){
 }
 function undo(){
   const h=session.hist.pop(); if(!h)return;
-  if(h.prev) state.cards[h.key]=h.prev; else delete state.cards[h.key];
+  // v12 : la version annulée a peut-être déjà été synchronisée ; sans date plus récente, la synchro la rétablissait.
+  const t=Date.now(); if(h.prev) state.cards[h.key]={...h.prev,last:Math.max(t,(h.prev.last||0)+1)}; else {delete state.cards[h.key]; sync.forget.set(h.key,t);}
   (h.fields||[]).forEach(f=>logDay(h.day,f,-1)); if(h.ms) logDay(h.day,"ms",-h.ms);
   if(h.g) session.tally[h.g]=Math.max(0,session.tally[h.g]-1);
   session.learn=session.learn.filter(k=>k!==h.key);
@@ -1163,12 +1172,13 @@ function undo(){
 }
 function finishSession(){
   const n=session?session.done:0, t=session?session.tally:{1:0,2:0,3:0,4:0}; session=null; document.body.classList.remove("insession");
-  const left=buildQueue(); const rest=left.main.length+left.learn.length, graded=t[1]+t[2]+t[3]+t[4], st=streak();
+  const left=buildQueue(); const rest=left.main.length+left.learn.length, st=streak();
+  const ok=t[2]+t[3]+t[4], graded=ok+t[1];
   view.innerHTML=`<section class="panel done"><div class="big">${rest?"Pause":"Für heute geschafft"}</div>
-    <p class="muted">${plural(n,"Karte erledigt","Karten erledigt")} in dieser Sitzung${rest?` · noch ${rest} offen`:""}. Serie: ${plural(st,"Tag","Tage")}.</p>
-    ${graded?`<div class="tally"><span class="g1">Nochmal ${t[1]}</span><span class="g2">Schwer ${t[2]}</span><span class="g3">Gut ${t[3]}</span><span class="g4">Leicht ${t[4]}</span></div>`:""}
-    <div class="row" style="justify-content:center">${rest?`<button class="btn" id="again">Weiter</button>`:""}<button class="btn ghost" id="home">Zurück</button></div></section>`;
-  $("#again")?.addEventListener("click",startSession); $("#home").onclick=()=>setTab("heute");
+    ${!rest&&st?`<div class="flame"><span class="num">${st}</span><small>${st>1?"Tage in Folge":"Tag in Folge"}</small></div>`:""}
+    <p class="muted">${plural(n,"Karte erledigt","Karten erledigt")}${rest?` · noch ${rest} offen`:""}${graded?` · ${Math.round(ok/graded*100)} % richtig`:""}</p>
+    <div class="row" style="justify-content:center">${rest?`<button class="btn" id="again">Weiter</button>`:left.extra?`<button class="btn ghost" id="more">Noch ${Math.min(left.extra,state.settings.daily||30)} fällige wiederholen</button>`:""}<button class="btn ${rest||left.extra?"ghost":""}" id="home">Fertig</button></div></section>`;
+  $("#again")?.addEventListener("click",()=>startSession()); $("#more")?.addEventListener("click",()=>startSession(extraQueue())); $("#home").onclick=()=>setTab("heute");
   flush();
 }
 document.addEventListener("keydown",e=>{
@@ -1186,7 +1196,7 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="s"||e.key==="S") speak(BYKEY[session.cur]);
 });
 
-let glossChap=null, glossQuery="";
+let glossChap=null, glossQuery="", glossAll=null;
 /* ---------- Lire : livre en cours, textes capturés, lecteur relié aux cartes ---------- */
 // Index des formes : retrouve la carte d'un mot rencontré dans un texte malgré la flexion.
 const SUFFIXES=["ern","est","ten","end","en","er","es","em","te","et","st","nd","e","n","s","t"];
@@ -1234,7 +1244,7 @@ async function loadBody(id){
   return b;
 }
 const srcOf=t=>t?{t:t.id,title:t.title}:null;
-const bookSrc=()=>({title:`Zweig, chap. ${bk(state.settings.chapter)}`});
+const bookSrc=()=>({title:`Zweig, Kapitel ${bk(state.settings.chapter)}`});
 
 let readerId=null, readerBody=null, pasteOpen=false, busy="", extract=null;
 function renderLesen(){ if(readerId&&state.texts.some(t=>t.id===readerId)) return renderReader(); readerId=null; renderLibrary(); }
@@ -1248,7 +1258,8 @@ function renderLibrary(){
   const grid=chs.map(i=>{const l=byC[i]||[];const k=l.filter(learned).length;return `<button class="chap${i===ch?" reading":""}" data-c="${i}" aria-current="${i===glossChap}" aria-label="Kapitel ${bk(i)}, ${plural(l.length,"Wort","Wörter")}, ${k} gelernt"><b>${bk(i)}</b>${l.length}<div class="bar"><i style="width:${l.length?Math.round(k/l.length*100):0}%"></i></div></button>`;}).join("");
   const q=glossQuery.trim().toLowerCase();
   const list=(q?deck.cards.filter(c=>(c.d+" "+c.f).toLowerCase().includes(q)):(byC[glossChap]||[]));
-  const gl=list.map(c=>{const s=state.cards[c.id];const tag=!s?"":s.st===-1?"bekannt":s.st===2?"gelernt":"im Lernen";return `<div><span class="de" lang="de">${esc(c.d)}${tag?`<span class="pill">${tag}</span>`:""}${q?`<span class="pill">Kap. ${bk(c.c)}</span>`:""}</span><span>${esc(c.f)}</span></div>`;}).join("")||`<p class="muted" style="padding:8px 0">${q?"Kein Wort gefunden.":"Keine Wörter in diesem Kapitel."}</p>`;
+  const GL_MAX=25, glList=q||glossAll===glossChap?list:list.slice(0,GL_MAX);
+  const gl=glList.map(c=>{const s=state.cards[c.id];const tag=!s?"":s.st===-1?"bekannt":s.st===2?"gelernt":"im Lernen";return `<div><span class="de" lang="de">${esc(c.d)}${tag?`<span class="pill">${tag}</span>`:""}${q?`<span class="pill">Kap. ${bk(c.c)}</span>`:""}</span><span>${esc(c.f)}</span></div>`;}).join("")||`<p class="muted" style="padding:8px 0">${q?"Kein Wort gefunden.":"Keine Wörter in diesem Kapitel."}</p>`;
   const unseen=deck.cards.filter(c=>c.c<=ch+1&&!state.cards[c.id]);
   const b=state.settings.boost, isBoost=boosted();
   const texts=[...state.texts].sort((a,b)=>b.at-a.at);
@@ -1262,11 +1273,6 @@ function renderLibrary(){
     ${isBoost?`<div class="notice ok"><span>Heute: <b>${b.n}</b> Zweig-Karten.</span><button class="linkbtn" id="unboost">Rückgängig</button></div>`
       :unseen.length?`<button class="btn ghost small" id="boost">Bis Kap. ${bk(ch+1)} heute vorbereiten (${unseen.length})</button>`:""}
   </section>
-  <h3>Kapitel</h3>
-  <div class="chapgrid">${grid}</div>
-  ${q?`<h3>Ergebnisse <span class="aside">${plural(list.length,"Wort","Wörter")}</span></h3>`:`<div class="chapbar"><h3>Kapitel ${bk(glossChap)} <span class="aside">${plural(list.length,"Wort","Wörter")}</span></h3><span class="row">${triageWords(glossChap).hard.length+triageWords(glossChap).easy.length?`<button class="btn ghost small" id="chaptri">Sortieren</button>`:""}${list.length?`<button class="btn small" id="chapgo" data-ch="${glossChap}">Kapitel wiederholen</button>`:""}</span></div>`}
-  <input class="search" id="gq" type="search" placeholder="Ein Wort im Buch suchen" aria-label="Im Glossar suchen" value="${esc(glossQuery)}">
-  <section class="gloss">${gl}</section>
   <h3>Ein unbekanntes Wort?</h3>
   <section class="panel">
     <form id="qf" class="quick"><input id="qw" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" placeholder="z. B. Ungeduld" aria-label="Deutsches Wort" required>
@@ -1274,6 +1280,11 @@ function renderLibrary(){
       <button class="btn" type="submit">Suchen</button></form>
     <details class="ctx"><summary class="linkbtn">+ Satz</summary><textarea id="qc" rows="2" lang="de" placeholder="Der Satz, in dem es vorkommt" aria-label="Kontextsatz"></textarea></details>
   </section>
+  <h3>Kapitel</h3>
+  <div class="chapgrid">${grid}</div>
+  ${q?`<h3>Ergebnisse <span class="aside">${plural(list.length,"Wort","Wörter")}</span></h3>`:`<div class="chapbar"><h3>Kapitel ${bk(glossChap)} <span class="aside">${plural(list.length,"Wort","Wörter")}</span></h3><span class="row">${triageWords(glossChap).hard.length+triageWords(glossChap).easy.length?`<button class="btn ghost small" id="chaptri">Sortieren</button>`:""}${list.length?`<button class="btn small" id="chapgo" data-ch="${glossChap}">Kapitel wiederholen</button>`:""}</span></div>`}
+  <input class="search" id="gq" type="search" placeholder="Ein Wort im Buch suchen" aria-label="Im Glossar suchen" value="${esc(glossQuery)}">
+  <section class="gloss">${gl}</section>${glList.length<list.length?`<div class="glmore"><button class="btn ghost small" id="glall">Alle ${list.length} Wörter zeigen</button></div>`:""}
   <h3>Einen Text lesen</h3>
   <div class="row">
       ${AI_IMG?`<button class="btn ghost small" id="photo" ${busy?"disabled":""}>${busy==="photo"?"Lese…":"📷 Foto einer Seite"}</button><input type="file" id="photoin" accept="${esc((AI_IMG.mediaTypes||["image/*"]).join(","))}" capture="environment" hidden>`:""}
@@ -1293,8 +1304,9 @@ function renderLibrary(){
   $("#chapgo")?.addEventListener("click",()=>startSession(chapterQueue(+$("#chapgo").dataset.ch)));
   $("#chaptri")?.addEventListener("click",()=>openTriage(glossChap));
   bindSearch("#gq",v=>{glossQuery=v;},renderLesen);
+  $("#glall")?.addEventListener("click",()=>{glossAll=glossChap;renderLesen();});
   $("#qf").onsubmit=ev=>{ev.preventDefault();const w=$("#qw").value.trim();if(!w)return;const k=$("#qs").value;
-    openSheet({token:w,sentence:$("#qc").value.trim(),src:k==="zweig"?bookSrc():{title:k==="presse"?"Journal":"Lecture"}});};
+    openSheet({token:w,sentence:$("#qc").value.trim(),src:k==="zweig"?bookSrc():{title:k==="presse"?"Zeitung":"Lektüre"}});};
   view.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openText(b.dataset.open));
   $("#paste").onclick=()=>{pasteOpen=!pasteOpen;renderLesen();$("#pt")?.focus();};
   $("#pf")?.addEventListener("submit",ev=>{ev.preventDefault();const body=$("#pb").value.trim();if(!body)return;const t=addText({title:$("#pt").value,kind:$("#pk").value,body});pasteOpen=false;toast("Text gespeichert");openText(t.id);});
@@ -1308,8 +1320,8 @@ function renderReader(){
   const t=state.texts.find(x=>x.id===readerId), body=readerBody;
   const mine=state.custom.filter(c=>c.src&&c.src.t===t.id);
   let html="";
-  if(body==null) html=`<p class="muted">Chargement…</p>`;
-  else if(!body) html=`<p class="muted">Le texte n'est pas disponible sur cet appareil pour l'instant (pas de connexion ?).</p>`;
+  if(body==null) html=`<p class="muted">Wird geladen…</p>`;
+  else if(!body) html=`<p class="muted">Der Text ist auf diesem Gerät gerade nicht verfügbar (keine Verbindung?).</p>`;
   else html=body.split(/\n+/).filter(p=>p.trim()).map(p=>`<p>${splitSent(p.trim()).map(s=>`<span class="s">${wrapWords(s)}</span>`).join(" ")}</p>`).join("");
   const ex=extract;
   view.innerHTML=`<div class="rbar"><button class="linkbtn" id="back">← Deine Texte</button><span>${KINDS[t.kind]||"Sonstiges"} · ${fmtDate(t.at,{day:"numeric",month:"long"})}</span></div>
@@ -1535,7 +1547,8 @@ function renderDecks(){
   <h3>Einstellungen</h3>
   <section class="panel"><div class="field"><label for="goal">Karten pro Tag</label>
     <select id="goal">${[...new Set([30,50,75,100,state.settings.daily||50])].sort((a,b)=>a-b).map(n=>`<option value="${n}" ${(state.settings.daily||0)===n?"selected":""}>${n}</option>`).join("")}</select>
-    <span class="note">Erst Wiederholungen, dann neue Wörter aus allen Decks bis zu dieser Zahl.</span></div>
+    <span class="note">Wiederholungen und neue Wörter zusammen, alle Decks gemischt. Was darüber hinaus fällig ist, kommt danach auf Wunsch.</span></div>
+  <label class="toggle" style="margin-bottom:14px"><input type="checkbox" id="rf" ${recallFirst()?"checked":""}> Wiederholungen: zuerst schreiben (Wählen und Umdrehen nur nach einem Fehler)</label>
   <div hidden>  <div class="field"><label for="mins">Zeit pro Tag</label>
     <select id="mins">${[5,10,15,20,30].map(m=>`<option value="${m}" ${state.settings.minutes===m?"selected":""}>${m} Minuten</option>`).join("")}</select>
     <label class="toggle"><input type="checkbox" id="budget" ${state.settings.budget?"checked":""}> régler le nombre de mots nouveaux sur ce temps</label>
@@ -1546,18 +1559,19 @@ function renderDecks(){
     </div><div class="row"><button class="btn ghost small" id="exp">Sicherung exportieren</button><button class="btn ghost small" id="impb">Sicherung importieren</button><input type="file" id="imp" accept="application/json,.json" hidden></div>
     <p class="note" style="margin-top:8px">Der Import führt zusammen: Er löscht nichts und behält für jede Karte die neueste Fassung.</p></section>`;
   view.querySelectorAll("[data-en]").forEach(i=>i.onchange=()=>{state.settings.enabled[i.dataset.en]=i.checked;saved(`${META[i.dataset.en].label} : ${i.checked?"aktiv":"pausiert"}`);});
+  $("#rf").onchange=e=>{state.settings.recallFirst=e.target.checked;saved(e.target.checked?"Wiederholungen: zuerst schreiben":"Wiederholungen: Wählen → Umdrehen → Schreiben");};
   $("#goal").onchange=e=>{const n=+e.target.value;state.settings.daily=n;state.settings.budget=false;try{localStorage.removeItem(LS_PLAN);}catch(x){}saved(`${n} Karten pro Tag, alle Decks gemischt`);renderDecks();};
-  view.querySelectorAll("[data-np]").forEach(i=>i.onchange=()=>{const v=Math.max(0,Math.min(100,Math.round(+i.value)||0));i.value=v;state.settings.newPerDay[i.dataset.np]=v;saved(`${META[i.dataset.np].label} : ${v} nouvelles par jour`);});
+  view.querySelectorAll("[data-np]").forEach(i=>i.onchange=()=>{const v=Math.max(0,Math.min(100,Math.round(+i.value)||0));i.value=v;state.settings.newPerDay[i.dataset.np]=v;saved(`${META[i.dataset.np].label}: ${v} neue pro Tag`);});
   view.querySelectorAll("[data-browse]").forEach(b=>b.onclick=()=>{browseDeck=browseDeck===b.dataset.browse?null:b.dataset.browse;browseQ="";browseLimit=200;editing=null;renderDecks();if(browseDeck)$("#browse")?.scrollIntoView({behavior:"smooth",block:"start"});});
   const replan=()=>{try{localStorage.removeItem(LS_PLAN);}catch(e){}};
-  $("#mins").onchange=e=>{state.settings.minutes=+e.target.value;replan();saved(`${state.settings.minutes} minutes par jour`);renderDecks();};
+  $("#mins").onchange=e=>{state.settings.minutes=+e.target.value;replan();saved(`${state.settings.minutes} Minuten pro Tag`);renderDecks();};
   $("#budget").onchange=e=>{state.settings.budget=e.target.checked;replan();saved(e.target.checked?"Neue Wörter nach deiner Zeit":"Neue Wörter pro Deck festgelegt");renderDecks();};
   view.querySelectorAll("[data-gd]").forEach(b=>b.onclick=()=>{genDeck=b.dataset.gd;genTheme=null;renderDecks();});
   view.querySelectorAll("[data-gt]").forEach(b=>b.onclick=()=>{genTheme=b.dataset.gt;renderDecks();});
   $("#gengo")?.addEventListener("click",async()=>{const d=genDeck,t=gth;busy="gen";renderDecks();let msg;
     try{const n=await generateWords(d,t);msg=n?`${plural(n,"Wort hinzugefügt","Wörter hinzugefügt")} à ${META[d].label}`:"Aucun mot nouveau — essaie un autre thème";genTheme=null;}catch(e){msg=aiError(e);}
     busy="";toast(msg);if(current==="decks"&&!session&&idle())renderDecks();});
-  $("#ret").onchange=e=>{state.settings.retention=+e.target.value;saved(`Rétention visée : ${Math.round(state.settings.retention*100)} %`);};
+  $("#ret").onchange=e=>{state.settings.retention=+e.target.value;saved(`Ziel-Behaltensquote: ${Math.round(state.settings.retention*100)} %`);};
   $("#exp").onclick=exportBackup;
   $("#impb").onclick=()=>$("#imp").click();
   $("#imp").onchange=importBackup;

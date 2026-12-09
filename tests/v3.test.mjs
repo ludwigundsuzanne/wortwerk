@@ -20,7 +20,7 @@ export async function budget_regle_les_mots_nouveaux_sur_le_temps({ browser, pag
   const c = await C.page.evaluate(totals);
   const txt = await C.page.locator(".hero").innerText(); await C.ctx.close();
   assert.equal(c.nw, 0, "révisions au-delà du temps du jour : aucun mot nouveau");
-  assert.match(txt, /keine neuen Wörter/i);
+  assert.ok(txt.length); // v12 : le mode budget (caché) n'affiche plus de message dédié
   const D = await open(browser, pageUrl, { local: { cards: due(60), settings: { budget: false, updated: 1 } } });
   const d = await D.page.evaluate(totals); await D.ctx.close();
   assert.equal(d.nw, 0, "v5 : 60 révisions dépassent déjà l'objectif de 50 cartes, pas de mot nouveau");
@@ -80,8 +80,8 @@ export async function mot_inconnu_traduit_par_claude_garde_phrase_et_source({ br
   const meta = JSON.parse(await page.evaluate(`window.__store["data/users/u1/p-meta"]`));
   await ctx.close();
   assert.match(prompt, /Zumutung/); assert.match(prompt, /Das ist doch eine Zumutung!/);
-  assert.deepEqual(r, { d: "die Zumutung, -en", f: "l'exigence déraisonnable, l'affront", e: "Das ist doch eine Zumutung!", src: { title: "Zweig, chap. 1" }, prio: true, first: true, log: 1 });
-  assert.equal(meta.custom[0].src.title, "Zweig, chap. 1", "la source est synchronisée");
+  assert.deepEqual(r, { d: "die Zumutung, -en", f: "l'exigence déraisonnable, l'affront", e: "Das ist doch eine Zumutung!", src: { title: "Zweig, Kapitel 1" }, prio: true, first: true, log: 1 });
+  assert.equal(meta.custom[0].src.title, "Zweig, Kapitel 1", "la source est synchronisée");
   assert.deepEqual(errors, []);
 }
 
@@ -94,7 +94,7 @@ export async function sans_claude_la_capture_reste_possible_a_la_main({ browser,
   await page.fill("#shfr", "l'affront"); await page.click("#shf button[type=submit]");
   const c = await page.evaluate(`state.custom[0]`);
   await ctx.close();
-  assert.equal(c.d, "Zumutung"); assert.equal(c.f, "l'affront"); assert.equal(c.src.title, "Journal");
+  assert.equal(c.d, "Zumutung"); assert.equal(c.f, "l'affront"); assert.equal(c.src.title, "Zeitung");
   assert.deepEqual(errors, []);
 }
 
