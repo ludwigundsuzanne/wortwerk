@@ -14,6 +14,7 @@ function newOrder(list){return list.sort((a,b)=>((state.prio[b.key]?1:0)-(state.
 /* Budget temps : le nombre de mots nouveaux du jour se déduit du temps disponible une fois les révisions comptées. */
 const READ_SHARE=0.3;  // part du temps quotidien réservée à la lecture
 const NEW_COST=3;      // une carte nouvelle coûte environ trois passages le premier jour
+const NEW_PASSES=4;    // v12 : nouvelle carte le premier jour = Wählen, Umdrehen, Schreiben, puis Schreiben 10 min plus tard
 function cardSecs(){ // durée moyenne réelle d'un passage de carte sur 14 jours, sinon 9 s
   let ms=0,n=0; for(let i=0;i<14;i++){const l=state.log[dayKey(Date.now()-i*DAY)]; if(l&&l.ms){ms+=l.ms;n+=(l.r||0)+(l.n||0);}}
   return n>=40?Math.min(30,Math.max(4,ms/n/1000)):9;
@@ -42,8 +43,8 @@ function todayStats(){
   const on=id=>state.settings.enabled[id];
   let due=0,newToday=0;
   for(const id of ORDER){const p=per[id]; if(!on(id)){p.due=0;p.learn=0;} due+=p.due+p.learn; newToday+=p.newToday; p.want=on(id)?Math.max(0,Math.min(p.newAvail,newLimit(id)-p.newToday)):0; p.newLeft=p.want;}
-  if(state.settings.budget){
-    let left=Math.max(0,dayCap(due,newToday)-newToday);
+  if(state.settings.budget||state.settings.daily||state.settings.goal==="min"){
+    let left=Math.max(0,(state.settings.budget?dayCap(due,newToday):goalCap(due,newToday))-newToday);
     const give={}; ORDER.forEach(id=>give[id]=0);
     const take=(id,n)=>{n=Math.max(0,Math.min(n,per[id].want-give[id],left));give[id]+=n;left-=n;};
     for(const id of ORDER) take(id,per[id].prioAvail);   // 1. mots demandés explicitement
@@ -58,7 +59,10 @@ function todayStats(){
   }
   return per;
 }
-function buildQueue(){
+// v12 : l'objectif du jour (30) compte aussi les révisions. Au-delà, les révisions en retard restent proposées
+// après l'objectif (« weiter »), les plus anciennes d'abord : un retour après une absence ne fait plus une séance de 40 min.
+function touchedToday(){const t=dayKey();let n=0;for(const k in state.cards){const s=state.cards[k];if(s&&s.st>0&&s.lvDay===t&&BYKEY[k])n++;}return n;}
+function buildQueue(opt={}){
   const end=dayEnd(), per=todayStats(), rev=[], learn=[], fresh=[];
   for(const c of CARDS){
     if(!state.settings.enabled[c.deck])continue;
@@ -66,6 +70,10 @@ function buildQueue(){
     if(s&&s.st>0&&s.due<=end){(s.st===2?rev:learn).push(c.key);}
   }
   rev.sort((a,b)=>state.cards[a].due-state.cards[b].due);
+  // lot 2 : les nouvelles du jour ont leur place réservée ; les révisions prennent le reste du total.
+  const newRest=ORDER.reduce((n,id)=>n+(per[id].newLeft||0),0), plan=state.settings.budget?null:dayPlan(0,0);
+  const slots=plan?Math.max(0,plan.total-touchedToday()-learn.filter(k=>state.cards[k].lvDay!==dayKey()).length-newRest):rev.length;
+  const extra=opt.all?[]:rev.splice(Math.min(rev.length,slots));
   for(const id of ORDER){
     if(!per[id].newLeft)continue;
     const pool=newOrder(CARDS.filter(c=>c.deck===id&&canIntroduce(c)));
@@ -75,10 +83,10 @@ function buildQueue(){
   // les mots demandés ou capturés passent en tête des nouveautés
   const fr=[...fresh.filter(k=>state.prio[k]),...interleaveDecks(fresh.filter(k=>!state.prio[k]))], q=[];
   let i=0,j=0; while(i<rev.length||j<fr.length){ for(let k=0;k<3&&i<rev.length;k++)q.push(rev[i++]); if(j<fr.length)q.push(fr[j++]); }
-  return {main:q, learn};
+  return {main:q, learn, extra:extra.length, nRev:rev.length, nNew:fr.length};
 }
+function extraQueue(){const q=buildQueue({all:true}), n=Math.max(10,dayPlan(0,0).total||30); return {main:q.main.filter(k=>state.cards[k]&&state.cards[k].st===2).slice(0,n),learn:q.learn,label:"Zusatz"};}
 function interleaveDecks(keys){const by={};keys.forEach(k=>{const d=BYKEY[k].deck;(by[d]=by[d]||[]).push(k);});const out=[];let more=true;while(more){more=false;for(const d of ORDER){if(by[d]&&by[d].length){out.push(by[d].shift());more=true;}}}return out;}
 function recallRate(days=30){let v=0,a=0;for(let i=0;i<days;i++){const l=state.log[dayKey(Date.now()-i*DAY)];if(l){v+=l.v||0;a+=l.a||0;}}return {v,a,pct:v?Math.round((1-a/v)*100):null};}
 // Réserve : mots nouveaux encore disponibles dans un deck renouvelable.
 function reserve(id){return CARDS.filter(c=>c.deck===id&&!c.prod&&!state.cards[c.key]).length;}
-

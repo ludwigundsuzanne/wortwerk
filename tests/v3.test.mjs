@@ -64,27 +64,6 @@ export async function mot_croise_deja_dans_un_deck_passe_en_priorite({ browser, 
   assert.deepEqual(errors, []);
 }
 
-export async function mot_inconnu_traduit_par_claude_garde_phrase_et_source({ browser, pageUrl }) {
-  const ai = [{ d: "die Zumutung, -en", f: "l'exigence déraisonnable, l'affront", note: "Registre courant." }];
-  const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }) });
-  await page.click('[data-v="lesen"]'); await page.click('[data-pane="texte"]');
-  await page.waitForSelector("#exo"); // Claude disponible
-  await page.fill("#qw", "Zumutung");
-  await page.click(".ctx summary"); await page.fill("#qc", "Das ist doch eine Zumutung!");
-  await page.click("#qf button[type=submit]");
-  await page.waitForFunction(`document.getElementById("shfr")&&document.getElementById("shfr").value.length>3`);
-  const prompt = await page.evaluate(`window.__prompts[0].input`);
-  await page.click("#shf button[type=submit]");
-  const r = await page.evaluate(`(()=>{const c=state.custom[0];const q=buildQueue();return {d:c.d,f:c.f,e:c.e,src:c.src,prio:!!state.prio[c.id],first:q.main[0]===c.id,log:(state.log[dayKey()]||{}).c};})()`);
-  await page.waitForTimeout(2200);
-  const meta = JSON.parse(await page.evaluate(`window.__store["data/users/u1/p-meta"]`));
-  await ctx.close();
-  assert.match(prompt, /Zumutung/); assert.match(prompt, /Das ist doch eine Zumutung!/);
-  assert.deepEqual(r, { d: "die Zumutung, -en", f: "l'exigence déraisonnable, l'affront", e: "Das ist doch eine Zumutung!", src: { title: "Zweig, Kapitel 1" }, prio: true, first: true, log: 1 });
-  assert.equal(meta.custom[0].src.title, "Zweig, Kapitel 1", "la source est synchronisée");
-  assert.deepEqual(errors, []);
-}
-
 export async function sans_claude_la_capture_reste_possible_a_la_main({ browser, pageUrl }) {
   const { page, ctx, errors } = await open(browser, pageUrl);
   await page.click('[data-v="lesen"]'); await page.click('[data-pane="texte"]');
@@ -148,86 +127,6 @@ export async function coller_un_texte_lire_et_capturer({ browser, pageUrl }) {
   assert.deepEqual([...A.errors, ...B.errors], []);
 }
 
-export async function claude_propose_les_mots_utiles_d_un_texte({ browser, pageUrl }) {
-  const ai = [[{ d: "die Zumutung, -en", f: "l'affront", e: "Viele Bürger empfinden die Pläne als Zumutung." }, { d: "der Haushalt, -e", f: "le budget", e: "Die Koalition streitet über den Haushalt." }, { d: 5 }, { d: "haltlos", f: "sans fondement", e: "…" }]];
-  const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }) });
-  await page.click('[data-v="lesen"]'); await page.click('[data-pane="texte"]'); await page.waitForSelector("#exo");
-  await page.evaluate(b => { const t = addText({ title: "Test", kind: "presse", body: b }); openText(t.id); }, ARTICLE);
-  await page.click("#ext");
-  await page.waitForSelector("[data-pick]");
-  const rows = await page.locator(".gloss .withacts").allInnerTexts();
-  assert.equal(rows.length, 3, "entrée mal formée écartée");
-  assert.match(rows[1], /schon in Presse/);
-  await page.check('[data-pick="0"]'); await page.click("#addpick");
-  const r = await page.evaluate(`state.custom.map(c=>[c.d,c.e,c.src.title])`);
-  await ctx.close();
-  assert.deepEqual(r, [["die Zumutung, -en", "Viele Bürger empfinden die Pläne als Zumutung.", "Test"]], "seuls les mots cochés sont ajoutés");
-  assert.deepEqual(errors, []);
-}
-
-export async function photo_d_une_page_devient_un_texte({ browser, pageUrl }) {
-  const ai = [{ title: "", text: "Sofort erscheint der Diener – sonderbar, er scheint gar nicht erstaunt.\n\nIch war zu erregt." }];
-  const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }) });
-  await page.click('[data-v="lesen"]'); await page.click('[data-pane="texte"]'); await page.waitForSelector("#photo");
-  const png = "/tmp/claude-0/ww-page.png"; fs.mkdirSync("/tmp/claude-0", { recursive: true });
-  fs.writeFileSync(png, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64"));
-  await page.setInputFiles("#photoin", png);
-  await page.waitForSelector("#reader .w");
-  const r = await page.evaluate(`({n:state.texts.length,kind:state.texts[0].kind,images:window.__prompts[0].images,known:[...document.querySelectorAll("#reader .w-u")].map(e=>e.textContent)})`);
-  await ctx.close();
-  assert.equal(r.n, 1); assert.equal(r.kind, "livre"); assert.equal(r.images, 1, "la photo est envoyée à Claude");
-  assert.ok(r.known.includes("sonderbar") && r.known.includes("erregt"), "mots du deck Zweig repérés : " + r.known);
-  assert.deepEqual(errors, []);
-}
-
-export async function renouveler_un_deck_ajoute_des_mots_revisables({ browser, pageUrl }) {
-  const store = {};
-  const ai = [[{ d: "die Stichwahl, -en", f: "le second tour (scrutin)", e: "In der Stichwahl treten die beiden Bestplatzierten an." }, { d: "die Koalition", f: "doublon", e: "x" }, { d: "der Wahlkreis, -e", f: "la circonscription", e: "Sie gewann ihren Wahlkreis direkt." }]];
-  const A = await open(browser, pageUrl, { claude: mockClaude({ store, ai }) });
-  const page = A.page;
-  await page.waitForFunction(`!!sync.db`);
-  await page.click('[data-v="decks"]'); await page.waitForSelector("#gengo");
-  const before = await page.evaluate(`reserve("journal")`);
-  await page.click('[data-gt="Élections et sondages"]'); await page.click("#gengo");
-  await page.waitForFunction(`state.gen.journal.length===2`);
-  const r = await page.evaluate(`({ids:state.gen.journal.map(c=>c.id),th:state.gen.journal[0].th,res:reserve("journal"),deck:BYKEY[state.gen.journal[0].id].deck,known:/koalition/.test(window.__prompts[0].input)})`);
-  assert.equal(r.res, before + 2, "le doublon est écarté"); assert.equal(r.deck, "journal"); assert.equal(r.th, "Élections et sondages");
-  assert.ok(r.known, "Claude reçoit la liste des mots déjà présents");
-  // Réviser un mot généré : sa progression va dans le document du deck.
-  await page.evaluate(`state.cards[state.gen.journal[0].id]=schedule(undefined,3,Date.now());markDirty("journal");flush()`);
-  await page.waitForTimeout(2300);
-  const s = await page.evaluate(`window.__store`);
-  assert.equal(JSON.parse(s["data/users/u1/p-gen-journal"]).cards.length, 2);
-  assert.ok(JSON.parse(s["data/users/u1/p-journal"]).cards[r.ids[0]]);
-  Object.assign(store, s);
-  await A.ctx.close();
-  // Autre appareil : les mots générés arrivent ; en supprimer un ne le fait pas revenir.
-  const B = await open(browser, pageUrl, { claude: mockClaude({ store }), local: {} });
-  await B.page.waitForFunction(`!!sync.db && state.gen.journal.length===2`);
-  await B.page.evaluate(id => deleteCustom(id), r.ids[1]);
-  await B.page.waitForTimeout(2300); for (const k of Object.keys(store)) delete store[k]; Object.assign(store, await B.page.evaluate(`window.__store`)); await B.ctx.close();
-  const C = await open(browser, pageUrl, { claude: mockClaude({ store }), local: { gen: { journal: [{ id: r.ids[1], d: "der Wahlkreis, -e", f: "x", e: "", u: 1 }] } } });
-  await C.page.waitForFunction(`!!sync.db`); await C.page.waitForTimeout(600);
-  const left = await C.page.evaluate(`state.gen.journal.map(c=>c.id)`); await C.ctx.close();
-  assert.deepEqual(left, [r.ids[0]]);
-  assert.deepEqual([...A.errors, ...B.errors, ...C.errors], []);
-}
-
-export async function erreur_de_claude_ne_casse_rien({ browser, pageUrl }) {
-  const ai = [{ __error: "rate_limited" }, { __error: "not_granted" }];
-  const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }) });
-  await page.click('[data-v="decks"]'); await page.waitForSelector("#gengo");
-  await page.click("#gengo");
-  await page.waitForFunction(`/Zu viele Anfragen/.test(document.getElementById("toast").textContent)`);
-  await page.click('[data-v="lesen"]'); await page.fill("#qw", "Zumutung"); await page.click("#qf button[type=submit]");
-  await page.waitForFunction(`/verweigert/.test(document.getElementById("sheet").textContent)`);
-  await page.fill("#shfr", "l'affront"); await page.click("#shf button[type=submit]");
-  const n = await page.evaluate(`state.custom.length`);
-  await ctx.close();
-  assert.equal(n, 1, "la saisie manuelle reste possible après un refus");
-  assert.deepEqual(errors, []);
-}
-
 export async function temps_passe_mesure_et_annulable({ browser, pageUrl }) {
   const { page, ctx } = await open(browser, pageUrl);
   await page.click("#go"); await page.waitForTimeout(300);
@@ -267,17 +166,11 @@ export async function lecteur_et_fiche_sans_debordement_mobile({ browser, pageUr
   assert.deepEqual(errors, []);
 }
 
-export async function deck_landwirtschaft_present_et_renouvelable({ browser, pageUrl }) {
-  const ai = [[{ d: "die Hofübergabe, -n", f: "la transmission de la ferme", e: "Die Hofübergabe an die Tochter ist für 2027 geplant." }]];
-  const { page, ctx, errors } = await open(browser, pageUrl, { claude: mockClaude({ ai }), local: { settings: { newPerDay: { zweig: 10, literatur: 3, wirtschaft: 5, alltag: 4, journal: 4, perso: 5 }, updated: 5 } } });
+export async function deck_landwirtschaft_present({ browser, pageUrl }) {
+  const { page, ctx, errors } = await open(browser, pageUrl, { local: { settings: { newPerDay: { zweig: 10, literatur: 3, wirtschaft: 5, alltag: 4, journal: 4, perso: 5 }, updated: 5 } } });
   const r = await page.evaluate(`({n:CARDS.filter(c=>c.deck==="landwirtschaft").length,np:state.settings.newPerDay.landwirtschaft,on:state.settings.enabled.landwirtschaft,left:todayStats().landwirtschaft.newLeft,ex:lookupKey("Gülle")&&BYKEY[lookupKey("Gülle")].deck})`);
-  assert.ok(r.n >= 110); assert.equal(r.np, 50); assert.equal(r.on, true); assert.ok(r.left > 0, "des mots Landwirtschaft entrent dans la séance"); assert.equal(r.ex, "landwirtschaft");
-  await page.click('[data-v="decks"]'); await page.waitForSelector("#gengo");
-  await page.click('[data-gd="landwirtschaft"]'); await page.click("#gengo");
-  await page.waitForFunction(`state.gen.landwirtschaft.length===1`);
-  const p = await page.evaluate(`({deck:BYKEY[state.gen.landwirtschaft[0].id].deck,prompt:/agricole/.test(window.__prompts[0].input)})`);
   await ctx.close();
-  assert.deepEqual(p, { deck: "landwirtschaft", prompt: true });
+  assert.ok(r.n >= 110); assert.equal(r.np, 50); assert.equal(r.on, true); assert.ok(r.left > 0, "des mots Landwirtschaft entrent dans la séance"); assert.equal(r.ex, "landwirtschaft");
   assert.deepEqual(errors, []);
 }
 

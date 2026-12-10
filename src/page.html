@@ -1,0 +1,35 @@
+<title>Wortwerk</title>
+<meta name="claude:search" content="Karteikarten-App für deutschen Wortschatz mit verteilter Wiederholung nach Anki. Man wählt, dreht um und schreibt jedes Wort in einem Lückensatz, mit täglichem Ziel und Serie. Rosa, schlichte Oberfläche für das Handy, ähnlich wie Anki oder Quizlet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+/*@CSS*/
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Wortwerk <i>· Deutsch</i></div>
+    <div class="sync" id="sync" role="status"></div>
+  </header>
+  <nav class="tabs" role="tablist" id="tabs" aria-label="Sections">
+    <button role="tab" id="tab-heute" aria-controls="view" data-v="heute" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Heute</button>
+    <button role="tab" id="tab-lesen" aria-controls="view" data-v="lesen" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>Lesen</button>
+    <button role="tab" id="tab-decks" aria-controls="view" data-v="decks" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2.5"/><path d="M7 4h11.5A2.5 2.5 0 0 1 21 6.5V16"/></svg>Decks</button>
+    <button role="tab" id="tab-neu" aria-controls="view" data-v="neu" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Neu</button>
+  </nav>
+  <main id="view" role="tabpanel" aria-labelledby="tab-heute"></main>
+</div>
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-label="Wortkarte" hidden></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>/* Lot 4 : thème choisi sur cet appareil (sombre par défaut) */
+const THEME_LS="wortwerk.theme";
+function applyTheme(){let t="dark";try{t=localStorage.getItem(THEME_LS)||"dark";}catch(e){} if(t==="auto")document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme",t); const m=document.querySelector('meta[name="theme-color"]'); if(m)m.content=t==="light"?"#FBF8F8":t==="dark"?"#171214":(matchMedia("(prefers-color-scheme: dark)").matches?"#171214":"#FBF8F8");}
+applyTheme();
+</script>
+<script id="decks-data" type="application/json">/*DECKS*/</script>
+<script>
+/*@JS*/
+</script>

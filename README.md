@@ -1,6 +1,27 @@
 # Wortwerk — vocabulaire allemand en répétition espacée
 
-Version 12. L'application est une page HTML unique, publiée comme Artifact claude.ai.
+Application de vocabulaire allemand pour francophone (SM-2 d'Anki, trois étapes par carte : Wählen, Umdrehen, Schreiben). Une seule page HTML, sans appel à Claude ni à aucun service payant.
+
+## Structure
+
+- `src/page.html` : squelette de la page (en-tête, onglets, conteneurs), avec `/*@CSS*/` et `/*@JS*/`.
+- `src/style.css` : styles (identité visuelle du lot 4 à la fin, thème sombre par défaut).
+- `src/js/NN-*.js` : le script, concaténé dans l'ordre des numéros. C'est un seul script global : les fichiers ne sont pas des modules, l'ordre compte.
+  `00-donnees` decks et constantes · `01-planification` SM-2 (`schedule`) et ancien FSRS (cartes d'avant) · `02-etat` état, migrations, `dayKey` (la journée commence à 4 h) · `03-persistance-synchro` localStorage, base claude.ai, sauvegarde · `04-file-du-jour` `todayStats`, `buildQueue` · `05-vues-heute` · `06-presse` · `07-tri-zweig` · `08-seance` · `09-lesen` · `10-decks` · `11-ajouter` · `12-demarrage`.
+- `data/*.json` : les decks. `python3 -I tools/build_app.py` assemble `src/` + `data/` → `index.html` (page publiée comme Artifact) ; `--app` écrit aussi `app.html` (page sans les decks, ignorée par git).
+- `python3 -I tools/build_pwa.py` : version installable dans `docs/` (voir plus bas).
+
+## Tests
+
+```
+node --test tests/unit/*.test.mjs                     # planification (SM-2, journée à 4 h, retards, file du jour), sans navigateur, < 1 s
+NODE_PATH=$(npm root -g) node tests/run.mjs [filtre]  # parcours dans Chromium (Playwright), faux runtime claude.ai ; ~4 min
+python3 -I tests/test_ids.py                          # stabilité des ids de cartes
+```
+
+## Historique
+
+Les sections ci-dessous décrivent chaque version telle qu'elle a été livrée. Les fonctions qui appelaient Claude (traduction dans le lecteur, photo d'une page, mots proposés, renouvellement des decks) ont été désactivées en v5 puis retirées du code au lot 6 ; les mots déjà générés (`state.gen`, `p-gen-<deck>`) restent chargés et synchronisés.
 
 ## Ce que la v4 ajoute (18/11/2026)
 
@@ -21,7 +42,6 @@ Version 12. L'application est une page HTML unique, publiée comme Artifact clau
 - **Renouvellement** : Claude ajoute 15 mots par thème aux decks Courant, Presse et Landwirtschaft (`generateWords`), en écartant les mots déjà présents.
 - Sans Claude (page ouverte hors de claude.ai), tout le reste fonctionne : révisions, glossaire, texte collé, saisie manuelle.
 
-- `app.html` : l'application (FSRS-5, decks, lecture par chapitre). `tools/build_app.py` y injecte `data/*.json` → `index.html`, la page publiée comme Artifact (capacités : `db`, `user`, `downloads`, `sample` avec images, `tts`).
 - `tools/extract_book.py livre.epub cand.json` : extrait le vocabulaire d'un EPUB par chapitre (simplemma + wordfreq).
 - `tools/zweig_fr_*.txt` : traductions `clé|affichage|français` ; `tools/build_book_deck.py` les fusionne avec l'analyse.
 - `tools/{wirtschaft,alltag,journal,literatur}.txt` : decks thématiques `affichage|français|exemple` ; `tools/build_theme_decks.py`.
@@ -34,15 +54,6 @@ Dépendances : `pip install simplemma wordfreq beautifulsoup4 lxml`
 Stockées dans `localStorage` (`wortwerk.v1`) et, si l'Artifact a la capacité `db`, dans `data/users/<id>/p-<deck>` et `p-meta`.
 La v3 ajoute, sans rien retirer : `p-texts` (index des lectures), `p-tx-<id>` (corps d'un texte), `p-gen-<deck>` (mots générés), `prio` dans `p-meta`, `settings.minutes/budget/v3`, `log[jour].c/.t/.ms` (captures, textes lus, temps passé).
 Format rétrocompatible avec la v1 : champs ajoutés `deleted` (pierres tombales des mots perso supprimés), `u` (date de modification d'un mot perso), `settings.boost` (préparation de chapitre du jour), `log[jour].v/.a` (révisions et oublis, pour le taux de rappel).
-
-## Tests
-
-```
-node tests/run.mjs          # parcours et logique dans Chromium (Playwright), faux runtime claude.use
-python3 -I tests/test_ids.py  # stabilité des ids
-```
-
-Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modifie directement ; `patch/` ne garde que l’historique du passage v2 → v3.
 
 ## v5 (18/11/2026)
 
@@ -127,3 +138,13 @@ Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modif
 - Decks : recherche dans tous les decks (DE/FR), bouton « N heute → » par deck, plus de compteurs à zéro.
 - Séance : « Zu leicht » sous la carte, appui long ou deuxième appui ; écran de fin (cartes, durée, réussite, demain).
 - Captures : `node tests/shots3.mjs <dossier>` (375/390/430 px, clair et sombre).
+
+## Lot 4 (identité visuelle)
+- Direction « Rose retenu » : accent #C2185B (clair) / #F27BA6 (sombre), Literata pour l'allemand, Work Sans pour le reste.
+- Sombre par défaut ; réglage Darstellung (Hell / Dunkel / System) par appareil (`localStorage["wortwerk.theme"]`).
+- `tests/lot4.test.mjs` : contraste WCAG AA vérifié sur 10 écrans, clair et sombre.
+
+## Lot 6 (qualité technique)
+- Code mort retiré : appels Claude (désactivés depuis la v5), budget caché, `app.v2.html`, `patch/`. Aucune donnée ni format touché.
+- Source découpée dans `src/` (page, styles, 13 fichiers de script) ; `index.html` reconstruit identique à l'octet au moment du découpage.
+- Tests rapides de la planification dans `tests/unit/` (Node seul).
