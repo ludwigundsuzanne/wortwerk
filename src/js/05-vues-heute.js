@@ -7,7 +7,7 @@ function esc(s){return String(s??"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&l
 function plural(n,w,ws){return n+" "+(n===1?w:(ws||w+"s"));}
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2400);}
 function saved(msg){markDirty("meta");toast(msg||"Einstellung gespeichert");}
-function syncTabs(){const cur=current==="einst"?"heute":current;document.querySelectorAll("#tabs button").forEach(b=>{const on=b.dataset.v===cur;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;});view.setAttribute("aria-labelledby","tab-"+cur);}
+function syncTabs(){const cur=current==="einst"||current==="fort"?"heute":current;document.querySelectorAll("#tabs button").forEach(b=>{const on=b.dataset.v===cur;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;});view.setAttribute("aria-labelledby","tab-"+cur);}
 function setTab(v){
   if(triage){triage=null;document.body.classList.remove("insession");}
   if(session){session=null;document.body.classList.remove("insession");flush();} // quitter une session ne perd rien : la file se reconstruit à partir de l'état
@@ -20,7 +20,7 @@ $("#tabs").addEventListener("keydown",e=>{
   i=e.key==="Home"?0:e.key==="End"?TABS.length-1:(i+(e.key==="ArrowRight"?1:-1)+TABS.length)%TABS.length;
   setTab(TABS[i]);$("#tab-"+TABS[i]).focus();
 });
-function render(){ if(session)return renderReview(); if(triage)return renderTriage(); (({heute:renderHeute,lesen:renderLesen,decks:renderDecks,neu:renderNeu,einst:renderSettings})[current]||renderHeute)(); }
+function render(){ if(session)return renderReview(); if(triage)return renderTriage(); (({heute:renderHeute,lesen:renderLesen,decks:renderDecks,neu:renderNeu,einst:renderSettings,fort:renderFortschritt})[current]||renderHeute)(); }
 
 function bestStreak(){const days=Object.keys(state.log).filter(k=>{const l=state.log[k];return l&&((l.r||0)+(l.n||0))>0;}).sort();let best=0,run=0,prev=null;for(const k of days){const t=Date.parse(k+"T12:00:00");run=prev!=null&&Math.round((t-prev)/DAY)===1?run+1:1;best=Math.max(best,run);prev=t;}return Math.max(best,streak());}
 function streak(){let n=0,t=Date.now();const today=state.log[dayKey(t)];if(!today||!((today.r||0)+(today.n||0)))t-=DAY;for(;;){const l=state.log[dayKey(t)];if(l&&((l.r||0)+(l.n||0))>0){n++;t-=DAY;}else break;}return n;}
@@ -51,12 +51,14 @@ function renderHeute(){
   </section>
   <div class="week" aria-label="Serie: ${plural(st,"Tag","Tage")}, Rekord ${best}">${week.map(w=>`<span class="${w.on?"on":""}${w.today?" today":""}" title="${w.label}"><i>${w.on?"✓":""}</i>${w.l}</span>`).join("")}</div>
   <p class="weeknote muted">${doneToday?"Serie für heute gesichert.":st?`Eine Karte heute hält deine Serie von ${st}.`:"Eine Karte heute startet deine Serie."} Rekord: ${best}.</p>
+  ${(()=>{const P=progressStats(),r=P.r7.v>=10?P.r7:P.r30;return `<button class="pressline" id="fort"><span><b>Fortschritt</b> ${P.tot.sicher} sicher${r.v>=10?` · ${r.pct}\u00a0% richtig`:` · ${P.tot.lernen} im Lernen`}</span><span class="muted">→</span></button>`;})()}
   <button class="pressline" id="presse"><span><b>Presse</b> tagesschau in 100 Sekunden · Politik</span><span class="muted">${nOpen?`${nOpen}/4 ✓`:"→"}</span></button>
   ${(()=>{const n=hardKeys().length;return n?`<p class="hardlink"><button class="linkbtn" id="hard">${plural(n,"schwieriges Wort","schwierige Wörter")} üben →</button> <span class="muted">ändert keine Termine</span></p>`:"";})()}
   ${pend?`<p class="hardlink"><button class="linkbtn" id="tri">Zweig, Kapitel ${bk(pend.ch)}: ${plural(pend.n,"Wort","Wörter")} sortieren →</button></p>`:""}`;
   $("#go")?.addEventListener("click",()=>startSession());
   $("#gear").onclick=()=>setTab("einst");
   $("#presse").onclick=()=>renderNews();
+  $("#fort").onclick=()=>setTab("fort");
   $("#hard")?.addEventListener("click",startPractice);
   $("#more")?.addEventListener("click",()=>startSession(extraQueue()));
   $("#tri")?.addEventListener("click",()=>openTriage(pend.ch));

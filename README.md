@@ -148,3 +148,9 @@ Format rétrocompatible avec la v1 : champs ajoutés `deleted` (pierres tombales
 - Code mort retiré : appels Claude (désactivés depuis la v5), budget caché, `app.v2.html`, `patch/`. Aucune donnée ni format touché.
 - Source découpée dans `src/` (page, styles, 13 fichiers de script) ; `index.html` reconstruit identique à l'octet au moment du découpage.
 - Tests rapides de la planification dans `tests/unit/` (Node seul).
+
+## Lot 5 (Fortschritt et Lesen)
+- Écran **Fortschritt** (ligne sur Heute) : mots sicher (intervalle ≥ 21 jours, seuil « mûr » d'Anki), im Lernen, aussortiert, noch neu ; réussite de Schreiben en révision sur 7 et 30 jours (`log.v`/`log.a`, « – » sous 10 réponses) ; minutes par jour sur 14 jours (`log.ms`) ; série ; cartes dues sur 7 jours ; progression par deck. Tout est calculé sur les données de l'appareil (`progressStats`, `src/js/05b-fortschritt.js`).
+- Lesen › Buch : part du vocabulaire du chapitre en cours déjà apprise, et les 3 mots les plus fréquents du chapitre (`n` = occurrences dans le livre) pas encore vus, avec « Zuerst lernen » (`state.prio`).
+- Lecteur : bilan des mots des decks trouvés dans le texte (gelernt / im Lernen / noch nicht) et mots pas encore appris classés par fréquence dans le texte. Les mots absents des decks ne sont pas comptés : l'app ne sait pas si on les connaît.
+- Tests : `tests/lot5.test.mjs`, `tests/unit/fortschritt.test.mjs` ; captures `node tests/shots5.mjs <dossier>`.

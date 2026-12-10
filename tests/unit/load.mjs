@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
-export function load({ files = /^(0\d|1[01])-/, now: t0 = Date.now(), local = null } = {}) {
+export function load({ files = /^(?!12-)/, now: t0 = Date.now(), local = null } = {}) {
   const decks = {};
   for (const f of fs.readdirSync(path.join(ROOT, "data")).filter(f => f.endsWith(".json")).sort())
     decks[f.slice(0, -5)] = JSON.parse(fs.readFileSync(path.join(ROOT, "data", f), "utf8"));

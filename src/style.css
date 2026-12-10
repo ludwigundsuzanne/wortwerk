@@ -458,3 +458,33 @@ nav.tabs button[aria-selected="true"] svg{color:var(--accent)}
 .done .big{font-family:var(--serif)}
 .flame .num{color:var(--ink)}
 .flame .num::before{content:""}
+/* Lot 5 : Fortschritt */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fstats{max-width:none;margin-bottom:4px;grid-template-columns:repeat(2,1fr)}
+.fstats.c3{grid-template-columns:repeat(3,1fr)}
+.fstats div{background:var(--surface);border:1px solid var(--line)}
+.fstats dt .muted{font-size:11px}
+.fstats .small,.dplist .small{font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:128px;padding-top:18px}
+.bars span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0;position:relative}
+.bars i{display:block;width:100%;max-width:28px;background:var(--accent);border-radius:4px 4px 0 0;min-height:0}
+.bars b{font-size:11px;font-weight:600;color:var(--ink);line-height:16px;min-height:16px}
+.bars small{font-size:11px;color:var(--muted);margin-top:4px;line-height:14px;white-space:nowrap}
+.dprow{padding:8px 0}
+.dprow+.dprow{border-top:1px solid var(--line)}
+.dphead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.dpbar{display:flex;gap:2px;height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.dpbar i{display:block;height:100%}
+.dpbar .s,.dpkey .s{background:var(--accent)}
+.dpbar .l,.dpkey .l{background:var(--accent);opacity:.45}
+.dpkey .n{background:var(--line)}
+.dpkey{margin:10px 0 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dpkey .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px}
+.dpkey .sw:first-child{margin-left:0}
+.chapprog{margin-top:12px}
+.suggest{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.sugtitle{font-size:12px;color:var(--muted);margin-bottom:4px}
+.sugrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:6px 0}
+.sugrow>span:first-child{display:flex;flex-direction:column;min-width:0}
+.sugrow .de{font-family:var(--serif);font-weight:600}
+.small{font-size:13px}

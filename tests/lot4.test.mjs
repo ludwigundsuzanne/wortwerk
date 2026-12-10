@@ -34,6 +34,7 @@ export async function contraste_du_texte_clair_et_sombre({ browser, pageUrl }) {
     await page.click('[data-v="decks"]'); await run("decks");
     await page.click('[data-v="neu"]'); await run("neu");
     await page.click('[data-v="heute"]'); await page.click("#gear"); await run("einst");
+    await page.click('[data-v="heute"]'); await page.click("#fort"); await run("fortschritt");
     await page.click('[data-v="heute"]'); await page.click("#go"); await page.waitForTimeout(80); await run("karte");
     await page.evaluate(`submitWrite(BYKEY[session.cur].d.split(/;|\\//)[0].replace(/,.*$/,"").trim())`); await page.waitForTimeout(50); await run("antwort");
     await page.keyboard.press("3"); await page.evaluate(`submitWrite("zzzz")`); await page.waitForTimeout(50); await run("fehler");

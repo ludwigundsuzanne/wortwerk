@@ -71,6 +71,7 @@ function renderLibrary(){
     <div class="booktitle">${esc(deck.title)}</div>
     <div class="row" style="justify-content:space-between"><span class="muted">Ich bin bei</span>
       <div class="stepper"><button id="cm" aria-label="Vorheriges Kapitel" ${ch<=2?"disabled":""}>−</button><output class="num" aria-live="polite">Kap. ${bk(ch)}</output><button id="cp" aria-label="Nächstes Kapitel" ${ch>=maxCh?"disabled":""}>+</button></div></div>
+    ${chapInfo(byC[ch]||[],ch)}
     ${isBoost?`<div class="notice ok"><span>Heute: <b>${b.n}</b> Zweig-Karten.</span><button class="linkbtn" id="unboost">Rückgängig</button></div>`
       :unseen.length?`<button class="btn ghost small" id="boost">Bis Kap. ${bk(ch+1)} heute vorbereiten (${unseen.length})</button>`:""}
   </section>
@@ -99,6 +100,7 @@ function renderLibrary(){
   if($("#cm")){$("#cm").onclick=()=>setCh(ch-1); $("#cp").onclick=()=>setCh(ch+1);}
   $("#boost")?.addEventListener("click",()=>{const per=todayStats().zweig;state.settings.boost={day:dayKey(),n:per.newToday+unseen.length};saved(`Heute: ${unseen.length} neue Zweig-Karten`);setTab("heute");});
   $("#unboost")?.addEventListener("click",()=>{state.settings.boost=null;saved("Normales Tempo wieder aktiv");renderLesen();});
+  bindPrio();
   view.querySelectorAll(".chap").forEach(b=>b.onclick=()=>{glossChap=+b.dataset.c;glossQuery="";renderLesen();$("#chapgo")?.scrollIntoView({block:"center",behavior:"smooth"});});
   $("#chapgo")?.addEventListener("click",()=>startSession(chapterQueue(+$("#chapgo").dataset.ch)));
   $("#chaptri")?.addEventListener("click",()=>openTriage(glossChap));
@@ -126,12 +128,14 @@ function renderReader(){
   ${t.kind==="exercice"?`<p class="note">Erfundener Übungstext, von Claude geschrieben.</p>`:""}
   <p class="note" style="margin:6px 0 14px">Tipp ein Wort an, um es zu übersetzen oder hinzuzufügen. <span class="w w-l">Markiert</span>: wird gerade gelernt. <span class="w w-u">Gepunktet</span>: in deinen Decks, noch nicht gelernt.</p>
   <article class="panel reader" lang="de" id="reader">${html}</article>
+  ${body?textInfo(body):""}
   <div class="row" style="margin-top:14px">
     <button class="btn ghost" id="readit" ${t.read?"disabled":""}>${t.read?"Gelesen":"Ich habe den Text gelesen"}</button>
     <button class="linkbtn${armed===t.id?" danger":""}" id="deltext">${armed===t.id?"Löschen bestätigen":"Text löschen"}</button>
   </div>
   ${mine.length?`<h3>In diesem Text erfasst <span class="aside">${plural(mine.length,"Wort","Wörter")}</span></h3><section class="gloss">${mine.map(c=>`<div><span class="de" lang="de">${esc(c.d)}</span><span>${esc(c.f)}</span></div>`).join("")}</section>`:""}`;
   $("#back").onclick=()=>{readerId=null;armed=null;renderLesen();};
+  bindPrio();
   $("#reader").onclick=ev=>{const w=ev.target.closest(".w");if(!w)return;const s=w.closest(".s");openSheet({token:w.textContent,sentence:s?s.textContent.trim():"",src:srcOf(t),key:w.dataset.k||null});};
   $("#readit").onclick=()=>{t.read=dayKey();t.u=Date.now();logDay(dayKey(),"t");markDirty("texts","meta");toast("Notiert: Lektüre des Tages erledigt");renderLesen();};
   $("#deltext").onclick=()=>{if(armed!==t.id){armed=t.id;renderLesen();return;}armed=null;deleteText(t.id);readerId=null;toast("Text gelöscht (deine erfassten Wörter bleiben)");renderLesen();};
@@ -181,3 +185,34 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheetCtx)closeSheet
 
 // Recherche avec rendu différé et curseur conservé
 function bindSearch(sel,set,rerender){const el=$(sel);if(!el)return;el.oninput=()=>{set(el.value);clearTimeout(bindSearch.t);bindSearch.t=setTimeout(()=>{const pos=el.selectionStart;rerender();const n=$(sel);n.focus();n.setSelectionRange(pos,pos);},250);};}
+
+/* Lot 5 : ce que je sais déjà d'un chapitre ou d'un texte, et les mots à apprendre d'abord.
+   Seuls les mots des decks comptent : pour un mot absent des decks, l'app ne sait pas si je le connais. */
+const isLearned=s=>!!s&&(s.st===-1||s.st===2);
+function prioList(items,label){ // items : [{key, n, unit}]
+  if(!items.length)return "";
+  return `<div class="suggest"><div class="sugtitle">${label}</div>${items.map(x=>{const c=BYKEY[x.key];return `<div class="sugrow"><span><span class="de" lang="de">${esc(c.d)}</span><span class="muted small">${esc(c.f)} · ${x.n}×</span></span>${state.prio[x.key]?`<span class="pill">geplant</span>`:`<button class="linkbtn" data-prio="${esc(x.key)}">Zuerst lernen</button>`}</div>`;}).join("")}</div>`;
+}
+function chapInfo(list,ch){
+  if(!list.length)return "";
+  const k=list.filter(c=>isLearned(state.cards[c.id])).length, pct=Math.round(k/list.length*100);
+  const top=list.filter(c=>!state.cards[c.id]).sort((a,b)=>(b.n||0)-(a.n||0)).slice(0,3).map(c=>({key:c.id,n:c.n||0}));
+  return `<div class="dayprog chapprog" aria-label="Kapitel ${bk(ch)}: ${k} von ${list.length} Wörtern gelernt"><span class="meter"><i style="width:${pct}%"></i></span><span class="num">${k}/${list.length}</span></div>
+    <p class="muted small" style="margin:4px 0 0">Wortschatz von Kapitel ${bk(ch)}: ${pct} % gelernt.</p>
+    ${prioList(top,"Häufig im Kapitel, noch nicht gelernt")}`;
+}
+function textDeckWords(body){
+  const cnt=new Map();
+  for(const m of String(body).matchAll(/\p{L}+(?:-\p{L}+)*/gu)){const w=m[0]; if(w.length<=2)continue; const k=lookupKey(w); if(k)cnt.set(k,(cnt.get(k)||0)+1);}
+  const out={learned:0,learning:0,unseen:[]};
+  for(const [key,n] of cnt){const s=state.cards[key]; if(isLearned(s))out.learned++; else if(s&&s.st>0)out.learning++; else if(!s)out.unseen.push({key,n});}
+  out.unseen.sort((a,b)=>b.n-a.n||(BYKEY[b.key].n||0)-(BYKEY[a.key].n||0));
+  out.total=cnt.size; return out;
+}
+function textInfo(body){
+  const t=textDeckWords(body); if(!t.total)return "";
+  return `<h3>Deine Decks in diesem Text <span class="aside">${plural(t.total,"Wort","Wörter")}</span></h3>
+  <section class="panel"><p class="small" style="margin:0">${t.learned} gelernt · ${t.learning} im Lernen · ${t.unseen.length} noch nicht gelernt</p>
+  ${prioList(t.unseen.slice(0,6),"Noch nicht gelernt, nach Häufigkeit im Text")}</section>`;
+}
+function bindPrio(){view.querySelectorAll("[data-prio]").forEach(b=>b.onclick=()=>{const k=b.dataset.prio;state.prio[k]=Date.now();markDirty("meta");toast(`„${BYKEY[k].d}“ kommt zuerst dran`);renderLesen();});}
