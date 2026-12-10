@@ -398,6 +398,35 @@ body.insession .wrap{padding-top:max(12px,env(safe-area-inset-top,0px))}
 .done .flame{justify-content:center}
 .glmore{display:flex;justify-content:center;padding:10px 0 4px}
 @media (max-width:440px){.card.lv1 .ex,.card.lv3 .ex{font-size:17px}}
+/* Lot 3 : parcours et écrans */
+.herotop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.iconbtn.gear{width:44px;height:44px;border-color:transparent}
+.dayprog{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.dayprog .meter{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.dayprog .meter i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.week{margin:16px 2px 0}
+.week i{width:28px;height:28px}
+.weeknote{font-size:13px;margin:8px 2px 0;text-align:center}
+.pressline{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:16px;padding:14px 16px;min-height:52px;background:var(--surface);border:1px solid var(--line);border-radius:16px;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.pressline b{color:var(--accent-ink);margin-right:6px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
+.seg button{border:0;background:none;border-radius:9px;min-height:40px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.allchaps{margin:16px 0 4px}
+.allchaps summary{cursor:pointer;margin-bottom:10px;min-height:44px;display:flex;align-items:center}
+.srow{display:flex;min-height:44px;align-items:center;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.ptitle{font-family:var(--serif);font-size:26px;margin:12px 2px 4px}
+.subacts .known{display:inline-flex;align-items:center;gap:6px;color:var(--muted);min-height:44px}
+.subacts .known svg{width:16px;height:16px}
+.subacts .known.armed{color:var(--again)}
+.subacts{justify-content:space-between}
+.endstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;width:100%;max-width:440px;margin:0}
+.endstats div{background:var(--bg);border-radius:14px;padding:12px}
+.endstats dt{font-size:12px;color:var(--muted)}
+.endstats dd{margin:2px 0 0;font-size:20px;font-weight:700}
+.sync{white-space:nowrap}
+@media (max-width:400px){.brand i{display:none}}
 </style>
 
 <div class="wrap">
@@ -406,8 +435,7 @@ body.insession .wrap{padding-top:max(12px,env(safe-area-inset-top,0px))}
     <div class="sync" id="sync" role="status"></div>
   </header>
   <nav class="tabs" role="tablist" id="tabs" aria-label="Sections">
-    <button role="tab" id="tab-news" aria-controls="view" data-v="news" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5M8 16h3"/></svg>Aktuell</button>
-    <button role="tab" id="tab-heute" aria-controls="view" data-v="heute" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Heute</button>
+    <button role="tab" id="tab-heute" aria-controls="view" data-v="heute" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Heute</button>
     <button role="tab" id="tab-lesen" aria-controls="view" data-v="lesen" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>Lesen</button>
     <button role="tab" id="tab-decks" aria-controls="view" data-v="decks" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2.5"/><path d="M7 4h11.5A2.5 2.5 0 0 1 21 6.5V16"/></svg>Decks</button>
     <button role="tab" id="tab-neu" aria-controls="view" data-v="neu" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Neu</button>
@@ -895,94 +923,92 @@ function reserve(id){return CARDS.filter(c=>c.deck===id&&!c.prod&&!state.cards[c
 /* ---------- Vues ---------- */
 const $=s=>document.querySelector(s);
 const view=$("#view");
-const TABS=["news","heute","lesen","decks","neu"];
-let current="news";
+const TABS=["heute","lesen","decks","neu"];
+let current="heute";
 function esc(s){return String(s??"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));}
 function plural(n,w,ws){return n+" "+(n===1?w:(ws||w+"s"));}
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2400);}
 function saved(msg){markDirty("meta");toast(msg||"Einstellung gespeichert");}
-function syncTabs(){document.querySelectorAll("#tabs button").forEach(b=>{const on=b.dataset.v===current;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;});view.setAttribute("aria-labelledby","tab-"+current);}
+function syncTabs(){const cur=current==="einst"?"heute":current;document.querySelectorAll("#tabs button").forEach(b=>{const on=b.dataset.v===cur;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;});view.setAttribute("aria-labelledby","tab-"+cur);}
 function setTab(v){
   if(triage){triage=null;document.body.classList.remove("insession");}
   if(session){session=null;document.body.classList.remove("insession");flush();} // quitter une session ne perd rien : la file se reconstruit à partir de l'état
-  current=v;syncTabs();try{localStorage.setItem("wortwerk.tab",v);}catch(e){}render();window.scrollTo(0,0);
+  current=v;syncTabs();try{if(TABS.includes(v))localStorage.setItem("wortwerk.tab",v);}catch(e){}render();window.scrollTo(0,0);
 }
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTab(b.dataset.v);});
 $("#tabs").addEventListener("keydown",e=>{
   if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;
-  e.preventDefault();let i=TABS.indexOf(current);
+  e.preventDefault();let i=Math.max(0,TABS.indexOf(current));
   i=e.key==="Home"?0:e.key==="End"?TABS.length-1:(i+(e.key==="ArrowRight"?1:-1)+TABS.length)%TABS.length;
   setTab(TABS[i]);$("#tab-"+TABS[i]).focus();
 });
-function render(){ if(session)return renderReview(); if(triage)return renderTriage(); ({news:renderNews,heute:renderHeute,lesen:renderLesen,decks:renderDecks,neu:renderNeu})[current](); }
+function render(){ if(session)return renderReview(); if(triage)return renderTriage(); (({heute:renderHeute,lesen:renderLesen,decks:renderDecks,neu:renderNeu,einst:renderSettings})[current]||renderHeute)(); }
 
 function bestStreak(){const days=Object.keys(state.log).filter(k=>{const l=state.log[k];return l&&((l.r||0)+(l.n||0))>0;}).sort();let best=0,run=0,prev=null;for(const k of days){const t=Date.parse(k+"T12:00:00");run=prev!=null&&Math.round((t-prev)/DAY)===1?run+1:1;best=Math.max(best,run);prev=t;}return Math.max(best,streak());}
 function streak(){let n=0,t=Date.now();const today=state.log[dayKey(t)];if(!today||!((today.r||0)+(today.n||0)))t-=DAY;for(;;){const l=state.log[dayKey(t)];if(l&&((l.r||0)+(l.n||0))>0){n++;t-=DAY;}else break;}return n;}
 const fmtDate=(t,o)=>new Date(t).toLocaleDateString("de-DE",o);
 
 function renderHeute(){
-  const per=todayStats(), q=buildQueue(), qk=[...q.main,...q.learn];
+  const q=buildQueue(), qk=[...q.main,...q.learn];
   const due=q.nRev+q.learn.length, nw=q.nNew, total=qk.length;
-  const byDeck={}; for(const k of qk){const d=BYKEY[k].deck; byDeck[d]=(byDeck[d]||0)+1;}
   const st=streak(), tl=state.log[dayKey()]||{}, doneToday=(tl.r||0)+(tl.n||0), now=Date.now();
-  const end=dayEnd(); let tomorrowN=0;
-  for(const c of CARDS){const s=state.cards[c.key];if(!s||s.st<=0||!state.settings.enabled[c.deck])continue;if(s.due>end&&s.due<=end+DAY)tomorrowN++;}
-  // Durée : un passage dure cardSecs() ; une nouvelle carte ≈ 4 passages (3 étapes + Schreiben à 10 min), une révision 3 (ou ≈ 1,3 si Schreiben d'abord).
-  const est=Math.round((nw*NEW_PASSES+due*REV_PASSES())*cardSecs()/60);
+  const tomorrowN=tomorrowCount();
+  // Durée : un passage dure cardSecs() ; une nouvelle carte ≈ 4 passages, une révision 3 (≈ 1,5 si Schreiben d'abord).
+  const est=Math.max(1,Math.round((nw*NEW_PASSES+due*REV_PASSES())*cardSecs()/60));
   const low=GEN_DECKS.filter(id=>state.settings.enabled[id]&&(state.settings.newPerDay[id]||0)>0&&reserve(id)<10);
   const DOW=["Mo","Di","Mi","Do","Fr","Sa","So"], week=[];
   for(let i=6;i>=0;i--){const t=now-i*DAY,l=state.log[dayKey(t)],d=(new Date(t-4*3600e3).getDay()+6)%7;week.push({on:!!(l&&((l.r||0)+(l.n||0))),today:i===0,l:DOW[d],label:fmtDate(t,{weekday:"long",day:"numeric"})});}
-  const best=bestStreak(), pend=pendingTriage();
-  const mastery=id=>{let k=0,n=0;for(const c of CARDS){if(c.deck!==id||c.prod)continue;n++;const s=state.cards[c.key];if(s&&(s.st===-1||(s.st===2&&(s.ivl||s.s)>21)))k++;}return n?Math.round(k/n*100):0;};
-  const tiles=ORDER.filter(id=>id!=="perso"||state.custom.length).map(id=>{const on=state.settings.enabled[id],today=byDeck[id]||0,m=mastery(id);
-    return `<button class="tile" data-deck="${id}" style="--c:var(--${id})" ${today?"":"aria-disabled=\"true\""} aria-label="${META[id].label} : ${today} Karten heute, ${m} % sicher"><span class="name">${META[id].label}${on?"":' <span class="pill">Pause</span>'}</span><span class="tnum num">${today}<small> heute</small></span><span class="meter"><i style="width:${m}%"></i></span><span class="sub">${m} % sicher</span></button>`;}).join("");
+  const best=bestStreak(), pend=pendingTriage(), mins=state.settings.goal==="min";
+  // Progression du jour : cartes terminées aujourd'hui sur (terminées + restantes de l'objectif).
+  const inQ=new Set(qk), t0=dayKey(); let doneCards=0; for(const k in state.cards){const x=state.cards[k]; if(x&&x.st>0&&x.lvDay===t0&&BYKEY[k]&&!inQ.has(k))doneCards++;}
+  const planN=doneCards+total, pct=planN?Math.round(doneCards/planN*100):100;
+  const big=total?(mins?`${est}<small>Min.</small>`:`${total}<small>${total>1?"Karten":"Karte"}</small>`):`✓<small>${doneToday?"erledigt":"nichts fällig"}</small>`;
+  const nseen=newsSeen(), nOpen=Object.keys(nseen.open).length;
   view.innerHTML=`
   <section class="hero">
-    <div class="kicker">${fmtDate(now,{weekday:"long",day:"numeric",month:"long"})}${st?` · 🔥 ${st}`:""}</div>
-    <div class="big num">${total}<small>${total>1?"Karten":"Karte"}</small></div>
-    <div class="streak">${total?`${nw} neu · ${due} Wiederholungen · ~${Math.max(1,est)} Min.`:q.extra?`Tagesziel erreicht. ${plural(q.extra,"weitere Wiederholung ist","weitere Wiederholungen sind")} fällig.`:(tomorrowN?`Alles erledigt. Morgen: ${tomorrowN}.`:"Alles erledigt.")}${total&&q.extra?` <span class="muted">+${q.extra} danach</span>`:""}</div>
+    <div class="herotop"><div class="kicker">${fmtDate(now,{weekday:"long",day:"numeric",month:"long"})}${st?` · 🔥 ${st}`:""}</div><button class="iconbtn gear" id="gear" aria-label="Einstellungen" title="Einstellungen">${ICON_GEAR}</button></div>
+    <div class="big num">${big}</div>
+    <div class="streak">${total?`${mins?plural(total,"Karte","Karten")+" · ":""}${nw} neu · ${due} Wiederholungen${mins?"":` · ~${est} Min.`}`:q.extra?`Tagesziel erreicht. ${plural(q.extra,"weitere Wiederholung ist","weitere Wiederholungen sind")} fällig.`:(tomorrowN?`Alles erledigt. Morgen: ${tomorrowN}.`:"Alles erledigt.")}${total&&q.extra?` <span class="muted">+${q.extra} danach</span>`:""}</div>
     ${total||!q.extra?`<button class="btn go" id="go" ${total?"":"disabled"}>${doneToday&&total?"Weiter":total?"Los geht’s":"Nichts zu tun"}</button>`:`<button class="btn go ghost" id="more">Noch ${Math.min(q.extra,Math.max(10,dayPlan(0,0).total||30))} wiederholen</button>`}
+    <div class="dayprog" aria-label="Heute ${doneCards} von ${planN} Karten"><span class="meter"><i style="width:${pct}%"></i></span><span class="num">${doneCards}/${planN}</span></div>
   </section>
-  ${(AI?low:[]).map(id=>`<div class="notice" style="margin-top:12px"><span>${META[id].label} : plus que ${reserve(id)} mots.</span><button class="btn small" data-refill="${id}">Renouveler</button></div>`).join("")}
+  <div class="week" aria-label="Serie: ${plural(st,"Tag","Tage")}, Rekord ${best}">${week.map(w=>`<span class="${w.on?"on":""}${w.today?" today":""}" title="${w.label}"><i>${w.on?"✓":""}</i>${w.l}</span>`).join("")}</div>
+  <p class="weeknote muted">${doneToday?"Serie für heute gesichert.":st?`Eine Karte heute hält deine Serie von ${st}.`:"Eine Karte heute startet deine Serie."} Rekord: ${best}.</p>
+  <button class="pressline" id="presse"><span><b>Presse</b> tagesschau in 100 Sekunden · Politik</span><span class="muted">${nOpen?`${nOpen}/4 ✓`:"→"}</span></button>
   ${(()=>{const n=hardKeys().length;return n?`<p class="hardlink"><button class="linkbtn" id="hard">${plural(n,"schwieriges Wort","schwierige Wörter")} üben →</button> <span class="muted">ändert keine Termine</span></p>`:"";})()}
-  ${pend?`<div class="tribanner"><span><b>Zweig, Kapitel ${bk(pend.ch)}</b>Sortiere seine ${pend.n} Wörter: Tipp an, was du schon kennst.</span><button class="btn small" id="tri">Sortieren</button></div>`:""}
-  <h3>Deine Decks</h3>
-  <section class="tiles">${tiles}</section>
-  <section class="streakbox" aria-label="Serie">
-    <div class="flame"><span class="num">${st}</span><small>${st>1?"Tage in Folge":"Tag in Folge"}</small></div>
-    <div class="week">${week.map(w=>`<span class="${w.on?"on":""}${w.today?" today":""}" title="${w.label}"><i>${w.on?"✓":""}</i>${w.l}</span>`).join("")}</div>
-    <p class="streaknote">${doneToday?(total?"Serie für heute gesichert. Mach deine Karten fertig!":"Serie für heute gesichert."):st?`Mach heute mindestens eine Karte, um deine Serie von ${st} zu halten.`:"Eine Karte heute startet deine Serie."} Rekord: ${best}.</p>
-  </section>`;
+  ${pend?`<p class="hardlink"><button class="linkbtn" id="tri">Zweig, Kapitel ${bk(pend.ch)}: ${plural(pend.n,"Wort","Wörter")} sortieren →</button></p>`:""}
+  ${(AI?low:[]).map(id=>`<div class="notice" style="margin-top:12px"><span>${META[id].label} : plus que ${reserve(id)} mots.</span><button class="btn small" data-refill="${id}">Renouveler</button></div>`).join("")}`;
   $("#go")?.addEventListener("click",()=>startSession());
+  $("#gear").onclick=()=>setTab("einst");
+  $("#presse").onclick=()=>renderNews();
   $("#hard")?.addEventListener("click",startPractice);
   $("#more")?.addEventListener("click",()=>startSession(extraQueue()));
   $("#tri")?.addEventListener("click",()=>openTriage(pend.ch));
-  $("#toread")?.addEventListener("click",()=>setTab("lesen"));
-  view.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>startSession(deckQueue(b.dataset.deck)));
   view.querySelectorAll("[data-refill]").forEach(b=>b.onclick=()=>{genDeck=b.dataset.refill;setTab("decks");$("#genbox")?.scrollIntoView({block:"center"});});
 }
+function tomorrowCount(){const end=dayEnd();let n=0;for(const c of CARDS){const s=state.cards[c.key];if(!s||s.st<=0||!state.settings.enabled[c.deck])continue;if(s.due>end&&s.due<=end+DAY)n++;}return n;}
+const ICON_GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 
 
 /* ---------- Actu : la vidéo et trois articles de politique allemande du jour ---------- */
 function newsSeen(){try{const o=JSON.parse(localStorage.getItem(NEWS_LS)||"{}");return o.day===dayKey()?o:{day:dayKey(),open:{}};}catch(e){return {day:dayKey(),open:{}};}}
 function newsMark(k){const o=newsSeen();if(k)o.open[k]=1;try{localStorage.setItem(NEWS_LS,JSON.stringify(o));}catch(e){}}
-function renderNews(){
+function renderNews(){ lesenPane="presse"; setTab("lesen"); }
+function newsPane(){
   newsMark(null);
   const o=newsSeen(), q0=buildQueue(), total=q0.main.length+q0.learn.length; // lot 1 : même total que Heute (plafond du jour compris)
   const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
   const done=k=>o.open[k]?'<span class="seen" aria-label="gelesen">✓</span>':'<span aria-hidden="true">↗</span>';
-  view.innerHTML=`
-  <section class="hero news">
-    <div class="kicker">${fmtDate(Date.now(),{weekday:"long",day:"numeric",month:"long"})}</div>
-    <h2 class="ntitle" lang="de">Nachrichten</h2>
-  </section>
+  return `
   <a class="ts" data-k="video" href="${VIDEO.url}" target="_blank" rel="noopener" aria-label="tagesschau in 100 Sekunden ansehen"><span class="tslogo">tagesschau</span><span class="tsline"><span class="play">${ICON_PLAY}</span><span><b>in 100 Sekunden</b><span>${esc(VIDEO.sub)}</span></span>${done("video")}</span></a>
   <h3>Deutsche Politik heute</h3>
   <div class="articles">${POLITIK.map((x,i)=>`<a class="art" data-k="a${i}" href="${x.u}" target="_blank" rel="noopener"><span class="anum num">${i+1}</span><span><b>${x.n}</b><span>${x.s}</span></span>${done("a"+i)}</a>`).join("")}</div>
   <p class="muted small">Jeder Link öffnet das heutige Ressort: Lies den ersten Artikel.</p>
-  <button class="btn go" id="tocards" ${total?"":"disabled"}>${total?`Meine ${total} Karten für heute →`:"Alle Karten erledigt"}</button>
+  <button class="btn ghost" id="tocards" ${total?"":"disabled"}>${total?`Meine ${total} Karten für heute →`:"Alle Karten erledigt"}</button>
   <details class="more"><summary class="linkbtn">Weitere Zeitungen</summary><div class="press">${PRESS.map(x=>`<a href="${x.u}" target="_blank" rel="noopener"><b>${x.n}</b><span>${x.s}</span></a>`).join("")}</div></details>`;
-  view.querySelectorAll("[data-k]").forEach(a=>a.addEventListener("click",()=>{newsMark(a.dataset.k);setTimeout(()=>{if(current==="news"&&!session)renderNews();},300);}));
+}
+function bindNews(){
+  view.querySelectorAll("[data-k]").forEach(a=>a.addEventListener("click",()=>{newsMark(a.dataset.k);setTimeout(()=>{if(current==="lesen"&&lesenPane==="presse"&&!session)renderLesen();},300);}));
   $("#tocards")?.addEventListener("click",()=>setTab("heute"));
 }
 
@@ -1048,7 +1074,7 @@ function practiceGrade(g){
   else session.done++;
   markDirty("logd-"+DEV); nextCard();
 }
-function startSession(custom){const q=custom&&custom.main?custom:buildQueue();if(!q.main.length&&!q.learn.length){toast("Gerade nichts zu wiederholen");return;}session={practice:!!(custom&&custom.practice),pst:{},main:q.main,learn:q.learn,label:q.label||"",done:0,total:q.main.length+q.learn.length,shown:false,cur:null,hist:[],tally:{1:0,2:0,3:0,4:0}};document.body.classList.add("insession");nextCard();window.scrollTo(0,0);}
+function startSession(custom){const q=custom&&custom.main?custom:buildQueue();if(!q.main.length&&!q.learn.length){toast("Gerade nichts zu wiederholen");return;}session={start:Date.now(),practice:!!(custom&&custom.practice),pst:{},main:q.main,learn:q.learn,label:q.label||"",done:0,total:q.main.length+q.learn.length,shown:false,cur:null,hist:[],tally:{1:0,2:0,3:0,4:0}};document.body.classList.add("insession");nextCard();window.scrollTo(0,0);}
 // Séance d'un seul deck : ses révisions du jour, puis ses mots nouveaux (ceux du jour, sinon 10 de plus).
 function deckQueue(id){
   const end=dayEnd(), per=todayStats()[id], rev=[], learn=[];
@@ -1214,12 +1240,12 @@ function renderReview(){
     <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Fortschritt der Sitzung"><i style="width:${pct}%"></i></div>
     <article class="card lv${Q.lv}${sh||Q.lv!==2?" flipped":""}" id="fcard" style="--c:var(--${c.deck})" aria-live="polite" ${!sh&&Q.lv===2?'role="button" tabindex="0" aria-label="Karte umdrehen"':""}>
       <div class="tag">${META[c.deck].label}<span class="level" title="Stufe ${Q.lv}: ${LEVELS[Q.lv]}" aria-label="Stufe ${Q.lv} von 3, ${LEVELS[Q.lv]}">${dots}</span>${s&&(s.lapses||0)>=LEECH?'<span class="pill warn">schwierig</span>':""}</div>
-      <div class="tools">${canSpeak?`<button class="iconbtn" id="speak" aria-label="Auf Deutsch anhören" title="Anhören (S)">${ICON_SPEAK}</button>`:""}<button class="iconbtn" id="known" aria-label="Karte entfernen: zu leicht" title="Zu leicht: Karte entfernen">${ICON_TRASH}</button></div>
+      <div class="tools">${canSpeak?`<button class="iconbtn" id="speak" aria-label="Auf Deutsch anhören" title="Anhören (S)">${ICON_SPEAK}</button>`:""}</div>
       ${front}
       ${sh?`<div class="answer">${back}</div>`:""}
     </article>
     ${below}
-    <div class="subacts"><button class="linkbtn" id="undo" ${session.hist.length?"":"hidden"}>Rückgängig</button></div>
+    <div class="subacts"><button class="linkbtn known" id="known" aria-label="Zu leicht: Karte entfernen (gedrückt halten oder zweimal tippen)">${ICON_TRASH}<span>Zu leicht</span></button><button class="linkbtn" id="undo" ${session.hist.length?"":"hidden"}>Rückgängig</button></div>
   </section>`;
   $("#quit").onclick=finishSession;
   $("#speak")?.addEventListener("click",e=>{e.stopPropagation();speak(c);});
@@ -1227,7 +1253,7 @@ function renderReview(){
   view.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>grade(+b.dataset.g));
   $("#overrule")?.addEventListener("click",overrule);
   view.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>pickOpt(+b.dataset.o));
-  $("#known").addEventListener("click",e=>{e.stopPropagation();markKnown();});
+  armKnown($("#known"));
   $("#undo").onclick=undo;
   $("#wf")?.addEventListener("submit",ev=>{ev.preventDefault();submitWrite($("#wi").value);});
   $("#dunno")?.addEventListener("click",()=>submitWrite(""));
@@ -1281,6 +1307,15 @@ function grade(g){
   markDirty(deckOfKey(key),"meta","logd-"+DEV);
   nextCard();
 }
+// Lot 3 : retirer une carte demande un appui long ou un deuxième appui (plus de retrait par erreur à côté du haut-parleur).
+function armKnown(b){
+  let t=null, armed=false;
+  const fire=()=>{clearTimeout(t);t=null;markKnown();};
+  b.addEventListener("pointerdown",()=>{clearTimeout(t);t=setTimeout(()=>{t=null;armed=false;fire();},550);});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>{if(t){clearTimeout(t);t=null;}}));
+  b.addEventListener("contextmenu",e=>e.preventDefault());
+  b.addEventListener("click",e=>{e.stopPropagation(); if(!b.isConnected)return; if(armed){armed=false;markKnown();return;} armed=true;b.classList.add("armed");b.querySelector("span").textContent="Nochmal tippen zum Entfernen";setTimeout(()=>{if(b.isConnected){armed=false;b.classList.remove("armed");b.querySelector("span").textContent="Zu leicht";}},3000);});
+}
 function markKnown(){
   const key=session.cur; session.hist.push({key,prev:state.cards[key],counted:true,fields:[]});
   state.cards[key]={st:-1,last:Date.now()}; session.done++;
@@ -1300,12 +1335,13 @@ function undo(){
 }
 function finishSession(){
   clearWait();
-  const n=session?session.done:0, t=session?session.tally:{1:0,2:0,3:0,4:0}; session=null; document.body.classList.remove("insession");
+  const n=session?session.done:0, t=session?session.tally:{1:0,2:0,3:0,4:0}, t0start=session&&session.start; session=null; document.body.classList.remove("insession");
   const left=buildQueue(); const rest=left.main.length+left.learn.length, st=streak();
-  const ok=t[2]+t[3]+t[4], graded=ok+t[1];
+  const ok=t[2]+t[3]+t[4], graded=ok+t[1], mins=Math.max(0,Math.round((Date.now()-(t0start||Date.now()))/60000)), tom=tomorrowCount();
   view.innerHTML=`<section class="panel done"><div class="big">${rest?"Pause":"Für heute geschafft"}</div>
-    ${!rest&&st?`<div class="flame"><span class="num">${st}</span><small>${st>1?"Tage in Folge":"Tag in Folge"}</small></div>`:""}
-    <p class="muted">${plural(n,"Karte erledigt","Karten erledigt")}${rest?` · noch ${rest} offen`:""}${graded?` · ${Math.round(ok/graded*100)} % richtig`:""}</p>
+    ${st?`<div class="flame"><span class="num">${st}</span><small>${st>1?"Tage in Folge":"Tag in Folge"}</small></div>`:""}
+    <dl class="endstats"><div><dt>Karten</dt><dd class="num">${n}</dd></div><div><dt>Dauer</dt><dd class="num">${mins<1?"<1":mins} Min.</dd></div>${graded?`<div><dt>Richtig</dt><dd class="num">${Math.round(ok/graded*100)} %</dd></div>`:""}<div><dt>Morgen</dt><dd class="num">${plural(tom,"Karte","Karten")}</dd></div></dl>
+    ${rest?`<p class="muted">Noch ${rest} offen.</p>`:""}
     <div class="row" style="justify-content:center">${rest?`<button class="btn" id="again">Weiter</button>`:left.extra?`<button class="btn ghost" id="more">Noch ${Math.min(left.extra,Math.max(10,dayPlan(0,0).total||30))} fällige wiederholen</button>`:""}<button class="btn ${rest||left.extra?"ghost":""}" id="home">Fertig</button></div></section>`;
   $("#again")?.addEventListener("click",()=>startSession()); $("#more")?.addEventListener("click",()=>startSession(extraQueue())); $("#home").onclick=()=>setTab("heute");
   flush();
@@ -1329,7 +1365,7 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="s"||e.key==="S") speak(BYKEY[session.cur]);
 });
 
-let glossChap=null, glossQuery="", glossAll=null;
+let glossChap=null, glossQuery="", glossAll=null, lesenPane="buch";
 /* ---------- Lire : livre en cours, textes capturés, lecteur relié aux cartes ---------- */
 // Index des formes : retrouve la carte d'un mot rencontré dans un texte malgré la flexion.
 const SUFFIXES=["ern","est","ten","end","en","er","es","em","te","et","st","nd","e","n","s","t"];
@@ -1398,14 +1434,15 @@ function renderLibrary(){
   const texts=[...state.texts].sort((a,b)=>b.at-a.at);
   const capOf=id=>state.custom.filter(c=>c.src&&c.src.t===id).length;
   const trow=t=>`<button class="trow" data-open="${esc(t.id)}"><span class="tt" lang="de">${esc(t.title)}</span><span class="sub">${KINDS[t.kind]||"Sonstiges"} · ${fmtDate(t.at,{day:"numeric",month:"short"})} · ${plural(t.w||0,"Wort","Wörter")}${capOf(t.id)?` · ${plural(capOf(t.id),"erfasst","erfasst")}`:""}${t.read?" · gelesen":""}</span></button>`;
-  view.innerHTML=`
-  <section class="panel book">
+  view.innerHTML=`<div class="seg" role="tablist" aria-label="Lesen">${[["buch","Buch"],["presse","Presse"],["texte","Texte"]].map(([k,l])=>`<button role="tab" data-pane="${k}" aria-selected="${lesenPane===k}">${l}</button>`).join("")}</div>
+  ${lesenPane==="buch"?`  <section class="panel book">
     <div class="booktitle">${esc(deck.title)}</div>
     <div class="row" style="justify-content:space-between"><span class="muted">Ich bin bei</span>
       <div class="stepper"><button id="cm" aria-label="Vorheriges Kapitel" ${ch<=2?"disabled":""}>−</button><output class="num" aria-live="polite">Kap. ${bk(ch)}</output><button id="cp" aria-label="Nächstes Kapitel" ${ch>=maxCh?"disabled":""}>+</button></div></div>
     ${isBoost?`<div class="notice ok"><span>Heute: <b>${b.n}</b> Zweig-Karten.</span><button class="linkbtn" id="unboost">Rückgängig</button></div>`
       :unseen.length?`<button class="btn ghost small" id="boost">Bis Kap. ${bk(ch+1)} heute vorbereiten (${unseen.length})</button>`:""}
   </section>
+`:""}
   <h3>Ein unbekanntes Wort?</h3>
   <section class="panel">
     <form id="qf" class="quick"><input id="qw" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" placeholder="z. B. Ungeduld" aria-label="Deutsches Wort" required>
@@ -1413,12 +1450,7 @@ function renderLibrary(){
       <button class="btn" type="submit">Suchen</button></form>
     <details class="ctx"><summary class="linkbtn">+ Satz</summary><textarea id="qc" rows="2" lang="de" placeholder="Der Satz, in dem es vorkommt" aria-label="Kontextsatz"></textarea></details>
   </section>
-  <h3>Kapitel</h3>
-  <div class="chapgrid">${grid}</div>
-  ${q?`<h3>Ergebnisse <span class="aside">${plural(list.length,"Wort","Wörter")}</span></h3>`:`<div class="chapbar"><h3>Kapitel ${bk(glossChap)} <span class="aside">${plural(list.length,"Wort","Wörter")}</span></h3><span class="row">${triageWords(glossChap).hard.length+triageWords(glossChap).easy.length?`<button class="btn ghost small" id="chaptri">Sortieren</button>`:""}${list.length?`<button class="btn small" id="chapgo" data-ch="${glossChap}">Kapitel wiederholen</button>`:""}</span></div>`}
-  <input class="search" id="gq" type="search" placeholder="Ein Wort im Buch suchen" aria-label="Im Glossar suchen" value="${esc(glossQuery)}">
-  <section class="gloss">${gl}</section>${glList.length<list.length?`<div class="glmore"><button class="btn ghost small" id="glall">Alle ${list.length} Wörter zeigen</button></div>`:""}
-  <h3>Einen Text lesen</h3>
+  ${lesenPane==="presse"?newsPane():lesenPane==="texte"?`  <h3>Einen Text lesen</h3>
   <div class="row">
       ${AI_IMG?`<button class="btn ghost small" id="photo" ${busy?"disabled":""}>${busy==="photo"?"Lese…":"📷 Foto einer Seite"}</button><input type="file" id="photoin" accept="${esc((AI_IMG.mediaTypes||["image/*"]).join(","))}" capture="environment" hidden>`:""}
       <button class="btn ghost small" id="paste" aria-expanded="${pasteOpen}">Text einfügen</button>
@@ -1428,9 +1460,13 @@ function renderLibrary(){
       <div class="field"><label for="pk">Art</label><select id="pk"><option value="presse">Presse</option><option value="livre">Buch</option><option value="autre">Sonstiges</option></select></div>
       <div class="field"><label for="pb">Deutscher Text</label><textarea id="pb" rows="7" lang="de" required></textarea></div>
       <button class="btn" type="submit">Lesen</button></form>`:""}
-  ${texts.length?`<section class="panel tlist" style="margin-top:12px">${texts.map(trow).join("")}</section>`:""}`;
+  ${texts.length?`<section class="panel tlist" style="margin-top:12px">${texts.map(trow).join("")}</section>`:""}`:`  <details class="allchaps"${glossChap!==ch?" open":""}><summary class="linkbtn">Alle Kapitel</summary><div class="chapgrid">${grid}</div></details>
+  ${q?`<h3>Ergebnisse <span class="aside">${plural(list.length,"Wort","Wörter")}</span></h3>`:`<div class="chapbar"><h3>Kapitel ${bk(glossChap)} <span class="aside">${plural(list.length,"Wort","Wörter")}</span></h3><span class="row">${triageWords(glossChap).hard.length+triageWords(glossChap).easy.length?`<button class="btn ghost small" id="chaptri">Sortieren</button>`:""}${list.length?`<button class="btn small" id="chapgo" data-ch="${glossChap}">Kapitel wiederholen</button>`:""}</span></div>`}
+  <input class="search" id="gq" type="search" placeholder="Ein Wort im Buch suchen" aria-label="Im Glossar suchen" value="${esc(glossQuery)}">
+  <section class="gloss">${gl}</section>${glList.length<list.length?`<div class="glmore"><button class="btn ghost small" id="glall">Alle ${list.length} Wörter zeigen</button></div>`:""}
+`}`;
   const setCh=v=>{const up=v>ch;state.settings.chapter=Math.max(2,Math.min(maxCh,v));glossChap=state.settings.chapter;saved(`Kapitel ${bk(state.settings.chapter)}`);const p=up&&pendingTriage();if(p)openTriage(p.ch);else renderLesen();};
-  $("#cm").onclick=()=>setCh(ch-1); $("#cp").onclick=()=>setCh(ch+1);
+  if($("#cm")){$("#cm").onclick=()=>setCh(ch-1); $("#cp").onclick=()=>setCh(ch+1);}
   $("#boost")?.addEventListener("click",()=>{const per=todayStats().zweig;state.settings.boost={day:dayKey(),n:per.newToday+unseen.length};saved(`Heute: ${unseen.length} neue Zweig-Karten`);setTab("heute");});
   $("#unboost")?.addEventListener("click",()=>{state.settings.boost=null;saved("Normales Tempo wieder aktiv");renderLesen();});
   view.querySelectorAll(".chap").forEach(b=>b.onclick=()=>{glossChap=+b.dataset.c;glossQuery="";renderLesen();$("#chapgo")?.scrollIntoView({block:"center",behavior:"smooth"});});
@@ -1438,10 +1474,12 @@ function renderLibrary(){
   $("#chaptri")?.addEventListener("click",()=>openTriage(glossChap));
   bindSearch("#gq",v=>{glossQuery=v;},renderLesen);
   $("#glall")?.addEventListener("click",()=>{glossAll=glossChap;renderLesen();});
+  view.querySelectorAll("[data-pane]").forEach(b=>b.onclick=()=>{lesenPane=b.dataset.pane;renderLesen();});
+  if(lesenPane==="presse")bindNews();
   $("#qf").onsubmit=ev=>{ev.preventDefault();const w=$("#qw").value.trim();if(!w)return;const k=$("#qs").value;
     openSheet({token:w,sentence:$("#qc").value.trim(),src:k==="zweig"?bookSrc():{title:k==="presse"?"Zeitung":"Lektüre"}});};
   view.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openText(b.dataset.open));
-  $("#paste").onclick=()=>{pasteOpen=!pasteOpen;renderLesen();$("#pt")?.focus();};
+  if($("#paste"))$("#paste").onclick=()=>{pasteOpen=!pasteOpen;lesenPane="texte";renderLesen();$("#pt")?.focus();};
   $("#pf")?.addEventListener("submit",ev=>{ev.preventDefault();const body=$("#pb").value.trim();if(!body)return;const t=addText({title:$("#pt").value,kind:$("#pk").value,body});pasteOpen=false;toast("Text gespeichert");openText(t.id);});
   $("#photo")?.addEventListener("click",()=>$("#photoin").click());
   $("#photoin")?.addEventListener("change",photoToText);
@@ -1631,7 +1669,7 @@ Réponds uniquement par un tableau JSON [{"d":"…","f":"…","e":"…"}].`,{mod
 function bindSearch(sel,set,rerender){const el=$(sel);if(!el)return;el.oninput=()=>{set(el.value);clearTimeout(bindSearch.t);bindSearch.t=setTimeout(()=>{const pos=el.selectionStart;rerender();const n=$(sel);n.focus();n.setSelectionRange(pos,pos);},250);};}
 
 /* ---------- Decks ---------- */
-let browseDeck=null, browseQ="", browseLimit=200, editing=null, armed=null, genDeck="journal", genTheme=null;
+let findQ="", browseDeck=null, browseQ="", browseLimit=200, editing=null, armed=null, genDeck="journal", genTheme=null;
 function cardStatus(key){
   const s=state.cards[key]; if(!s) return {label:"",cls:""};
   if(s.st===-1) return {label:"bekannt",cls:""};
@@ -1651,10 +1689,11 @@ function browseRows(list){
   }).join("");
 }
 function renderDecks(){
-  const per=todayStats();
+  const per=todayStats(), qd=buildQueue(), byDeck={}; for(const k of [...qd.main,...qd.learn]){const d=BYKEY[k].deck; byDeck[d]=(byDeck[d]||0)+1;}
+  const fq=findQ.trim().toLowerCase(), found=fq.length>=2?CARDS.filter(c=>!c.prod&&(c.d+" "+c.f).toLowerCase().includes(fq)).slice(0,60):[];
   const rows=ORDER.map(id=>{const p=per[id];return `<div class="drow" style="--c:var(--${id})"><span class="dot"></span>
-    <div style="min-width:0"><div class="name">${META[id].label}</div><div class="sub">${plural(p.total,"Karte","Karten")} · ${plural(p.seen,"gesehen","gesehen")} · ${plural(p.mature,"sicher","sicher")} · ${p.known} schon bekannt${p.leech?` · <span style="color:var(--again)">${plural(p.leech,"schwierig","schwierig")}</span>`:""}</div>
-    <div class="row" style="margin-top:6px"><label class="toggle"><input type="checkbox" data-en="${id}" ${state.settings.enabled[id]?"checked":""}> aktiv</label>
+    <div style="min-width:0"><div class="name">${META[id].label}</div><div class="sub">${[plural(p.total,"Karte","Karten"),p.seen?`${p.seen} gesehen`:"",p.mature?`${p.mature} sicher`:"",p.known?`${p.known} bekannt`:"",state.settings.enabled[id]?"":"Pause"].filter(Boolean).join(" · ")}${p.leech?` · <span style="color:var(--again)">${p.leech} schwierig</span>`:""}</div>
+    <div class="row" style="margin-top:6px">${(byDeck[id]||0)?`<button class="btn small" data-deck="${id}">${byDeck[id]} heute →</button>`:""}
     <button class="linkbtn" data-browse="${id}" aria-expanded="${browseDeck===id}">${browseDeck===id?"Karten ausblenden":"Karten ansehen"}</button></div></div>
     <label class="toggle" hidden title="Neue Karten pro Tag"><input class="numin num" type="number" inputmode="numeric" min="0" max="100" data-np="${id}" value="${state.settings.newPerDay[id]||0}" aria-label="Neue pro Tag, ${META[id].label}">/j</label></div>`;}).join("");
   let browse="";
@@ -1674,51 +1713,53 @@ function renderDecks(){
     <button class="btn" id="gengo" ${busy?"disabled":""}>${busy==="gen"?"Claude rédige les cartes…":`Ajouter 15 mots : ${esc(gth)}`}</button>`
     :`<p class="note">Das Erneuern braucht Claude, hier nicht verfügbar.</p>`}</section>`;
   view.innerHTML=`<p class="note" style="margin-bottom:12px;display:none">${state.settings.budget?`Du hast ${state.settings.minutes} min par jour : l'app en déduit le nombre de mots nouveaux (${capNow} au plus un jour sans révisions, moins quand les révisions s'accumulent). Le chiffre de droite est le maximum de chaque deck et sert de clé de répartition.`:"Le chiffre de droite fixe le nombre de mots nouveaux par jour pour chaque deck. Les révisions viennent en plus : compte environ 8 à 10 révisions quotidiennes par nouvelle carte au bout de quelques semaines."}</p>
+  <input class="search" id="fq" type="search" placeholder="Wort suchen (Deutsch oder Französisch, alle Decks)" aria-label="In allen Decks suchen" value="${esc(findQ)}">
+  ${fq.length>=2?`<h3>Ergebnisse <span class="aside">${found.length>=60?"60+":plural(found.length,"Wort","Wörter")}</span></h3><section class="gloss">${found.length?browseRows(found):'<p class="muted empty">Nichts gefunden.</p>'}</section>`:""}
   <section class="panel decklist">${rows}</section>
   ${browse}
   ${AI?genBox:""}
-  <h3>Einstellungen</h3>
-  <section class="panel"><div class="field"><label for="goal">Tagesziel</label>
-    <select id="goal">${(()=>{const st=state.settings,cur=st.goal==="min"?"m"+(st.goalMin||10):"c"+(st.daily||30);return [5,10,15,20,30].map(m=>`<option value="m${m}" ${cur==="m"+m?"selected":""}>${m} Minuten</option>`).join("")+[...new Set([30,50,75,100,st.daily||30])].sort((a,b)=>a-b).map(n=>`<option value="c${n}" ${cur==="c"+n?"selected":""}>${n} Karten</option>`).join("");})()}</select>
-    <span class="note">${state.settings.goal==="min"?`Jeden Morgen in Karten umgerechnet, nach deinem Tempo (${Math.round(cardSecs())} s pro Schritt). Wiederholungen zuerst, der Rest für neue Wörter.`:"Wiederholungen und neue Wörter zusammen, alle Decks gemischt."} Was darüber hinaus fällig ist, kommt danach auf Wunsch.</span></div>
-  <label class="toggle" style="margin-bottom:14px"><input type="checkbox" id="rf" ${recallFirst()?"checked":""}> Wiederholungen: zuerst schreiben (Wählen und Umdrehen nur nach einem Fehler)</label>
-  <div hidden>  <div class="field"><label for="mins">Zeit pro Tag</label>
-    <select id="mins">${[5,10,15,20,30].map(m=>`<option value="${m}" ${state.settings.minutes===m?"selected":""}>${m} Minuten</option>`).join("")}</select>
-    <label class="toggle"><input type="checkbox" id="budget" ${state.settings.budget?"checked":""}> régler le nombre de mots nouveaux sur ce temps</label>
-    <span class="note">Environ 70 % du temps va aux cartes, le reste à la lecture. Durée moyenne mesurée d'un passage de carte : ${Math.round(sec)} s.</span></div>
-  <div class="field"><label for="ret">Ziel-Behaltensquote</label>
-    <select id="ret">${[0.85,0.88,0.9,0.92,0.95].map(r=>`<option value="${r}" ${state.settings.retention===r?"selected":""}>${Math.round(r*100)} %${r===0.9?" (empfohlen)":""}</option>`).join("")}</select>
-    <span class="note">Plus haut = tu oublies moins, mais tu révises nettement plus. 90 % est le meilleur rapport effort / mémorisation.</span></div>
-    </div><div class="row"><button class="btn ghost small" id="exp">Sicherung exportieren</button><button class="btn ghost small" id="impb">Sicherung zusammenführen</button><button class="btn ghost small" id="impr">Sicherung wiederherstellen</button><input type="file" id="imp" accept="application/json,.json" hidden><input type="file" id="imp2" accept="application/json,.json" hidden></div>
-    <div id="restorebox" hidden></div>
-    <p class="note" style="margin-top:8px">Zusammenführen löscht nichts und behält für jede Karte die neueste Fassung. Wiederherstellen ersetzt alles durch die Sicherung, auf allen Geräten.</p></section>`;
-  view.querySelectorAll("[data-en]").forEach(i=>i.onchange=()=>{state.settings.enabled[i.dataset.en]=i.checked;saved(`${META[i.dataset.en].label} : ${i.checked?"aktiv":"pausiert"}`);});
-  $("#rf").onchange=e=>{state.settings.recallFirst=e.target.checked;saved(e.target.checked?"Wiederholungen: zuerst schreiben":"Wiederholungen: Wählen → Umdrehen → Schreiben");};
-  $("#goal").onchange=e=>{const v=e.target.value,n=+v.slice(1); if(v[0]==="m"){state.settings.goal="min";state.settings.goalMin=n;} else {state.settings.goal="cards";state.settings.daily=n;} state.settings.budget=false; try{localStorage.removeItem(LS_PLAN);}catch(x){} saved(v[0]==="m"?`Tagesziel: ${n} Minuten`:`Tagesziel: ${n} Karten`); renderDecks();};
+`;
   view.querySelectorAll("[data-np]").forEach(i=>i.onchange=()=>{const v=Math.max(0,Math.min(100,Math.round(+i.value)||0));i.value=v;state.settings.newPerDay[i.dataset.np]=v;saved(`${META[i.dataset.np].label}: ${v} neue pro Tag`);});
   view.querySelectorAll("[data-browse]").forEach(b=>b.onclick=()=>{browseDeck=browseDeck===b.dataset.browse?null:b.dataset.browse;browseQ="";browseLimit=200;editing=null;renderDecks();if(browseDeck)$("#browse")?.scrollIntoView({behavior:"smooth",block:"start"});});
-  const replan=()=>{try{localStorage.removeItem(LS_PLAN);}catch(e){}};
-  $("#mins").onchange=e=>{state.settings.minutes=+e.target.value;replan();saved(`${state.settings.minutes} Minuten pro Tag`);renderDecks();};
-  $("#budget").onchange=e=>{state.settings.budget=e.target.checked;replan();saved(e.target.checked?"Neue Wörter nach deiner Zeit":"Neue Wörter pro Deck festgelegt");renderDecks();};
   view.querySelectorAll("[data-gd]").forEach(b=>b.onclick=()=>{genDeck=b.dataset.gd;genTheme=null;renderDecks();});
   view.querySelectorAll("[data-gt]").forEach(b=>b.onclick=()=>{genTheme=b.dataset.gt;renderDecks();});
   $("#gengo")?.addEventListener("click",async()=>{const d=genDeck,t=gth;busy="gen";renderDecks();let msg;
     try{const n=await generateWords(d,t);msg=n?`${plural(n,"Wort hinzugefügt","Wörter hinzugefügt")} à ${META[d].label}`:"Aucun mot nouveau — essaie un autre thème";genTheme=null;}catch(e){msg=aiError(e);}
     busy="";toast(msg);if(current==="decks"&&!session&&idle())renderDecks();});
-  $("#ret").onchange=e=>{state.settings.retention=+e.target.value;saved(`Ziel-Behaltensquote: ${Math.round(state.settings.retention*100)} %`);};
-  $("#exp").onclick=exportBackup;
-  $("#impb").onclick=()=>$("#imp").click();
-  $("#imp").onchange=importBackup;
-  $("#impr").onclick=()=>$("#imp2").click();
-  $("#imp2").onchange=importBackup;
   $("#moreb")?.addEventListener("click",()=>{browseLimit+=200;renderDecks();});
   $("#toadd")?.addEventListener("click",()=>setTab("neu"));
   bindSearch("#bq",v=>{browseQ=v;browseLimit=200;},renderDecks);
+  bindSearch("#fq",v=>{findQ=v;},renderDecks);
+  view.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>startSession(deckQueue(b.dataset.deck)));
   view.querySelectorAll("[data-editk]").forEach(b=>b.onclick=()=>{editing=b.dataset.editk;armed=null;renderDecks();view.querySelector("[data-edit] input")?.focus();});
   view.querySelectorAll("[data-cancel]").forEach(b=>b.onclick=()=>{editing=null;renderDecks();});
   view.querySelectorAll("[data-edit]").forEach(f=>f.onsubmit=ev=>{ev.preventDefault();const d=f.d.value.trim(),fr=f.f.value.trim();if(!d||!fr)return;updateCustom(f.dataset.edit,{d,f:fr,e:f.e.value.trim()});editing=null;toast("Karte geändert");renderDecks();});
   view.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const k=b.dataset.del;if(armed!==k){armed=k;renderDecks();clearTimeout(renderDecks.t);renderDecks.t=setTimeout(()=>{if(armed===k){armed=null;if(current==="decks"&&!session)renderDecks();}},4000);return;}armed=null;const c=BYKEY[k];deleteCustom(k);toast(`„${c?c.d:"Karte"}“ gelöscht`);renderDecks();});
   view.querySelectorAll("[data-relearn]").forEach(b=>b.onclick=()=>{const k=b.dataset.relearn;delete state.cards[k];markDirty(deckOfKey(k));toast("Zurück zu den neuen Karten");renderDecks();});
+}
+function renderSettings(){
+  view.innerHTML=`<div class="rbar"><button class="linkbtn" id="back">← Heute</button></div>
+  <h2 class="ptitle">Einstellungen</h2>
+  <h3>Lernen</h3>
+  <section class="panel"><div class="field"><label for="goal">Tagesziel</label>
+    <select id="goal">${(()=>{const st=state.settings,cur=st.goal==="min"?"m"+(st.goalMin||10):"c"+(st.daily||30);return [5,10,15,20,30].map(m=>`<option value="m${m}" ${cur==="m"+m?"selected":""}>${m} Minuten</option>`).join("")+[...new Set([30,50,75,100,st.daily||30])].sort((a,b)=>a-b).map(n=>`<option value="c${n}" ${cur==="c"+n?"selected":""}>${n} Karten</option>`).join("");})()}</select>
+    <span class="note">${state.settings.goal==="min"?`Jeden Morgen in Karten umgerechnet, nach deinem Tempo (${Math.round(cardSecs())} s pro Schritt). Wiederholungen zuerst, der Rest für neue Wörter.`:"Wiederholungen und neue Wörter zusammen, alle Decks gemischt."} Was darüber hinaus fällig ist, kommt danach auf Wunsch.</span></div>
+  <label class="toggle" style="margin-bottom:14px"><input type="checkbox" id="rf" ${recallFirst()?"checked":""}> Wiederholungen: zuerst schreiben (Wählen und Umdrehen nur nach einem Fehler)</label></section>
+  <h3>Aktive Decks</h3>
+  <section class="panel">${ORDER.filter(id=>id!=="perso"||state.custom.length).map(id=>`<label class="toggle srow"><input type="checkbox" data-en="${id}" ${state.settings.enabled[id]?"checked":""}> ${META[id].label}</label>`).join("")}</section>
+  <h3>Sicherung</h3>
+  <section class="panel"><div class="row"><button class="btn ghost small" id="exp">Sicherung exportieren</button><button class="btn ghost small" id="impb">Sicherung zusammenführen</button><button class="btn ghost small" id="impr">Sicherung wiederherstellen</button><input type="file" id="imp" accept="application/json,.json" hidden><input type="file" id="imp2" accept="application/json,.json" hidden></div>
+    <div id="restorebox" hidden></div>
+    <p class="note" style="margin-top:8px">Zusammenführen löscht nichts und behält für jede Karte die neueste Fassung. Wiederherstellen ersetzt alles durch die Sicherung, auf allen Geräten.</p></section>`;
+  $("#back").onclick=()=>setTab("heute");
+  view.querySelectorAll("[data-en]").forEach(i=>i.onchange=()=>{state.settings.enabled[i.dataset.en]=i.checked;saved(`${META[i.dataset.en].label} : ${i.checked?"aktiv":"pausiert"}`);});
+  $("#rf").onchange=e=>{state.settings.recallFirst=e.target.checked;saved(e.target.checked?"Wiederholungen: zuerst schreiben":"Wiederholungen: Wählen → Umdrehen → Schreiben");};
+  $("#goal").onchange=e=>{const v=e.target.value,n=+v.slice(1); if(v[0]==="m"){state.settings.goal="min";state.settings.goalMin=n;} else {state.settings.goal="cards";state.settings.daily=n;} state.settings.budget=false; try{localStorage.removeItem(LS_PLAN);}catch(x){} saved(v[0]==="m"?`Tagesziel: ${n} Minuten`:`Tagesziel: ${n} Karten`); renderSettings();};
+  $("#exp").onclick=exportBackup;
+  $("#impb").onclick=()=>$("#imp").click();
+  $("#imp").onchange=importBackup;
+  $("#impr").onclick=()=>$("#imp2").click();
+  $("#imp2").onchange=importBackup;
 }
 function updateCustom(id,patch){const c=state.custom.find(x=>x.id===id);if(!c)return false;Object.assign(c,patch,{u:Date.now()});rebuildIndex();markDirty("meta");return true;}
 const isGen=id=>/^[a-z]+-g[0-9a-z]+$/.test(id);
@@ -1862,7 +1903,7 @@ function renderNeu(){
 /* ---------- Démarrage ---------- */
 mergeInto(lsLoad()); runMigrations(false); SNAP=flatS(state.settings); combineLog(); rebuildIndex(); // redaté seulement après lecture du serveur (connect)
 // Première ouverture du jour : la page Actu ; ensuite, le dernier onglet utilisé.
-try{const t=localStorage.getItem("wortwerk.tab"),seen=(JSON.parse(localStorage.getItem(NEWS_LS)||"{}").day===dayKey());current=seen||window.__noNewsLanding?(t&&TABS.includes(t)?t:"heute"):"news";}catch(e){current="heute";}
+try{const t=localStorage.getItem("wortwerk.tab");current=t&&TABS.includes(t)?t:"heute";}catch(e){current="heute";}
 syncTabs();
 setSync("local","Auf diesem Gerät");
 render(); connect(); initCaps();
