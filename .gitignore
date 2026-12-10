@@ -1,3 +1,5 @@
 tests/.page.html
 index.html
 tools/__pycache__/
+
+!docs/index.html
