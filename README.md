@@ -115,3 +115,8 @@ Note : depuis l’ajout du deck Landwirtschaft (17/11/2026), `app.html` se modif
 - « Fast » : faute de frappe ou umlaut = Gut ; bon mot avec mauvais article = Schwer ; le reste = Nochmal.
 - « Schwierige Wörter » (≥ 4 oublis, 20 max) : entraînement qui ne modifie aucune date SM-2.
 - Journal par réponse : `state.rl[jour] = [[seconde, carte, étape, note, durée s]]`, 14 jours en local, doc `p-rl-<appareil>-<jour>` sur le serveur.
+
+## Version installable (GitHub Pages)
+- `python3 -I tools/build_app.py && python3 -I tools/build_pwa.py` écrit `docs/` : page complète, manifeste, service worker (réseau d'abord, cache hors ligne), icônes.
+- GitHub Pages sert `docs/` de la branche `main`. Sur iPhone : Safari › Partager › Sur l'écran d'accueil.
+- Hors de claude.ai, pas de base synchronisée : les données restent sur l'appareil. Passage des données : Sicherung exportieren (ancienne app) → Sicherung wiederherstellen (nouvelle).
