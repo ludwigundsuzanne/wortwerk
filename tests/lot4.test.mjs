@@ -26,7 +26,7 @@ export async function contraste_du_texte_clair_et_sombre({ browser, pageUrl }) {
   const bad = [];
   for (const scheme of ["light", "dark"]) {
     const { page, ctx } = await open(browser, pageUrl, { local: { settings: S, cards }, viewport: { width: 390, height: 844 } });
-    await page.emulateMedia({ colorScheme: scheme }); await page.waitForTimeout(500);
+    await page.evaluate(`localStorage.setItem("wortwerk.theme","auto");applyTheme()`); await page.emulateMedia({ colorScheme: scheme }); await page.waitForTimeout(500);
     const run = async n => { for (const x of await page.evaluate(AUDIT)) bad.push(`${scheme} ${n}: ${x}`); };
     await run("heute");
     await page.click('[data-v="lesen"]'); await run("lesen");
@@ -41,4 +41,16 @@ export async function contraste_du_texte_clair_et_sombre({ browser, pageUrl }) {
     await ctx.close();
   }
   assert.deepEqual(bad, []);
+}
+
+export async function sombre_par_defaut_et_reglable({ browser, pageUrl }) {
+  const { page, ctx, errors } = await open(browser, pageUrl, { local: { settings: S, cards } });
+  const t0 = await page.evaluate(`document.documentElement.dataset.theme`);
+  const bg0 = await page.evaluate(`getComputedStyle(document.body).backgroundColor`);
+  await page.click("#gear"); await page.selectOption("#theme", "light");
+  const t1 = await page.evaluate(`[document.documentElement.dataset.theme, localStorage.getItem("wortwerk.theme")]`);
+  const t2 = await page.evaluate(`document.documentElement.removeAttribute("data-theme");applyTheme();document.documentElement.dataset.theme`); // relu depuis le stockage (le banc vide le stockage à chaque rechargement)
+  await ctx.close();
+  assert.equal(t0, "dark"); assert.match(bg0, /23, 18, 20/);
+  assert.deepEqual(t1, ["light", "light"]); assert.equal(t2, "light"); assert.deepEqual(errors, []);
 }

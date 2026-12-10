@@ -9,7 +9,7 @@ body = open(os.path.join(ROOT, "index.html"), encoding="utf8").read()
 ver = hashlib.sha1(body.encode()).hexdigest()[:10]
 head = """<!doctype html><html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#C2185B">
+<meta name="theme-color" content="#171214">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -26,7 +26,7 @@ tail = """
 """
 open(os.path.join(OUT, "index.html"), "w", encoding="utf8").write(head + body + tail)
 json.dump({"name": "Wortwerk", "short_name": "Wortwerk", "lang": "de", "start_url": "./", "scope": "./", "display": "standalone",
-           "background_color": "#FFF0F3", "theme_color": "#C2185B",
+           "background_color": "#171214", "theme_color": "#171214",
            "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
                      {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
                      {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},

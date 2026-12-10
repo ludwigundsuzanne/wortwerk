@@ -483,6 +483,11 @@ nav.tabs button[aria-selected="true"] svg{color:var(--accent)}
 <aside class="sheet" id="sheet" role="dialog" aria-label="Wortkarte" hidden></aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>/* Lot 4 : thème choisi sur cet appareil (sombre par défaut) */
+const THEME_LS="wortwerk.theme";
+function applyTheme(){let t="dark";try{t=localStorage.getItem(THEME_LS)||"dark";}catch(e){} if(t==="auto")document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme",t); const m=document.querySelector('meta[name="theme-color"]'); if(m)m.content=t==="light"?"#FBF8F8":t==="dark"?"#171214":(matchMedia("(prefers-color-scheme: dark)").matches?"#171214":"#FBF8F8");}
+applyTheme();
+</script>
 <script id="decks-data" type="application/json">/*DECKS*/</script>
 <script>
 "use strict";
@@ -1782,6 +1787,8 @@ function renderSettings(){
     <select id="goal">${(()=>{const st=state.settings,cur=st.goal==="min"?"m"+(st.goalMin||10):"c"+(st.daily||30);return [5,10,15,20,30].map(m=>`<option value="m${m}" ${cur==="m"+m?"selected":""}>${m} Minuten</option>`).join("")+[...new Set([30,50,75,100,st.daily||30])].sort((a,b)=>a-b).map(n=>`<option value="c${n}" ${cur==="c"+n?"selected":""}>${n} Karten</option>`).join("");})()}</select>
     <span class="note">${state.settings.goal==="min"?`Jeden Morgen in Karten umgerechnet, nach deinem Tempo (${Math.round(cardSecs())} s pro Schritt). Wiederholungen zuerst, der Rest für neue Wörter.`:"Wiederholungen und neue Wörter zusammen, alle Decks gemischt."} Was darüber hinaus fällig ist, kommt danach auf Wunsch.</span></div>
   <label class="toggle" style="margin-bottom:14px"><input type="checkbox" id="rf" ${recallFirst()?"checked":""}> Wiederholungen: zuerst schreiben (Wählen und Umdrehen nur nach einem Fehler)</label></section>
+  <h3>Darstellung</h3>
+  <section class="panel"><div class="field" style="margin:0"><label for="theme">Erscheinungsbild</label><select id="theme">${[["dark","Dunkel"],["light","Hell"],["auto","Wie das iPhone"]].map(([v,l])=>`<option value="${v}" ${(()=>{try{return (localStorage.getItem(THEME_LS)||"dark")===v;}catch(e){return v==="dark";}})()?"selected":""}>${l}</option>`).join("")}</select></div></section>
   <h3>Aktive Decks</h3>
   <section class="panel">${ORDER.filter(id=>id!=="perso"||state.custom.length).map(id=>`<label class="toggle srow"><input type="checkbox" data-en="${id}" ${state.settings.enabled[id]?"checked":""}> ${META[id].label}</label>`).join("")}</section>
   <h3>Sicherung</h3>
@@ -1789,6 +1796,7 @@ function renderSettings(){
     <div id="restorebox" hidden></div>
     <p class="note" style="margin-top:8px">Zusammenführen löscht nichts und behält für jede Karte die neueste Fassung. Wiederherstellen ersetzt alles durch die Sicherung, auf allen Geräten.</p></section>`;
   $("#back").onclick=()=>setTab("heute");
+  $("#theme").onchange=e=>{try{localStorage.setItem(THEME_LS,e.target.value);}catch(x){} applyTheme(); toast({dark:"Dunkel",light:"Hell",auto:"Wie das iPhone"}[e.target.value]);};
   view.querySelectorAll("[data-en]").forEach(i=>i.onchange=()=>{state.settings.enabled[i.dataset.en]=i.checked;saved(`${META[i.dataset.en].label} : ${i.checked?"aktiv":"pausiert"}`);});
   $("#rf").onchange=e=>{state.settings.recallFirst=e.target.checked;saved(e.target.checked?"Wiederholungen: zuerst schreiben":"Wiederholungen: Wählen → Umdrehen → Schreiben");};
   $("#goal").onchange=e=>{const v=e.target.value,n=+v.slice(1); if(v[0]==="m"){state.settings.goal="min";state.settings.goalMin=n;} else {state.settings.goal="cards";state.settings.daily=n;} state.settings.budget=false; try{localStorage.removeItem(LS_PLAN);}catch(x){} saved(v[0]==="m"?`Tagesziel: ${n} Minuten`:`Tagesziel: ${n} Karten`); renderSettings();};
