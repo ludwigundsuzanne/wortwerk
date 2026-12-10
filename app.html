@@ -415,6 +415,55 @@ body.insession .wrap{padding-top:max(12px,env(safe-area-inset-top,0px))}
 .endstats dd{margin:2px 0 0;font-size:20px;font-weight:700}
 .sync{white-space:nowrap}
 @media (max-width:400px){.brand i{display:none}}
+/* ===== Lot 4 : identité visuelle =====
+   PALETTE : seul bloc à changer selon la direction retenue (A Verlag, B Bibliothek, C Rose retenu). */
+:root{--bg:#FBF8F8;--surface:#FFFFFF;--ink:#211A1D;--muted:#655A5F;--line:#EDE3E6;--accent:#C2185B;--accent-ink:#AD1457;--accent-soft:#FBE3EC;--brand:#C2185B;--on-accent:#FFFFFF;--good:#2E7D32;--again:#B3261E;--hard:#8A5A00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171214;--surface:#211A1D;--ink:#F3ECEE;--muted:#B9AAB0;--line:#3A2E33;--accent:#F27BA6;--accent-ink:#F48FB4;--accent-soft:#3D2430;--brand:#F27BA6;--on-accent:#26101A;--good:#8BC49A;--again:#F2A097;--hard:#E2B45C}}
+:root[data-theme="dark"]{--bg:#171214;--surface:#211A1D;--ink:#F3ECEE;--muted:#B9AAB0;--line:#3A2E33;--accent:#F27BA6;--accent-ink:#F48FB4;--accent-soft:#3D2430;--brand:#F27BA6;--on-accent:#26101A;--good:#8BC49A;--again:#F2A097;--hard:#E2B45C}
+/* Typographie par rôle : Literata = allemand et titres ; Work Sans = français et interface. */
+:root{--serif:"Literata",Georgia,"Times New Roman",serif;--r:16px}
+body{font-size:15px}
+.brand{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+.brand i{font-family:var(--sans);font-style:normal;font-size:15px}
+h3{font-size:14px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600}
+.btn{background:var(--accent);color:var(--on-accent);border-radius:12px}
+.btn.ghost{background:transparent;color:var(--accent-ink);border-color:var(--line)}
+.panel,.hero,.card,.streakbox,.press a,.pressline{box-shadow:none!important;border:1px solid var(--line);border-radius:var(--r)}
+.hero{background:var(--surface);padding:20px 18px}
+.hero .kicker{color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500;font-size:14px}
+.hero .big{font-family:var(--serif);font-weight:600;letter-spacing:-.03em}
+.hero .big small{font-family:var(--sans)}
+.hero .go{background:var(--accent);color:var(--on-accent);border-radius:12px}
+.week .on i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.week .today i{border-color:var(--accent);box-shadow:none}
+.pressline b{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--ink)}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav.tabs button[aria-selected="true"] svg{color:var(--accent)}
+@media (max-width:720px){nav.tabs button[aria-selected="true"]{background:none;font-weight:600}}
+.seg{background:color-mix(in srgb,var(--line) 70%,var(--bg))}
+/* Carte : papier, bordure fine, mot allemand en Literata, français en Work Sans */
+.card{padding:22px 18px;border-radius:var(--r)}
+.card .tag{color:var(--muted);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px}
+.card .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.word{font-family:var(--serif);font-weight:600}
+.word.fr,.answer .fr{font-family:var(--sans);font-weight:500;color:var(--ink)}
+.ex{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.5}
+.ex b,.ex .gap{font-style:normal}
+.ex b{background:var(--accent-soft);padding:0 4px;border-radius:4px}
+.ex .src{font-style:normal;font-variant:small-caps;letter-spacing:.04em}
+.opt{border-width:1px;border-radius:12px;font-family:var(--serif);font-weight:600}
+.opt.right,.opt.wrong{border-width:2px}
+.grades button{border-radius:12px;color:var(--ink);font-weight:600}
+.grades button:hover{border-color:var(--accent);background:var(--surface)}
+.grades button#next{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.grades button#next small{color:var(--on-accent);opacity:.85}
+.g1,.g2,.g3,.g4{color:var(--ink)}
+.verdict.ok::before{content:"✓ "}.verdict.ko::before{content:"✗ "}.verdict.mid::before{content:"≈ "}
+.write input{font-family:var(--serif);font-size:20px;font-weight:600;border-radius:12px}
+.chap{border-radius:10px}
+.done .big{font-family:var(--serif)}
+.flame .num{color:var(--ink)}
+.flame .num::before{content:""}
 </style>
 
 <div class="wrap">
@@ -1681,7 +1730,7 @@ function renderDecks(){
   const fq=findQ.trim().toLowerCase(), found=fq.length>=2?CARDS.filter(c=>!c.prod&&(c.d+" "+c.f).toLowerCase().includes(fq)).slice(0,60):[];
   const rows=ORDER.map(id=>{const p=per[id];return `<div class="drow" style="--c:var(--${id})"><span class="dot"></span>
     <div style="min-width:0"><div class="name">${META[id].label}</div><div class="sub">${[plural(p.total,"Karte","Karten"),p.seen?`${p.seen} gesehen`:"",p.mature?`${p.mature} sicher`:"",p.known?`${p.known} bekannt`:"",state.settings.enabled[id]?"":"Pause"].filter(Boolean).join(" · ")}${p.leech?` · <span style="color:var(--again)">${p.leech} schwierig</span>`:""}</div>
-    <div class="row" style="margin-top:6px">${(byDeck[id]||0)?`<button class="btn small" data-deck="${id}">${byDeck[id]} heute →</button>`:""}
+    <div class="row" style="margin-top:6px">${(byDeck[id]||0)?`<button class="btn ghost small" data-deck="${id}">${byDeck[id]} heute →</button>`:""}
     <button class="linkbtn" data-browse="${id}" aria-expanded="${browseDeck===id}">${browseDeck===id?"Karten ausblenden":"Karten ansehen"}</button></div></div>
     <label class="toggle" hidden title="Neue Karten pro Tag"><input class="numin num" type="number" inputmode="numeric" min="0" max="100" data-np="${id}" value="${state.settings.newPerDay[id]||0}" aria-label="Neue pro Tag, ${META[id].label}">/j</label></div>`;}).join("");
   let browse="";
